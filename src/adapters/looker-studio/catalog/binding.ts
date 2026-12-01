@@ -8,6 +8,9 @@ export type Binding<Value> = {
   tab: PanelTab;
   cell: string;
   control: Control<Value>;
+  // For an option of an item the chart has only once it is added (a
+  // reference line): the field whose button adds an item.
+  addWith?: string;
 };
 
 // The bindings of a chart's options, in the shape of the options themselves,
@@ -28,6 +31,14 @@ export function setup<Value>(cell: string, control: Control<Value>) {
 
 export function style<Value>(cell: string, control: Control<Value>) {
   return { tab: "style", cell, control } satisfies Binding<Value>;
+}
+
+// The binding of an option that belongs to an item added with a button.
+export function added<Value>(
+  addWith: string,
+  binding: Binding<Value>,
+): Binding<Value> {
+  return { ...binding, addWith };
 }
 
 export function layout<Value>(cell: string, control: Control<Value>) {

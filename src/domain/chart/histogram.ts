@@ -5,6 +5,8 @@ import {
   dataLabelsSchema,
   gridSchema,
   legendSchema,
+  referenceBandsSchema,
+  referenceLinesSchema,
   xAxisSchema,
   yAxisSchema,
 } from "./cartesian";
@@ -56,6 +58,8 @@ const styleSchema = options({
   }),
   grid: gridSchema,
   legend: legendSchema,
+  referenceLines: referenceLinesSchema,
+  referenceBands: referenceBandsSchema,
   background: backgroundSchema,
   chartHeader: chartHeaderSchema,
 });

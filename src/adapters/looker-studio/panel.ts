@@ -35,6 +35,14 @@ export function cellNow(key: string): HTMLElement | undefined {
     : elements(panel, `[data-webdriver-cell-key="${key}"]`).find(isVisible);
 }
 
+// How many fields the open tab shows.
+export function fieldCount(): number {
+  const panel = propertyPanel();
+  return panel == null
+    ? 0
+    : elements(panel, "[data-webdriver-cell-key]").filter(isVisible).length;
+}
+
 // Shows the report's own properties in the panel, in place of a chart's.
 export async function showReportPanel(): Promise<void> {
   if (reportPanelCells.some((key) => cellNow(key) != null)) {

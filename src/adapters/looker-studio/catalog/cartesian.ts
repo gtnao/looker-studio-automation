@@ -5,17 +5,23 @@ import type {
   dataLabelsSchema,
   gridSchema,
   legendSchema,
+  referenceBandsSchema,
+  referenceLinesSchema,
   seriesSchema,
   xAxisSchema,
   yAxisSchema,
 } from "@/domain/chart/cartesian";
 import {
+  type axisSides,
   type dataLabelFormats,
   type dataLabelTypes,
   fontSizes,
   type gridLineStyles,
   type legendPositions,
   lineWeights,
+  opacities,
+  type referenceLineCalculations,
+  type referenceLineTypes,
   type seriesTypes,
   type textAlignments,
   type trendlineTypes,
@@ -23,6 +29,7 @@ import {
   type zoomActions,
 } from "@/domain/chart/choices";
 import {
+  type Control,
   colorControl,
   numberControl,
   numberOrAutoSelectControl,
@@ -31,11 +38,16 @@ import {
   radioControl,
   selectControl,
   switchControl,
+  textControl,
 } from "../controls";
-import { type Bindings, style } from "./binding";
+import { added, type Bindings, style } from "./binding";
 import { decimalPrecisionControl, fontFamilyControl } from "./style";
 
 // The bindings of the style blocks of the charts drawn on a pair of axes.
+
+type ReferenceLine = z.infer<typeof referenceLinesSchema>[number];
+
+type ReferenceBand = z.infer<typeof referenceBandsSchema>[number];
 
 export const axesBindings: Bindings<z.infer<typeof axesSchema>> = {
   show: style("showAxis", switchControl()),
@@ -230,6 +242,84 @@ function axisTextBindings(
     italic: style(`${key}Italic`, pressControl()),
   };
 }
+
+const referenceLabelBindings = (kind: "Line" | "Band", position: number) => {
+  const add = `reference${kind}Add`;
+  return {
+    showLabel: added(
+      add,
+      style(`reference${kind}ShowLabel${position}`, switchControl()),
+    ),
+    label: added(add, style(`reference${kind}Label${position}`, textControl())),
+    showValueInLabel: added(
+      add,
+      style(`reference${kind}ShowValueInLabel${position}`, switchControl()),
+    ),
+  };
+};
+
+const axisSideControl = () =>
+  selectControl<(typeof axisSides)[number]>({
+    left: "左 Y 軸",
+    right: "右 Y 軸",
+  });
+
+export const referenceLineBindings = (
+  position: number,
+): Bindings<ReferenceLine> => {
+  const line = <Value>(key: string, control: Control<Value>) =>
+    added("referenceLineAdd", style(`referenceLine${key}${position}`, control));
+  return {
+    ...referenceLabelBindings("Line", position),
+    type: line(
+      "Type",
+      selectControl<(typeof referenceLineTypes)[number]>({
+        constant: "定数値",
+        metric: "指標",
+      }),
+    ),
+    axis: line("Axis", axisSideControl()),
+    value: line("NumberValue", numberControl()),
+    calculation: line(
+      "Calculation",
+      selectControl<(typeof referenceLineCalculations)[number]>({
+        average: "平均",
+        median: "中央値",
+        percentile: "パーセンタイル",
+        minimum: "最小",
+        maximum: "最大",
+        total: "合計",
+      }),
+    ),
+    weight: line("Weight", numberSelectControl(lineWeights, lineWeightLabel)),
+    style: line("Style", lineStyleControl()),
+    color: line("Color", colorControl()),
+  };
+};
+
+export const referenceBandBindings = (
+  position: number,
+): Bindings<ReferenceBand> => {
+  const band = <Value>(key: string, control: Control<Value>) =>
+    added("referenceBandAdd", style(`${key}${position}`, control));
+  return {
+    ...referenceLabelBindings("Band", position),
+    axis: band("referenceBandAxis", axisSideControl()),
+    from: band("referenceLineNumberValueBandStart", numberControl()),
+    to: band("referenceLineNumberValueBandEnd", numberControl()),
+    lineWeight: band(
+      "referenceBandLineWeight",
+      numberSelectControl(lineWeights, lineWeightLabel),
+    ),
+    lineStyle: band("referenceBandLineStyle", lineStyleControl()),
+    lineColor: band("referenceBandLineColor", colorControl()),
+    fillColor: band("referenceBandFillColor", colorControl()),
+    opacity: band(
+      "referenceBandOpacity",
+      numberSelectControl(opacities, (opacity) => `${opacity}%`),
+    ),
+  };
+};
 
 export function lineStyleControl() {
   return selectControl<(typeof gridLineStyles)[number]>({

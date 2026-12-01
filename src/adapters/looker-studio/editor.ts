@@ -25,6 +25,7 @@ import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
 import {
   cellNow,
+  fieldCount,
   findCell,
   openTab,
   type PanelTab,
@@ -200,10 +201,13 @@ async function focus(component: ComponentHandle, tab: PanelTab): Promise<void> {
 }
 
 async function applyBinding(
-  { cell, control }: Binding<OptionValue>,
+  { cell, control, addWith }: Binding<OptionValue>,
   path: OptionPath,
   value: OptionValue,
 ): Promise<void> {
+  if (addWith != null) {
+    await addItemsUntil(addWith, cell);
+  }
   // The editor redraws a field after it changes, so the value is read from
   // the field as it is now, not from the element that was clicked.
   const settled = () => {
@@ -224,6 +228,25 @@ async function applyBinding(
         throw error;
       }
     }
+  }
+}
+
+// Adds items (reference lines) until the chart has the one a field belongs
+// to. The items are numbered in the order they are added.
+async function addItemsUntil(addWith: string, cell: string): Promise<void> {
+  for (let added = 0; cellNow(cell) == null; added++) {
+    if (added === maxAddedItems) {
+      throw new Error(`Adding items with ${addWith} never brought up ${cell}`);
+    }
+    const before = fieldCount();
+    const button = (await findCell(addWith)).querySelector<HTMLElement>(
+      "button",
+    );
+    if (button == null) {
+      throw new Error(`The ${addWith} field has no button`);
+    }
+    button.click();
+    await waitFor("the new item's fields", () => fieldCount() > before);
   }
 }
 
@@ -255,6 +278,7 @@ function expectRect(id: string, rect: Rect): void {
 }
 
 const attempts = 3;
+const maxAddedItems = 10;
 const settleWait = 3000;
 
 const drawWait = 1500;

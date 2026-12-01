@@ -1,0 +1,102 @@
+# Reference lines and bands, on each family of chart that takes them.
+pages:
+  - components:
+      - id: column_lines
+        type: column
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+        style:
+          referenceLines:
+            - showLabel: true
+              label: Target
+              showValueInLabel: true
+              type: constant
+              axis: left
+              value: 1000000
+              weight: 3
+              style: solid
+              color: "#d93025"
+            - showLabel: false
+              type: metric
+              calculation: median
+              weight: 1
+              style: dotted
+              color: "#188038"
+          referenceBands:
+            - showLabel: true
+              label: Expected
+              showValueInLabel: true
+              axis: left
+              from: 500000
+              to: 900000
+              lineWeight: 1
+              lineStyle: solid
+              lineColor: "#1a73e8"
+              fillColor: "#e8f0fe"
+              opacity: 40
+      - id: series_lines
+        type: time_series
+        rect: { x: 600, y: 50, width: 500, height: 300 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Sessions]
+        style:
+          referenceLines:
+            - {
+                label: Average,
+                type: metric,
+                calculation: average,
+                color: "#f9ab00",
+              }
+          referenceBands:
+            - {
+                label: Normal,
+                from: 100,
+                to: 300,
+                fillColor: "#fef7e0",
+                opacity: 30,
+              }
+      - id: combo_lines
+        type: combo
+        rect: { x: 50, y: 400, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales, Profit]
+        style:
+          referenceLines:
+            - {
+                label: Floor,
+                type: constant,
+                axis: right,
+                value: 200000,
+                style: long_dash,
+              }
+      - id: area_lines
+        type: area
+        rect: { x: 600, y: 400, width: 250, height: 300 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Users]
+        style:
+          referenceLines:
+            - { label: Peak, type: metric, calculation: maximum, weight: 2 }
+      - id: scatter_lines
+        type: scatter
+        rect: { x: 900, y: 400, width: 250, height: 300 }
+        dataSource: lsa_orders
+        dimension: City
+        metricX: Quantity
+        metricY: Sales
+        style:
+          referenceLines:
+            - { label: Goal, type: constant, value: 300000, color: "#d93025" }
+      - id: histogram_lines
+        type: histogram
+        rect: { x: 900, y: 50, width: 250, height: 300 }
+        dataSource: lsa_orders
+        dimension: Customer Age
+        style:
+          referenceLines:
+            - { label: Many, type: constant, value: 100, color: "#d93025" }

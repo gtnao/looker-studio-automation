@@ -19,6 +19,8 @@ import {
   dataLabelsBindings,
   gridBindings,
   legendBindings,
+  referenceBandBindings,
+  referenceLineBindings,
   xAxisBindings,
   yAxisBindings,
 } from "./cartesian";
@@ -91,6 +93,8 @@ export const histogramBindings: Bindings<HistogramOptions> = {
     },
     grid: gridBindings,
     legend: legendBindings,
+    referenceLines: referenceLineBindings,
+    referenceBands: referenceBandBindings,
     background: backgroundBindings,
     chartHeader: chartHeaderBindings,
   },

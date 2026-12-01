@@ -6,6 +6,8 @@ import {
   dataLabelsSchema,
   gridSchema,
   legendSchema,
+  referenceBandsSchema,
+  referenceLinesSchema,
   xAxisSchema,
   yAxisSchema,
 } from "./cartesian";
@@ -75,6 +77,8 @@ const styleSchema = options({
   xAxis: xAxisSchema,
   grid: gridSchema,
   legend: legendSchema,
+  referenceLines: referenceLinesSchema,
+  referenceBands: referenceBandsSchema,
   zoomBy: z.enum(zoomActions),
   background: backgroundSchema,
   chartHeader: chartHeaderSchema,

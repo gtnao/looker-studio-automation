@@ -278,3 +278,14 @@ export const mapLegendLines = [1, 2, 3, 4, 5] as const;
 export const heatmapAggregations = ["sum", "average"] as const;
 
 export const lineMapVertexLimits = [100000, 1000000] as const;
+
+export const referenceLineTypes = ["constant", "metric"] as const;
+
+export const referenceLineCalculations = [
+  "average",
+  "median",
+  "percentile",
+  "minimum",
+  "maximum",
+  "total",
+] as const;

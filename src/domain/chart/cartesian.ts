@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  axisSides,
   dataLabelFormats,
   dataLabelTypes,
   decimalPrecisions,
@@ -7,6 +8,9 @@ import {
   gridLineStyles,
   legendPositions,
   lineWeights,
+  opacities,
+  referenceLineCalculations,
+  referenceLineTypes,
   seriesTypes,
   textAlignments,
   trendlineTypes,
@@ -123,3 +127,41 @@ export const seriesSchema = options({
     period: z.int().min(2),
   }),
 });
+
+const referenceLabel = {
+  showLabel: z.boolean(),
+  label: z.string(),
+  showValueInLabel: z.boolean(),
+};
+
+// Lines drawn across the chart at a value. The type comes first: what it is
+// decides which of the options after it the line has.
+export const referenceLinesSchema = z.array(
+  options({
+    ...referenceLabel,
+    type: z.enum(referenceLineTypes),
+    // For a line at a constant.
+    axis: z.enum(axisSides),
+    value: z.number(),
+    // For a line worked out from a metric, which is the chart's first.
+    calculation: z.enum(referenceLineCalculations),
+    weight: choice(lineWeights),
+    style: z.enum(gridLineStyles),
+    color: colorSchema,
+  }),
+);
+
+// Bands shaded across the chart between two values.
+export const referenceBandsSchema = z.array(
+  options({
+    ...referenceLabel,
+    axis: z.enum(axisSides),
+    from: z.number(),
+    to: z.number(),
+    lineWeight: choice(lineWeights),
+    lineStyle: z.enum(gridLineStyles),
+    lineColor: colorSchema,
+    fillColor: colorSchema,
+    opacity: choice(opacities),
+  }),
+);
