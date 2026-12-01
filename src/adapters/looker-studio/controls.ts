@@ -247,7 +247,7 @@ function input(cell: HTMLElement): HTMLInputElement {
 
 // The browser reports a style's color as "rgb(r, g, b)", "rgba(r, g, b, a)"
 // or "transparent".
-function colorOf(css: string): string | undefined {
+export function colorOf(css: string): string | undefined {
   const parts = css.match(/[\d.]+/g)?.map(Number);
   if (css === "transparent" || parts?.[3] === 0) {
     return "transparent";

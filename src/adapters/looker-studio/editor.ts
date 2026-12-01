@@ -34,6 +34,7 @@ import {
 import { setRangeList } from "./ranges";
 import { watchRequests } from "./requests";
 import { setSorts } from "./sort";
+import { setValueColorList } from "./value-colors";
 import { sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
@@ -154,6 +155,12 @@ export function createLookerStudioEditor(): Editor {
         );
         await focus(component, binding.tab);
         await applyBinding(binding, path, value);
+        return {};
+      }),
+    setValueColors: ({ colors }) =>
+      attempt(null, async () => {
+        await dismissOverlays();
+        await setValueColorList(colors);
         return {};
       }),
     setReportOption: ({ path, value }) =>

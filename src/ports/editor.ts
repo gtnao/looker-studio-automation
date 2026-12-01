@@ -2,7 +2,12 @@ import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
 import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
-import type { FieldSlot, PlannedFilter, PlannedFormat } from "@/domain/plan";
+import type {
+  FieldSlot,
+  PlannedFilter,
+  PlannedFormat,
+  ValueColor,
+} from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
 // The report editor, as the steps of a plan see it. A method answers ok only
@@ -12,6 +17,8 @@ export interface Editor {
     path: OptionPath;
     value: OptionValue;
   }): Promise<EditorResult>;
+  // Gives each of these values of a dimension its color, across the report.
+  setValueColors(args: { colors: ValueColor[] }): Promise<EditorResult>;
   addChart(args: {
     chart: ChartKind;
     rect: Rect;

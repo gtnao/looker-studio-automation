@@ -18,3 +18,10 @@ export const reportBindings: Bindings<ReportOptions> = {
     gridOffsetY: layout("gridYOffset", numberControl()),
   },
 };
+
+// The way to the report's colors of dimension values: the menu of the menu
+// bar, and the item of that menu. Neither carries anything but its label.
+export const valueColorsMenu = {
+  menu: "リソース",
+  item: "ディメンションの値の色の管理",
+};

@@ -15,7 +15,12 @@ import type { Rect } from "./rect";
 export type Plan = { report: ReportStep[]; pages: PagePlan[] };
 
 // A step on the report as a whole, taken before any page is drawn.
-export type ReportStep = Extract<Step, { kind: "setOption" }>;
+export type ReportStep = Extract<
+  Step,
+  { kind: "setOption" | "setValueColors" }
+>;
+
+export type ValueColor = { value: string; color: string };
 
 export type PagePlan = { components: ComponentPlan[] };
 
@@ -35,7 +40,8 @@ export type Step =
   | { kind: "setComparisonDateRange"; range: ComparisonDateRange }
   | { kind: "setRanges"; ranges: number[] }
   | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
-  | { kind: "setOption"; path: OptionPath; value: OptionValue };
+  | { kind: "setOption"; path: OptionPath; value: OptionValue }
+  | { kind: "setValueColors"; colors: ValueColor[] };
 
 // A filter as the rows of expressions the editor lays it out in: a row passes
 // when one of its expressions holds, the filter when every row passes.
@@ -53,22 +59,35 @@ export type FieldSlot = (
 
 export function planDashboard(dashboard: Dashboard): Plan {
   return {
-    // The canvas is sized before anything is placed on it.
-    report: optionSteps(["layout"], {
-      ...(dashboard.canvas == null
-        ? {}
-        : {
-            canvasWidth: dashboard.canvas.width,
-            canvasHeight: dashboard.canvas.height,
-          }),
-      ...placementLayout,
-    }),
+    report: [
+      // The canvas is sized before anything is placed on it.
+      ...optionSteps(["layout"], {
+        ...(dashboard.canvas == null
+          ? {}
+          : {
+              canvasWidth: dashboard.canvas.width,
+              canvasHeight: dashboard.canvas.height,
+            }),
+        ...placementLayout,
+      }),
+      ...valueColorSteps(dashboard),
+    ],
     pages: dashboard.pages.map((page) => ({
       components: page.components.map((component) =>
         planComponent(component, dashboard.filters ?? []),
       ),
     })),
   };
+}
+
+function valueColorSteps(dashboard: Dashboard): ReportStep[] {
+  if (dashboard.valueColors == null) {
+    return [];
+  }
+  const colors = Object.entries(dashboard.valueColors).map(
+    ([value, color]) => ({ value, color }),
+  );
+  return [{ kind: "setValueColors", colors }];
 }
 
 function planComponent(component: Component, filters: Filter[]): ComponentPlan {
@@ -201,7 +220,10 @@ function rangeSteps(component: Component): Step[] {
 
 // One step for each option the definition sets, in the order the schema
 // declares them (the order parsing leaves the keys in).
-function optionSteps(path: OptionPath, node: unknown): ReportStep[] {
+function optionSteps(
+  path: OptionPath,
+  node: unknown,
+): Extract<Step, { kind: "setOption" }>[] {
   if (node == null) {
     return [];
   }

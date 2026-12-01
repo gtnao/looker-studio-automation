@@ -16,12 +16,12 @@ import {
   dimensionScorecardSchema,
   metricScorecardSchema,
 } from "./chart/scorecard";
+import { colorSchema } from "./chart/style";
 import { tableSchema } from "./chart/table";
 import { timeSeriesSchema } from "./chart/time-series";
 import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
-
 import { filterSchema } from "./filter";
 import { canvasSchema } from "./layout";
 
@@ -62,6 +62,9 @@ export const dashboardSchema = z
   .strictObject({
     canvas: canvasSchema.optional(),
     filters: z.array(filterSchema).optional(),
+    // The color each value of a dimension is drawn in, wherever a chart
+    // colors by the values of a dimension.
+    valueColors: z.record(z.string().min(1), colorSchema).optional(),
     pages: z.array(pageSchema).min(1),
   })
   .superRefine((dashboard, context) => {

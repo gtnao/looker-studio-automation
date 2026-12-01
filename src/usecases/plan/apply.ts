@@ -17,7 +17,10 @@ type Result = UsecaseResult<never, { report: BuildReport }>;
 export async function applyPlan({ deps, input }: Args): Promise<Result> {
   const report: StepReport[] = [];
   for (const step of input.plan.report) {
-    const outcome = await deps.editor.setReportOption(step);
+    const outcome =
+      step.kind === "setOption"
+        ? await deps.editor.setReportOption(step)
+        : await deps.editor.setValueColors({ colors: step.colors });
     report.push({ step, outcome });
   }
   const applied: Applied[] = [];
@@ -96,6 +99,8 @@ function applyStep(
       return editor.setRanges({ component, ranges: step.ranges });
     case "setConditionalFormats":
       return editor.setConditionalFormats({ component, formats: step.formats });
+    case "setValueColors":
+      return editor.setValueColors({ colors: step.colors });
     case "setOption":
       return editor.setOption({
         component,

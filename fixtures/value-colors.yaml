@@ -1,0 +1,27 @@
+# The color each value of a dimension is drawn in, across the report, and
+# charts that color by those values.
+valueColors:
+  Online: "#1a73e8"
+  Store: "#f9ab00"
+  Partner: "#188038"
+  Phone: "#9334e6"
+
+pages:
+  - components:
+      - id: channels_pie
+        type: pie
+        rect: { x: 50, y: 50, width: 400, height: 300 }
+        dataSource: lsa_orders
+        dimension: Channel
+        metric: Sales
+        style:
+          coloring: { by: dimension_value }
+      - id: channels_stacked
+        type: stacked_column
+        rect: { x: 500, y: 50, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        breakdownDimension: Channel
+        metrics: [Sales]
+        style:
+          coloring: { by: dimension_value }

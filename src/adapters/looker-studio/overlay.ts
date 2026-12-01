@@ -39,7 +39,8 @@ export function closeUnexpectedDialog(): string | null {
 const maxSaidLength = 120;
 
 // The dialogs a step opens itself.
-const ownDialogSelector = "color-dialog, custom-color-picker";
+const ownDialogSelector =
+  "color-dialog, custom-color-picker, .add-a-value-dialog";
 
 const overlaySelector = [
   ".mat-mdc-menu-panel",
