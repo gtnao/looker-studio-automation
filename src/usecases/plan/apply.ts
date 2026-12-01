@@ -23,21 +23,32 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
         : await deps.editor.setValueColors({ colors: step.colors });
     report.push({ step, outcome });
   }
-  const applied: Applied[] = [];
+  const components: ComponentReport[] = [];
   for (const page of input.plan.pages) {
+    for (const step of page.steps) {
+      report.push({ step, outcome: await deps.editor.addPage() });
+    }
+    const applied: Applied[] = [];
     for (const component of page.components) {
       applied.push(await applyComponent(deps.editor, component));
     }
+    // The charts are looked at once the page is done, while the editor is
+    // still on it: a chart redraws after each step, and what counts is what
+    // it shows once every step has run.
+    for (const { component, ...rest } of applied) {
+      const drawn =
+        component == null
+          ? notPlaced
+          : await deps.editor.checkDrawn({ component });
+      components.push({ ...rest, drawn });
+    }
   }
-  // The charts are looked at last: a chart redraws after each step, and what
-  // counts is what it shows once the plan has run.
-  const components: ComponentReport[] = [];
-  for (const { component, ...rest } of applied) {
-    const drawn =
-      component == null
-        ? notPlaced
-        : await deps.editor.checkDrawn({ component });
-    components.push({ ...rest, drawn });
+  for (const step of input.plan.names) {
+    const outcome = await deps.editor.namePage({
+      page: step.page,
+      name: step.name,
+    });
+    report.push({ step, outcome });
   }
   return { ok: true, report: { report, components } };
 }
@@ -105,6 +116,10 @@ function applyStep(
       return editor.setConditionalFormats({ component, formats: step.formats });
     case "setValueColors":
       return editor.setValueColors({ colors: step.colors });
+    case "addPage":
+      return editor.addPage();
+    case "namePage":
+      return editor.namePage({ page: step.page, name: step.name });
     case "setOption":
       return editor.setOption({
         component,

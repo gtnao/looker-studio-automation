@@ -4,9 +4,11 @@ import { createFakeEditor } from "@/tests/fake-editor";
 import { applyPlan } from "./apply";
 
 const plan: Plan = {
+  names: [],
   report: [{ kind: "setOption", path: ["layout", "gridSize"], value: 50 }],
   pages: [
     {
+      steps: [],
       components: [
         {
           id: "sales",

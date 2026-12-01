@@ -24,6 +24,7 @@ import { editField } from "./field-edit";
 import { setFieldList } from "./fields";
 import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
+import { addPage, namePage } from "./pages";
 import {
   cellNow,
   fieldCount,
@@ -170,6 +171,19 @@ export function createLookerStudioEditor(): Editor {
         );
         await focus(component, binding.tab);
         await applyBinding(binding, path, value);
+        return {};
+      }),
+    addPage: () =>
+      attempt(null, async () => {
+        await dismissOverlays();
+        await requests.idle();
+        await addPage();
+        return {};
+      }),
+    namePage: ({ page, name }) =>
+      attempt(null, async () => {
+        await dismissOverlays();
+        await namePage(page, name);
         return {};
       }),
     setValueColors: ({ colors }) =>

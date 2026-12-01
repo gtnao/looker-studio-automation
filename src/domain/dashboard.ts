@@ -73,6 +73,8 @@ export const componentSchema = z.discriminatedUnion("type", [
 ]);
 
 const pageSchema = z.strictObject({
+  // The name the page has in the report's list of pages.
+  name: z.string().min(1).optional(),
   components: z.array(componentSchema),
 });
 

@@ -20,6 +20,10 @@ export interface Editor {
   }): Promise<EditorResult>;
   // Gives each of these values of a dimension its color, across the report.
   setValueColors(args: { colors: ValueColor[] }): Promise<EditorResult>;
+  // Adds a page after the report's last and turns to it.
+  addPage(): Promise<EditorResult>;
+  // Names a page, counted from 1, in the report's list of pages.
+  namePage(args: { page: number; name: string }): Promise<EditorResult>;
   addChart(args: {
     chart: ChartKind;
     rect: Rect;

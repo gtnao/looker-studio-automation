@@ -28,6 +28,7 @@ describe("planDashboard", () => {
 
     expect(plan.pages).toEqual([
       {
+        steps: [],
         components: [
           {
             id: "sales",
@@ -179,6 +180,30 @@ describe("planDashboard, for a chart with dates of its own", () => {
       },
       { kind: "setComparisonDateRange", range: { preset: "previous_year" } },
     ]);
+  });
+});
+
+describe("planDashboard, for a report of several pages", () => {
+  it("adds each page after the first, and names the pages last", () => {
+    const plan = planDashboard({
+      pages: [
+        { name: "Sales", components: [] },
+        { components: [] },
+        { name: "Traffic", components: [] },
+      ],
+    });
+
+    expect({ pages: plan.pages, names: plan.names }).toEqual({
+      pages: [
+        { steps: [], components: [] },
+        { steps: [{ kind: "addPage" }], components: [] },
+        { steps: [{ kind: "addPage" }], components: [] },
+      ],
+      names: [
+        { kind: "namePage", page: 1, name: "Sales" },
+        { kind: "namePage", page: 3, name: "Traffic" },
+      ],
+    });
   });
 });
 

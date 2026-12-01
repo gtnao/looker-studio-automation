@@ -13,7 +13,13 @@ import { type Filter, type FilterExpression, filterRows } from "./filter";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
 
-export type Plan = { report: ReportStep[]; pages: PagePlan[] };
+// `names` run last: a page is named in the report's list of pages, which the
+// editor only shows once the report has more than one.
+export type Plan = {
+  report: ReportStep[];
+  pages: PagePlan[];
+  names: Extract<Step, { kind: "namePage" }>[];
+};
 
 // A step on the report as a whole, taken before any page is drawn.
 export type ReportStep = Extract<
@@ -23,7 +29,12 @@ export type ReportStep = Extract<
 
 export type ValueColor = { value: string; color: string };
 
-export type PagePlan = { components: ComponentPlan[] };
+// A page's own steps come before its components: the first page is the one
+// the report opens on, and each page after it is added.
+export type PagePlan = {
+  steps: Extract<Step, { kind: "addPage" }>[];
+  components: ComponentPlan[];
+};
 
 export type ComponentPlan = {
   id: string;
@@ -44,7 +55,10 @@ export type Step =
   | { kind: "editField"; edit: FieldEdit }
   | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue }
-  | { kind: "setValueColors"; colors: ValueColor[] };
+  | { kind: "setValueColors"; colors: ValueColor[] }
+  | { kind: "addPage" }
+  // `page` counts from 1.
+  | { kind: "namePage"; page: number; name: string };
 
 // A filter as the rows of expressions the editor lays it out in: a row passes
 // when one of its expressions holds, the filter when every row passes.
@@ -75,11 +89,17 @@ export function planDashboard(dashboard: Dashboard): Plan {
       }),
       ...valueColorSteps(dashboard),
     ],
-    pages: dashboard.pages.map((page) => ({
+    pages: dashboard.pages.map((page, index) => ({
+      steps: index === 0 ? [] : [{ kind: "addPage" } as const],
       components: page.components.map((component) =>
         planComponent(component, dashboard.filters ?? []),
       ),
     })),
+    names: dashboard.pages.flatMap((page, index) =>
+      page.name == null
+        ? []
+        : [{ kind: "namePage", page: index + 1, name: page.name } as const],
+    ),
   };
 }
 

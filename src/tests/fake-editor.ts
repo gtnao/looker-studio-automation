@@ -21,6 +21,8 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
   const editor: Editor = {
     setReportOption: (args) => answer("setReportOption", args, {}),
     setValueColors: (args) => answer("setValueColors", args, {}),
+    addPage: () => answer("addPage", {}, {}),
+    namePage: (args) => answer("namePage", args, {}),
     addChart: (args) =>
       answer("addChart", args, {
         component: { id: `cd-${calls.length}`, chart: args.chart },
