@@ -57,6 +57,8 @@ export const chartFamilies = {
   dimension_control: ["dimension_control"],
   // Text written on the page.
   text: ["text"],
+  // Shapes drawn on the page, behind or around what it shows.
+  shape: ["rectangle", "circle"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

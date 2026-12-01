@@ -21,6 +21,7 @@ import type { PivotTableOptions } from "@/domain/chart/pivot-table";
 import type { SankeyOptions } from "@/domain/chart/sankey";
 import type { ScatterOptions } from "@/domain/chart/scatter";
 import type { ScorecardOptions } from "@/domain/chart/scorecard";
+import type { ShapeOptions } from "@/domain/chart/shape";
 import type { TableOptions } from "@/domain/chart/table";
 import type { TextOptions } from "@/domain/chart/text";
 import type { TimeSeriesOptions } from "@/domain/chart/time-series";
@@ -50,6 +51,7 @@ import { pivotTableBindings } from "./pivot-table";
 import { sankeyBindings } from "./sankey";
 import { scatterBindings } from "./scatter";
 import { scorecardBindings } from "./scorecard";
+import { shapeBindings } from "./shape";
 import { tableBindings } from "./table";
 import { textBindings } from "./text";
 import { timeSeriesBindings } from "./time-series";
@@ -84,6 +86,7 @@ type OptionsOf = {
   date_range_control: DateRangeControlOptions;
   dimension_control: DimensionControlOptions;
   text: TextOptions;
+  shape: ShapeOptions;
 };
 
 export const optionBindings: {
@@ -115,4 +118,5 @@ export const optionBindings: {
   date_range_control: dateRangeControlBindings,
   dimension_control: dimensionControlBindings,
   text: textBindings,
+  shape: shapeBindings,
 };

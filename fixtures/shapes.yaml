@@ -1,0 +1,19 @@
+# Shapes drawn on the page, with every option a shape takes.
+pages:
+  - components:
+      - id: panel
+        type: rectangle
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        style:
+          color: "#e8f0fe"
+          opacity: 80
+          borderColor: "#1a73e8"
+          borderWeight: 2
+          borderStyle: dashed
+          shadow: true
+      - id: dot
+        type: circle
+        rect: { x: 600, y: 50, width: 200, height: 200 }
+        style:
+          color: "#f9ab00"
+          borderWeight: 0

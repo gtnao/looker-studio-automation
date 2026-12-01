@@ -6,7 +6,9 @@ import type { ChartKind } from "@/domain/chart/kind";
 export type MenuEntry =
   | string
   | { controlIcon: string }
-  | { toolbarIcon: string };
+  // A toolbar button that opens menus is followed through them by the icon
+  // of the item to choose in each.
+  | { toolbarIcon: string; menuIcons?: string[] };
 
 export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
   table: "表",
@@ -67,4 +69,12 @@ export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
   date_range_control: { controlIcon: "calendar_today" },
   dimension_control: { controlIcon: "dimension_control" },
   text: { toolbarIcon: "format_shapes" },
+  rectangle: {
+    toolbarIcon: "shapes",
+    menuIcons: ["check_box_outline_blank", "check_box_outline_blank"],
+  },
+  circle: {
+    toolbarIcon: "shapes",
+    menuIcons: ["check_box_outline_blank", "radio_button_unchecked"],
+  },
 };

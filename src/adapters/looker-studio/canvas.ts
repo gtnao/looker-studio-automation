@@ -86,6 +86,18 @@ async function pickKind(menu: MenuEntry): Promise<void> {
       ).find(isVisible),
     );
     button.click();
+    for (const [depth, icon] of (menu.menuIcons ?? []).entries()) {
+      // Each choice opens the next menu, over the ones before it.
+      const item = await waitFor(`${icon} in the menu`, () => {
+        const menus = elements(document, ".mat-mdc-menu-panel").filter(
+          isVisible,
+        );
+        return menus[depth]?.querySelector<HTMLElement>(
+          `mat-icon[data-mat-icon-name="${icon}"]`,
+        );
+      });
+      item.click();
+    }
     return;
   }
   const addControl = await waitFor("the add control button", () =>

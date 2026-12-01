@@ -24,6 +24,7 @@ import {
   dimensionScorecardSchema,
   metricScorecardSchema,
 } from "./chart/scorecard";
+import { shapeSchema } from "./chart/shape";
 import { colorSchema } from "./chart/style";
 import { tableSchema } from "./chart/table";
 import { textSchema } from "./chart/text";
@@ -68,6 +69,7 @@ export const componentSchema = z.discriminatedUnion("type", [
   dateRangeControlSchema,
   dimensionControlSchema,
   textSchema,
+  shapeSchema,
 ]);
 
 const pageSchema = z.strictObject({
