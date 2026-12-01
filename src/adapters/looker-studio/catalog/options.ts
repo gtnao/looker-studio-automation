@@ -4,6 +4,8 @@ import type { BulletOptions } from "@/domain/chart/bullet";
 import type { ComboOptions } from "@/domain/chart/combo";
 import type { FunnelOptions } from "@/domain/chart/funnel";
 import type { GaugeOptions } from "@/domain/chart/gauge";
+import type { GeoChartOptions } from "@/domain/chart/geo-chart";
+import type { GoogleMapOptions } from "@/domain/chart/google-map";
 import type { HistogramOptions } from "@/domain/chart/histogram";
 import type { ChartFamily } from "@/domain/chart/kind";
 import type { PieOptions } from "@/domain/chart/pie";
@@ -23,6 +25,8 @@ import { bulletBindings } from "./bullet";
 import { comboBindings } from "./combo";
 import { funnelBindings } from "./funnel";
 import { gaugeBindings } from "./gauge";
+import { geoChartBindings } from "./geo-chart";
+import { googleMapBindings } from "./google-map";
 import { histogramBindings } from "./histogram";
 import { pieBindings } from "./pie";
 import { pivotTableBindings } from "./pivot-table";
@@ -53,6 +57,8 @@ type OptionsOf = {
   sankey: SankeyOptions;
   timeline: TimelineOptions;
   pivot_table: PivotTableOptions;
+  geo_chart: GeoChartOptions;
+  google_map: GoogleMapOptions;
 };
 
 export const optionBindings: {
@@ -75,4 +81,6 @@ export const optionBindings: {
   sankey: sankeyBindings,
   timeline: timelineBindings,
   pivot_table: pivotTableBindings,
+  geo_chart: geoChartBindings,
+  google_map: googleMapBindings,
 };

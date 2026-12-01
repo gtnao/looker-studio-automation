@@ -37,6 +37,15 @@ export const chartFamilies = {
     "pivot_table_with_bars",
     "pivot_table_with_heatmap",
   ],
+  geo_chart: ["geo_chart"],
+  google_map: [
+    "bubble_map",
+    "filled_map",
+    "heatmap_map",
+    "line_map",
+    "connection_map",
+    "composite_map",
+  ],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

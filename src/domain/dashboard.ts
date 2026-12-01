@@ -5,6 +5,8 @@ import { bulletSchema } from "./chart/bullet";
 import { comboSchema } from "./chart/combo";
 import { funnelSchema } from "./chart/funnel";
 import { gaugeSchema } from "./chart/gauge";
+import { geoChartSchema } from "./chart/geo-chart";
+import { googleMapSchema } from "./chart/google-map";
 import { histogramSchema } from "./chart/histogram";
 import { pieSchema } from "./chart/pie";
 import { pivotTableSchema } from "./chart/pivot-table";
@@ -45,6 +47,8 @@ export const componentSchema = z.discriminatedUnion("type", [
   sankeySchema,
   timelineSchema,
   pivotTableSchema,
+  geoChartSchema,
+  googleMapSchema,
 ]);
 
 const pageSchema = z.strictObject({

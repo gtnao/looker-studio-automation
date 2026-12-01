@@ -1,0 +1,166 @@
+# Every option a Google Maps chart takes, each set to something other than
+# what the editor gives a new chart.
+pages:
+  - components:
+      - id: sales_bubbles
+        type: bubble_map
+        rect: { x: 50, y: 50, width: 550, height: 400 }
+        dataSource: lsa_orders
+        location: City
+        tooltip: Country
+        mapColorDimension: Region
+        sizeMetric: Sales
+        dateRangeDimension: Order Datetime
+        setup:
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Sales by city
+          mapType: satellite
+          bubbles:
+            maxSize: 0.6
+            opacity: 80
+            borderWeight: 2
+          controls:
+            panAndZoom: false
+            zoom: false
+            streetView: false
+            fullScreen: false
+            mapType: true
+            scale: true
+          legends:
+            size:
+              position: top
+              alignment: center
+              fontFamily: Roboto
+              fontSize: 10
+              fontColor: "#434343"
+              showTitle: false
+              compactNumbers: true
+              decimalPrecision: "1"
+            color:
+              position: right
+              maxLines: 3
+              fontFamily: Roboto
+              fontSize: 10
+              fontColor: "#434343"
+              showTitle: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # The base map's own look, and bubbles colored by a metric.
+      - id: profit_bubbles
+        type: bubble_map
+        rect: { x: 650, y: 50, width: 500, height: 400 }
+        dataSource: lsa_orders
+        location: Lat Long
+        sizeMetric: Quantity
+        colorMetric: Profit
+        style:
+          mapStyle: dark
+          roads:
+            density: 1
+          landmarks:
+            density: 0
+          labels:
+            density: 2
+          colors:
+            max: "#0f9d58"
+            mid: "#fff3e0"
+            min: "#e64a19"
+          legends:
+            color:
+              compactNumbers: true
+              decimalPrecision: "0"
+
+      - id: sales_areas
+        type: filled_map
+        rect: { x: 50, y: 500, width: 550, height: 400 }
+        dataSource: lsa_orders
+        location: Country
+        colorMetric: Sales
+        style:
+          vectorGraphics: true
+          mapStyle: standard
+          roads:
+            show: false
+          landmarks:
+            show: false
+          labels:
+            show: false
+          areas:
+            opacity: 80
+            borderWeight: 2
+            borderColor: "#ffffff"
+          colors:
+            max: "#1a73e8"
+            noData: "#d9d9d9"
+
+      - id: order_heat
+        type: heatmap_map
+        rect: { x: 650, y: 500, width: 500, height: 400 }
+        dataSource: lsa_orders
+        location: Lat Long
+        sizeMetric: Quantity
+        style:
+          heatmap:
+            aggregation: average
+            radius: 0.8
+            intensity: 1.2
+            maxColor: "#b71c1c"
+            midColor: "#f9ab00"
+            minColor: "#1a73e8"
+          legends:
+            weight:
+              position: top
+              showTitle: false
+
+      - id: routes
+        type: connection_map
+        rect: { x: 50, y: 950, width: 550, height: 400 }
+        dataSource: lsa_shipping_routes
+        connectWith: [Origin Lat Long, Destination Lat Long]
+        colorMetric: Shipments
+        style:
+          connections:
+            weight: 0.7
+            geodesic: true
+
+      - id: sales_and_quantity
+        type: composite_map
+        rect: { x: 650, y: 950, width: 500, height: 400 }
+        dataSource: lsa_orders
+        location: Country
+        colorMetric: Sales
+        additionalMetric: Quantity
+        style:
+          additionalLayer:
+            maxBarRadius: 0.8
+            opacity: 60
+            color: "#e64a19"
+          legends:
+            height:
+              position: top
+
+      # A composite map laid flat.
+      - id: flat_composite
+        type: composite_map
+        rect: { x: 50, y: 1400, width: 550, height: 400 }
+        dataSource: lsa_orders
+        location: Country
+        colorMetric: Sales
+        additionalMetric: Quantity
+        style:
+          additionalLayer:
+            threeDimensional: false
+
+      # One row of places, joined in the order of a sort.
+      - id: city_path
+        type: connection_map
+        rect: { x: 650, y: 1400, width: 500, height: 400 }
+        dataSource: lsa_orders
+        connectWith: [City]
+        sort: { field: City, direction: ascending }

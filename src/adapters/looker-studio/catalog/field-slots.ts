@@ -93,6 +93,17 @@ export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
     optionalMetric: "actionMetricSelectorList",
     dateRangeDimension: "dateRangeDimension",
   },
+  geo_chart: { ...cartesianFields, metric: "geoMetric" },
+  google_map: {
+    location: "googlemapDimension",
+    connectWith: "googlemapConnectWith",
+    tooltip: "googlemapTooltipDimension",
+    mapColorDimension: "googlemapColorDimension",
+    sizeMetric: "googlemapMetricSize",
+    colorMetric: "googlemapMetricColor",
+    additionalMetric: "googlemapComboAdditionalMetric",
+    dateRangeDimension: "dateRangeDimension",
+  },
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -136,4 +147,6 @@ export const sortLayouts: Record<
       direction: "columnSortDir0",
     },
   },
+  geo_chart: {},
+  google_map: { primary: singleSort },
 };

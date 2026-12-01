@@ -44,4 +44,11 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   pivot_table: "ピボット テーブル",
   pivot_table_with_bars: "棒付きピボット テーブル",
   pivot_table_with_heatmap: "ヒートマップ付きピボット テーブル",
+  geo_chart: "マップチャート",
+  bubble_map: "バブルマップ",
+  filled_map: "塗り分けマップ",
+  heatmap_map: "ヒートマップ",
+  line_map: "ラインマップ",
+  connection_map: "接続マップ",
+  composite_map: "複合地図",
 };

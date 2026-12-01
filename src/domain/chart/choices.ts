@@ -260,3 +260,21 @@ export const timelineCornerRadii = [
 ] as const;
 
 export const barScalings = ["zero", "minimum"] as const;
+
+export const mapTypes = ["roadmap", "satellite"] as const;
+
+export const mapStyles = ["theme", "silver", "standard", "dark"] as const;
+
+export const mapLegendPositions = [
+  "none",
+  "bottom",
+  "top",
+  "left",
+  "right",
+] as const;
+
+export const mapLegendLines = [1, 2, 3, 4, 5] as const;
+
+export const heatmapAggregations = ["sum", "average"] as const;
+
+export const lineMapVertexLimits = [100000, 1000000] as const;

@@ -1,0 +1,42 @@
+# Every option a geo chart takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: sales_by_country
+        type: geo_chart
+        rect: { x: 50, y: 50, width: 600, height: 400 }
+        dataSource: lsa_orders
+        dimension: Country
+        drillDownDimensions: [Country, City]
+        metric: Sales
+        optionalMetrics: [Profit, Quantity]
+        dateRangeDimension: Order Datetime
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Country
+          optionalMetrics: true
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Sales by country
+          colors:
+            max: "#0f9d58"
+            mid: "#fff3e0"
+            min: "#e64a19"
+            noData: "#d9d9d9"
+          fontFamily: Roboto
+          showLegend: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      - id: orders_by_country
+        type: geo_chart
+        rect: { x: 700, y: 50, width: 450, height: 400 }
+        dataSource: lsa_orders
+        dimension: Country
+        metric: Quantity
+        setup:
+          metricSliders: true
