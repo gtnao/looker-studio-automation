@@ -7,6 +7,8 @@ import { funnelSchema } from "./chart/funnel";
 import { gaugeSchema } from "./chart/gauge";
 import { histogramSchema } from "./chart/histogram";
 import { pieSchema } from "./chart/pie";
+import { pivotTableSchema } from "./chart/pivot-table";
+import { sankeySchema } from "./chart/sankey";
 import { scatterSchema } from "./chart/scatter";
 import {
   dimensionScorecardSchema,
@@ -14,6 +16,7 @@ import {
 } from "./chart/scorecard";
 import { tableSchema } from "./chart/table";
 import { timeSeriesSchema } from "./chart/time-series";
+import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
 
@@ -39,6 +42,9 @@ export const componentSchema = z.discriminatedUnion("type", [
   waterfallSchema,
   histogramSchema,
   treemapSchema,
+  sankeySchema,
+  timelineSchema,
+  pivotTableSchema,
 ]);
 
 const pageSchema = z.strictObject({

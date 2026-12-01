@@ -99,6 +99,50 @@ describe("planDashboard", () => {
   });
 });
 
+describe("planDashboard, for a list of fields an option calls up", () => {
+  it("sets the list right after the option, ahead of what depends on it", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "sales",
+              type: "column",
+              rect: { x: 50, y: 50, width: 500, height: 300 },
+              dataSource: "orders",
+              dimension: "Category",
+              drillDownDimensions: ["Category", "Subcategory"],
+              metrics: ["Sales"],
+              setup: {
+                metricSliders: true,
+                defaultDrillDownLevel: "Subcategory",
+                drillDown: true,
+              },
+            },
+          ],
+        },
+      ],
+    });
+
+    const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps;
+
+    expect(steps?.slice(3)).toEqual([
+      { kind: "setOption", path: ["setup", "drillDown"], value: true },
+      {
+        kind: "setFields",
+        slot: "dimension",
+        fields: ["Category", "Subcategory"],
+      },
+      {
+        kind: "setOption",
+        path: ["setup", "defaultDrillDownLevel"],
+        value: "Subcategory",
+      },
+      { kind: "setOption", path: ["setup", "metricSliders"], value: true },
+    ]);
+  });
+});
+
 describe("fieldProperties", () => {
   // A property the plan does not know would be validated and then dropped.
   it.each(

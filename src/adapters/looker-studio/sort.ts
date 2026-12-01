@@ -30,7 +30,7 @@ async function setNumberedSorts(sorts: Sort[]): Promise<void> {
   for (const [index, sort] of sorts.entries()) {
     const position = index + 1;
     if (cellNow(fieldCell(position)) == null) {
-      await addField(await findCell(addCell(position)), sort.field);
+      await addField(addCell(position), sort.field);
     }
     await setFieldList(fieldCell(position), [sort.field]);
     await setDirection(directionCell(position), position, sort.direction);

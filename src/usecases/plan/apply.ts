@@ -20,22 +20,36 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
     const outcome = await deps.editor.setReportOption(step);
     report.push({ step, outcome });
   }
-  const components: ComponentReport[] = [];
+  const applied: Applied[] = [];
   for (const page of input.plan.pages) {
     for (const component of page.components) {
-      components.push(await applyComponent(deps.editor, component));
+      applied.push(await applyComponent(deps.editor, component));
     }
+  }
+  // The charts are looked at last: a chart redraws after each step, and what
+  // counts is what it shows once the plan has run.
+  const components: ComponentReport[] = [];
+  for (const { component, ...rest } of applied) {
+    const drawn =
+      component == null
+        ? notPlaced
+        : await deps.editor.checkDrawn({ component });
+    components.push({ ...rest, drawn });
   }
   return { ok: true, report: { report, components } };
 }
 
+type Applied = Omit<ComponentReport, "drawn"> & {
+  component: ComponentHandle | null;
+};
+
 async function applyComponent(
   editor: Editor,
   plan: ComponentPlan,
-): Promise<ComponentReport> {
+): Promise<Applied> {
   const placed = await editor.addChart({ chart: plan.chart, rect: plan.rect });
   if (!placed.ok) {
-    return { id: plan.id, placed, steps: [] };
+    return { id: plan.id, placed, steps: [], component: null };
   }
   const steps: StepReport[] = [];
   for (const step of plan.steps) {
@@ -44,7 +58,12 @@ async function applyComponent(
     const outcome = await applyStep(editor, placed.component, step);
     steps.push({ step, outcome });
   }
-  return { id: plan.id, placed: { ok: true }, steps };
+  return {
+    id: plan.id,
+    placed: { ok: true },
+    steps,
+    component: placed.component,
+  };
 }
 
 function applyStep(
@@ -77,3 +96,5 @@ function applyStep(
       });
   }
 }
+
+const notPlaced = { ok: false, message: "The chart was not placed" } as const;

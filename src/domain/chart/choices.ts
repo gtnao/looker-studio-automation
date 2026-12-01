@@ -232,3 +232,31 @@ export const treemapLabels = [
   "dimension_and_value",
   "dimension_and_percent",
 ] as const;
+
+export const rowLimits = [
+  5, 10, 20, 25, 50, 100, 250, 500, 1000, 2500, 5000,
+] as const;
+
+// Which end of a link a viewer's click on it filters by.
+export const sankeyFilterEnds = ["source", "target", "both"] as const;
+
+export const sankeyLinkColors = [
+  "default",
+  "source",
+  "target",
+  "gradient",
+] as const;
+
+export const sankeyIterations = [0, 16, 32, 38, 44, 50, 56, 62] as const;
+
+export const sankeyNodeThicknesses = [
+  5, 10, 15, 20, 25, 30, 35, 40, 45, 50,
+] as const;
+
+export const sankeyNodePaddings = [10, 20, 30, 40, 50, 60] as const;
+
+export const timelineCornerRadii = [
+  0, 1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100,
+] as const;
+
+export const barScalings = ["zero", "minimum"] as const;

@@ -30,6 +30,13 @@ export const chartFamilies = {
   waterfall: ["waterfall"],
   histogram: ["histogram"],
   treemap: ["treemap"],
+  sankey: ["sankey"],
+  timeline: ["timeline"],
+  pivot_table: [
+    "pivot_table",
+    "pivot_table_with_bars",
+    "pivot_table_with_heatmap",
+  ],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

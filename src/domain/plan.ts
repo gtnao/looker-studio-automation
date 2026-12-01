@@ -53,14 +53,33 @@ function planComponent(component: Component): ComponentPlan {
       // Sorting follows the fields: a chart sorts by what it shows.
       ...sortSteps(component),
       ...rangeSteps(component),
-      ...optionSteps(["setup"], "setup" in component ? component.setup : null),
-      // These fields appear once the option that calls for them is on.
-      ...gatedFieldProperties.flatMap((property) =>
-        fieldSteps(component, property),
-      ),
+      ...setupSteps(component),
       ...optionSteps(["style"], component.style),
     ],
   };
+}
+
+// The setup options, with each list of fields that an option calls up set
+// right after that option: the options that follow may depend on what the
+// list holds (a default level is one of the levels), and a chart left with
+// the option on and the list empty is one the editor cannot save.
+function setupSteps(component: Component): Step[] {
+  const steps: Step[] = optionSteps(
+    ["setup"],
+    "setup" in component ? component.setup : null,
+  );
+  for (const property of gatedFieldProperties) {
+    const gate = steps.findIndex(
+      (step) =>
+        step.kind === "setOption" && step.path.join(".") === property.after,
+    );
+    steps.splice(
+      gate === -1 ? steps.length : gate + 1,
+      0,
+      ...fieldSteps(component, property),
+    );
+  }
+  return steps;
 }
 
 function fieldSteps(
@@ -127,26 +146,55 @@ function optionSteps(path: OptionPath, node: unknown): ReportStep[] {
 export const fieldProperties = [
   { property: "dimensions", slot: "dimension" },
   { property: "dimension", slot: "dimension" },
+  { property: "rowDimensions", slot: "rowDimension" },
+  { property: "columnDimensions", slot: "columnDimension" },
+  { property: "rowLabel", slot: "rowLabel" },
+  { property: "barLabel", slot: "barLabel" },
+  { property: "startTime", slot: "startTime" },
+  { property: "endTime", slot: "endTime" },
+  { property: "duration", slot: "duration" },
+  { property: "tooltip", slot: "tooltip" },
   { property: "breakdownDimension", slot: "breakdownDimension" },
   { property: "metrics", slot: "metric" },
   { property: "metric", slot: "metric" },
   { property: "metricX", slot: "metricX" },
   { property: "metricY", slot: "metricY" },
   { property: "metricSize", slot: "metricSize" },
+  { property: "weightMetric", slot: "weightMetric" },
   { property: "colorMetric", slot: "colorMetric" },
   { property: "secondaryLabelMetric", slot: "secondaryLabelMetric" },
   { property: "sparklineDimension", slot: "sparklineDimension" },
   { property: "dateRangeDimension", slot: "dateRangeDimension" },
 ] as const;
 
+// The properties whose fields the chart has a list for only once an option is
+// set, and the option that calls the list up.
 export const gatedFieldProperties = [
-  { property: "drillDownDimensions", slot: "dimension" },
-  { property: "optionalMetrics", slot: "optionalMetric" },
-  { property: "comparisonMetric", slot: "comparisonMetric" },
-  { property: "colorDimension", slot: "colorDimension" },
+  {
+    property: "drillDownDimensions",
+    slot: "dimension",
+    after: "setup.drillDown",
+  },
+  {
+    property: "optionalMetrics",
+    slot: "optionalMetric",
+    after: "setup.optionalMetrics",
+  },
+  {
+    property: "comparisonMetric",
+    slot: "comparisonMetric",
+    after: "setup.comparison.type",
+  },
+  {
+    property: "colorDimension",
+    slot: "colorDimension",
+    after: "setup.colorBy",
+  },
 ] as const;
 
 export const sortProperties = [
   { property: "sort", target: "primary" },
   { property: "secondarySort", target: "secondary" },
+  { property: "rowSort", target: "row" },
+  { property: "columnSort", target: "column" },
 ] as const;

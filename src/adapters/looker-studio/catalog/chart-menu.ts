@@ -39,4 +39,9 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   waterfall: "ウォーターフォール",
   histogram: "ヒストグラム",
   treemap: "ツリーマップ",
+  sankey: "サンキー",
+  timeline: "タイムライン",
+  pivot_table: "ピボット テーブル",
+  pivot_table_with_bars: "棒付きピボット テーブル",
+  pivot_table_with_heatmap: "ヒートマップ付きピボット テーブル",
 };

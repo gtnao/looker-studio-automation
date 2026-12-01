@@ -2,7 +2,12 @@ import { familyOf } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
-import { componentRect, drawChart, selectComponent } from "./canvas";
+import {
+  componentError,
+  componentRect,
+  drawChart,
+  selectComponent,
+} from "./canvas";
 import { type Binding, bindingAt } from "./catalog/binding";
 import { chartMenuLabels } from "./catalog/chart-menu";
 import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
@@ -10,7 +15,7 @@ import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
 import { chooseDataSource } from "./data-source";
 import { setFieldList } from "./fields";
-import { dismissOverlays } from "./overlay";
+import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
 import {
   cellNow,
   findCell,
@@ -19,10 +24,32 @@ import {
   showReportPanel,
 } from "./panel";
 import { setRangeList } from "./ranges";
+import { watchRequests } from "./requests";
 import { setSorts } from "./sort";
-import { waitFor } from "./wait";
+import { sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
+  const requests = watchRequests();
+  // A step starts once the editor has finished with the step before it, and
+  // answers once the editor has saved what the step changed: a change made
+  // while the last one is still being saved can be saved out of order, and
+  // leave the chart in a state the editor then refuses.
+  const attempt = async <Value extends object>(
+    action: () => Promise<Value>,
+  ): Promise<EditorResult<Value>> => {
+    await requests.idle();
+    requests.takeFailures();
+    const result = await tryTo(action);
+    await requests.idle();
+    const failures = requests.takeFailures();
+    if (result.ok && failures.length > 0) {
+      return {
+        ok: false,
+        message: `The editor's request failed: ${failures.join(", ")}`,
+      };
+    }
+    return result;
+  };
   return {
     addChart: ({ chart, rect }) =>
       attempt(async () => {
@@ -40,11 +67,13 @@ export function createLookerStudioEditor(): Editor {
     setFields: ({ component, slot, fields }) =>
       attempt(async () => {
         await focus(component, "setup");
-        const cell = fieldSlotCells[familyOf(component.chart)][slot];
-        if (cell == null) {
+        const cells = fieldSlotCells[familyOf(component.chart)][slot];
+        if (cells == null) {
           throw new Error(`A ${component.chart} has no ${slot} fields`);
         }
-        await setFieldList(cell, fields);
+        const [first, second] = typeof cells === "string" ? [cells] : cells;
+        const moved = second != null && cellNow(first) == null;
+        await setFieldList(moved ? second : first, fields);
         return {};
       }),
     setSort: ({ component, target, sorts }) =>
@@ -61,6 +90,17 @@ export function createLookerStudioEditor(): Editor {
       attempt(async () => {
         await focus(component, "setup");
         await setRangeList(ranges);
+        return {};
+      }),
+    checkDrawn: ({ component }) =>
+      tryTo(async () => {
+        await requests.idle();
+        // The chart draws what the last request brought a moment after it.
+        await sleep(drawWait);
+        const error = componentError(component.id);
+        if (error != null) {
+          throw new Error(`The chart shows an error: ${error}`);
+        }
         return {};
       }),
     setOption: ({ component, path, value }) =>
@@ -85,16 +125,26 @@ export function createLookerStudioEditor(): Editor {
   };
 }
 
-async function attempt<Value extends object>(
+async function tryTo<Value extends object>(
   action: () => Promise<Value>,
 ): Promise<EditorResult<Value>> {
   try {
-    return { ok: true, ...(await action()) };
+    const value = await action();
+    // A step can leave every field as asked and the report unsaved: the
+    // editor says so in a dialog, a moment after the change.
+    const said = closeUnexpectedDialog();
+    if (said != null) {
+      return { ok: false, message: `The editor reported: ${said}` };
+    }
+    return { ok: true, ...value };
   } catch (error) {
+    const said = closeUnexpectedDialog();
     await dismissOverlays();
+    const message = error instanceof Error ? error.message : String(error);
     return {
       ok: false,
-      message: error instanceof Error ? error.message : String(error),
+      message:
+        said == null ? message : `${message} (the editor reported: ${said})`,
     };
   }
 }
@@ -164,3 +214,5 @@ function expectRect(id: string, rect: Rect): void {
 
 const attempts = 3;
 const settleWait = 3000;
+
+const drawWait = 1500;

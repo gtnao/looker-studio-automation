@@ -1,4 +1,4 @@
-import { elements, isVisible, pressEscape } from "./dom";
+import { elements, isVisible, pressEscape, textOf } from "./dom";
 import { sleep } from "./wait";
 
 // Menus, option lists and dialogs the editor draws above the page.
@@ -17,6 +17,29 @@ export async function dismissOverlays(): Promise<void> {
     await sleep(300);
   }
 }
+
+// A dialog the editor put up on its own, over whatever was being done: it
+// could not save the report, or lost its connection. Answers what the dialog
+// says, having closed it, or null when there is none.
+export function closeUnexpectedDialog(): string | null {
+  const dialog = elements(document, "mat-dialog-container")
+    .filter(isVisible)
+    .find((candidate) => candidate.querySelector(ownDialogSelector) == null);
+  if (dialog == null) {
+    return null;
+  }
+  const heading = dialog.querySelector("h1, h2, h3, [mat-dialog-title]");
+  const said = textOf(heading ?? dialog).slice(0, maxSaidLength);
+  // The last button closes the dialog. The ones before it act on the report
+  // (reload it, discard the changes).
+  elements(dialog, "button").filter(isVisible).at(-1)?.click();
+  return said;
+}
+
+const maxSaidLength = 120;
+
+// The dialogs a step opens itself.
+const ownDialogSelector = "color-dialog, custom-color-picker";
 
 const overlaySelector = [
   ".mat-mdc-menu-panel",

@@ -40,6 +40,9 @@ export interface Editor {
     path: OptionPath;
     value: OptionValue;
   }): Promise<EditorResult>;
+  // Answers ok when the chart shows its data, and with the error the editor
+  // shows in its place when it does not.
+  checkDrawn(args: { component: ComponentHandle }): Promise<EditorResult>;
 }
 
 export type ComponentHandle = { id: string; chart: ChartKind };

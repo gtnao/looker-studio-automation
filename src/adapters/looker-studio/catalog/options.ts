@@ -7,10 +7,13 @@ import type { GaugeOptions } from "@/domain/chart/gauge";
 import type { HistogramOptions } from "@/domain/chart/histogram";
 import type { ChartFamily } from "@/domain/chart/kind";
 import type { PieOptions } from "@/domain/chart/pie";
+import type { PivotTableOptions } from "@/domain/chart/pivot-table";
+import type { SankeyOptions } from "@/domain/chart/sankey";
 import type { ScatterOptions } from "@/domain/chart/scatter";
 import type { ScorecardOptions } from "@/domain/chart/scorecard";
 import type { TableOptions } from "@/domain/chart/table";
 import type { TimeSeriesOptions } from "@/domain/chart/time-series";
+import type { TimelineOptions } from "@/domain/chart/timeline";
 import type { TreemapOptions } from "@/domain/chart/treemap";
 import type { WaterfallOptions } from "@/domain/chart/waterfall";
 import { areaBindings } from "./area";
@@ -22,10 +25,13 @@ import { funnelBindings } from "./funnel";
 import { gaugeBindings } from "./gauge";
 import { histogramBindings } from "./histogram";
 import { pieBindings } from "./pie";
+import { pivotTableBindings } from "./pivot-table";
+import { sankeyBindings } from "./sankey";
 import { scatterBindings } from "./scatter";
 import { scorecardBindings } from "./scorecard";
 import { tableBindings } from "./table";
 import { timeSeriesBindings } from "./time-series";
+import { timelineBindings } from "./timeline";
 import { treemapBindings } from "./treemap";
 import { waterfallBindings } from "./waterfall";
 
@@ -44,6 +50,9 @@ type OptionsOf = {
   waterfall: WaterfallOptions;
   histogram: HistogramOptions;
   treemap: TreemapOptions;
+  sankey: SankeyOptions;
+  timeline: TimelineOptions;
+  pivot_table: PivotTableOptions;
 };
 
 export const optionBindings: {
@@ -63,4 +72,7 @@ export const optionBindings: {
   waterfall: waterfallBindings,
   histogram: histogramBindings,
   treemap: treemapBindings,
+  sankey: sankeyBindings,
+  timeline: timelineBindings,
+  pivot_table: pivotTableBindings,
 };

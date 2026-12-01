@@ -1,0 +1,47 @@
+# Every option a Sankey chart takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: user_flows
+        type: sankey
+        rect: { x: 50, y: 50, width: 700, height: 450 }
+        dataSource: lsa_user_flows
+        dimensions: [Source, Landing Page]
+        weightMetric: Users
+        dateRangeDimension: Month
+        setup:
+          rowLimit: 100
+          interactions:
+            filterBy: both
+        style:
+          title:
+            show: true
+            text: Where visitors go
+          coloring:
+            by: position
+          labels:
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#434343"
+            bold: true
+          linkColor: source
+          iterations: 50
+          nodeThickness: 20
+          nodePadding: 20
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      - id: outcomes
+        type: sankey
+        rect: { x: 800, y: 50, width: 350, height: 450 }
+        dataSource: lsa_user_flows
+        dimensions: [Source, Outcome]
+        weightMetric: Users
+        setup:
+          interactions:
+            crossFilter: false
+        style:
+          coloring:
+            by: single
+          linkColor: default

@@ -1,0 +1,74 @@
+# Every option a pivot table takes, each set to something other than what the
+# editor gives a new table.
+pages:
+  - components:
+      - id: sales_pivot
+        type: pivot_table
+        rect: { x: 50, y: 50, width: 750, height: 400 }
+        dataSource: lsa_orders
+        rowDimensions: [Category, Subcategory]
+        columnDimensions: [Region]
+        metrics: [Sales, Profit]
+        optionalMetrics: [Quantity]
+        dateRangeDimension: Order Datetime
+        rowSort: { field: Sales, direction: ascending }
+        columnSort: { field: Profit, direction: ascending }
+        setup:
+          expandCollapse: true
+          defaultExpandLevel: Subcategory
+          optionalMetrics: true
+          rowTotals: true
+          rowLimit: 20
+          columnLimit: 3
+          interactions:
+            crossFilter: false
+            openLinksInNewTab: false
+        style:
+          title:
+            show: true
+            text: Sales by category and region
+          header:
+            fontFamily: Georgia
+            fontSize: 12
+            fontColor: "#b71c1c"
+            wrapColumnHeaders: true
+            wrapRowHeaders: true
+          colors:
+            headerBackground: "#fff3e0"
+            cellBorder: "#999999"
+            highlight: "#fce8e6"
+            oddRow: "#ffffff"
+            evenRow: "#f3f3f3"
+          labels:
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#434343"
+            grandTotalLabel: All
+          missingData: zero
+          metricColumns:
+            - type: bar
+              color: "#0f9d58"
+              showNumber: true
+              barScaling: zero
+            - type: number
+              compactNumbers: true
+              decimalPrecision: "1"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # Totals for the columns, which a table has while its rows do not open
+      # and shut.
+      - id: heat_pivot
+        type: pivot_table_with_heatmap
+        rect: { x: 50, y: 500, width: 600, height: 350 }
+        dataSource: lsa_orders
+        rowDimensions: [Channel]
+        columnDimensions: [Segment]
+        metrics: [Quantity]
+        setup:
+          columnTotals: true
+        style:
+          heatmapTextContrast: high
+          metricColumns:
+            - color: "#e64a19"

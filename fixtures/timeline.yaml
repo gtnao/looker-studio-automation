@@ -1,0 +1,77 @@
+# Every option a timeline chart takes, each set to something other than what
+# the editor gives a new chart.
+pages:
+  - components:
+      - id: project_plan
+        type: timeline
+        rect: { x: 50, y: 50, width: 800, height: 450 }
+        dataSource: lsa_project_tasks
+        rowLabel: Project
+        barLabel: Task
+        startTime: Start Date
+        endTime: End Date
+        tooltip: Owner
+        sort: { field: Start Date, direction: descending }
+        setup:
+          rowLimit: 100
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Project plan
+          coloring:
+            by: position
+          missingData: dash
+          bars:
+            labelFontFamily: Roboto
+            labelFontSize: 10
+            cornerRadius: 10
+          groupByRowLabel: true
+          rowLabels:
+            fontFamily: Roboto
+            fontSize: 12
+            fontColor: "#1a73e8"
+            bold: true
+            italic: true
+          chartBackground: "#fafafa"
+          alternateRowColors: false
+          axes:
+            lineColor: "#666666"
+            showYLine: false
+            showXLine: false
+          xAxisLabels:
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#666666"
+            bold: true
+            italic: true
+          grid:
+            xLineStyle: dotted
+            xLineColor: "#d9d9d9"
+            yLineStyle: dashed
+            yLineColor: "#b7b7b7"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      - id: phases
+        type: timeline
+        rect: { x: 50, y: 550, width: 800, height: 300 }
+        dataSource: lsa_project_tasks
+        rowLabel: Phase
+        startTime: Start Datetime
+        endTime: End Datetime
+        style:
+          coloring:
+            by: single
+          bars:
+            showLabels: false
+            cornerRadius: auto
+          rowLabels:
+            fontSize: auto
+          axes:
+            show: false
+          grid:
+            showXLines: false
+            showYLines: false

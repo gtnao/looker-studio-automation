@@ -29,6 +29,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
     setSort: (args) => answer("setSort", args, {}),
     setRanges: (args) => answer("setRanges", args, {}),
     setOption: (args) => answer("setOption", args, {}),
+    checkDrawn: (args) => answer("checkDrawn", args, {}),
   };
   return { editor, calls };
 }

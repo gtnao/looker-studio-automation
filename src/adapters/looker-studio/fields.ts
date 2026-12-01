@@ -1,5 +1,5 @@
 import { elements, textOf, typeInto } from "./dom";
-import { findCell } from "./panel";
+import { cellNow, findCell } from "./panel";
 import { waitFor } from "./wait";
 
 // Makes a field list of the selected chart hold exactly these fields, in this
@@ -8,35 +8,40 @@ export async function setFieldList(
   cellKey: string,
   fields: string[],
 ): Promise<void> {
-  const cell = await findCell(cellKey);
+  // The editor redraws the list when the chart's data source or one of its
+  // options has just changed, so the list is looked up again at every turn,
+  // not held on to.
+  const list = () => findCell(cellKey);
   for (const [index, field] of fields.entries()) {
-    if (holds(cell, index, field)) {
+    if (holds(await list(), index, field)) {
       continue;
     }
-    const chip = chips(cell)[index];
+    const chip = chips(await list())[index];
     if (chip == null) {
-      await addField(cell, field);
+      await addField(cellKey, field);
     } else {
       await replaceField(chip, field);
     }
     await waitFor(`${cellKey}[${index}] to become ${field}`, () => {
-      return holds(cell, index, field);
+      const cell = cellNow(cellKey);
+      return cell != null && holds(cell, index, field);
     });
   }
   // A new chart comes with fields of its own, which may be more than asked for.
-  while (chips(cell).length > fields.length) {
-    await removeLastField(cell);
+  while (chips(await list()).length > fields.length) {
+    await removeLastField(await list());
   }
 }
 
-export async function addField(
-  cell: HTMLElement,
-  field: string,
-): Promise<void> {
-  const add = cell.querySelector<HTMLElement>("button.add-chip");
-  if (add == null) {
-    throw new Error("The field list takes no more fields");
-  }
+// Adds a field at the end of a list. A list that is full has no button to add
+// one with, and a list that is being redrawn has none yet, so the button is
+// waited for.
+export async function addField(cellKey: string, field: string): Promise<void> {
+  const add = await waitFor(
+    `a place for another field in ${cellKey}`,
+    () => cellNow(cellKey)?.querySelector<HTMLElement>("button.add-chip"),
+    addButtonWait,
+  );
   await pickField(add, field);
 }
 
@@ -122,3 +127,4 @@ function fieldName(chip: HTMLElement): string {
 
 const pickerAttempts = 3;
 const pickerWait = 2500;
+const addButtonWait = 4000;

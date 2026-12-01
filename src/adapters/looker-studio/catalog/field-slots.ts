@@ -8,7 +8,9 @@ const singleSort: SortLayout = {
   direction: "sortDir",
 };
 
-const cartesianFields: Partial<Record<FieldSlot, string>> = {
+type SlotCells = Partial<Record<FieldSlot, string | [string, string]>>;
+
+const cartesianFields: SlotCells = {
   dimension: "actionConceptList",
   breakdownDimension: "breakdownDimension",
   metric: "metrics",
@@ -17,11 +19,10 @@ const cartesianFields: Partial<Record<FieldSlot, string>> = {
 };
 
 // The key of the setup field that holds each slot's fields, for the slots a
-// family of charts has.
-export const fieldSlotCells: Record<
-  ChartFamily,
-  Partial<Record<FieldSlot, string>>
-> = {
+// family of charts has. Where a slot has more than one key, the editor swaps
+// the field for another with the same contents when an option is set, and
+// the list is whichever of them is on screen.
+export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
   table: {
     dimension: "actionConceptList",
     metric: "metrics",
@@ -70,6 +71,28 @@ export const fieldSlotCells: Record<
     optionalMetric: "actionMetricSelectorList",
     dateRangeDimension: "dateRangeDimension",
   },
+  sankey: {
+    dimension: "defaultDimension",
+    weightMetric: "sankeyWeightMetric",
+    dateRangeDimension: "dateRangeDimension",
+  },
+  timeline: {
+    rowLabel: "timelineDimensionRowLabel",
+    barLabel: "timelineDimensionBarLabel",
+    startTime: "timelineDimensionStartTime",
+    endTime: "timelineDimensionEndTime",
+    duration: "timelineDimensionDuration",
+    tooltip: "timelineDimensionTooltip",
+    dateRangeDimension: "dateRangeDimension",
+  },
+  pivot_table: {
+    // The rows move to the second field while they open and shut.
+    rowDimension: ["pivotTableRowDimensions", "actionConceptList"],
+    columnDimension: "pivotTableColDimensions",
+    metric: "metrics",
+    optionalMetric: "actionMetricSelectorList",
+    dateRangeDimension: "dateRangeDimension",
+  },
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -103,4 +126,14 @@ export const sortLayouts: Record<
   waterfall: { primary: singleSort },
   histogram: {},
   treemap: {},
+  sankey: {},
+  timeline: { primary: singleSort },
+  pivot_table: {
+    row: { kind: "single", field: "rowSortColumn0", direction: "rowSortDir0" },
+    column: {
+      kind: "single",
+      field: "columnSortColumn0",
+      direction: "columnSortDir0",
+    },
+  },
 };

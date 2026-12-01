@@ -39,6 +39,7 @@ describe("applyPlan", () => {
         {
           id: "sales",
           placed: { ok: true },
+          drawn: { ok: true },
           steps: [
             {
               step: { kind: "bindDataSource", dataSource: "orders" },
@@ -71,6 +72,7 @@ describe("applyPlan", () => {
       "addChart",
       "bindDataSource",
       "setFields",
+      "checkDrawn",
     ]);
   });
 
@@ -84,11 +86,23 @@ describe("applyPlan", () => {
         id: "sales",
         placed: { ok: false, message: "addChart refused" },
         steps: [],
+        drawn: { ok: false, message: "The chart was not placed" },
       },
     ]);
     expect(calls.map((call) => call.method)).toEqual([
       "setReportOption",
       "addChart",
     ]);
+  });
+
+  it("reports a chart that took every step and shows an error", async () => {
+    const { editor } = createFakeEditor({ refuse: ["checkDrawn"] });
+
+    const result = await applyPlan({ deps: { editor }, input: { plan } });
+
+    expect(result.report.components[0]?.drawn).toEqual({
+      ok: false,
+      message: "checkDrawn refused",
+    });
   });
 });

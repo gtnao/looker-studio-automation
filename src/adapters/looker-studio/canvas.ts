@@ -1,6 +1,6 @@
 import { gridSize } from "@/domain/grid";
 import type { Rect } from "@/domain/rect";
-import { dispatchMouse, elements, isVisible } from "./dom";
+import { dispatchMouse, elements, isVisible, textOf } from "./dom";
 import { sleep, waitFor } from "./wait";
 
 // Draws a new chart on the canvas and answers the id the editor gave it. The
@@ -33,6 +33,18 @@ export async function selectComponent(id: string): Promise<void> {
   dispatchMouse(target, "mouseup", center);
   dispatchMouse(target, "click", center);
   await waitFor(`chart ${id} to be selected`, () => isSelected(id));
+}
+
+// What the editor shows in place of a chart it could not draw, or null when
+// the chart is drawn.
+export function componentError(id: string): string | null {
+  const error = componentElement(id).querySelector(errorSelector);
+  if (error == null) {
+    return null;
+  }
+  return elements(error, ".error-title, .error-description")
+    .map(textOf)
+    .join(" ");
 }
 
 export function componentRect(id: string): Rect {
@@ -112,17 +124,40 @@ function bringIntoView(canvas: HTMLElement, rect: Rect): void {
     return;
   }
   const box = canvas.getBoundingClientRect();
+  const view = scroller.getBoundingClientRect();
   const zoom = box.width / Number.parseFloat(canvas.style.width);
   // Where the canvas starts in what the scroller scrolls.
-  const canvasTop =
-    box.top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-  const top = canvasTop + rect.y * zoom;
-  const bottom = top + rect.height * zoom;
-  if (top < scroller.scrollTop) {
-    scroller.scrollTop = top;
-  } else if (bottom > scroller.scrollTop + scroller.clientHeight) {
-    scroller.scrollTop = bottom - scroller.clientHeight;
+  const canvasTop = box.top - view.top + scroller.scrollTop;
+  const canvasLeft = box.left - view.left + scroller.scrollLeft;
+  scroller.scrollTop = scrollTo({
+    start: canvasTop + rect.y * zoom,
+    length: rect.height * zoom,
+    scrolled: scroller.scrollTop,
+    visible: scroller.clientHeight,
+  });
+  scroller.scrollLeft = scrollTo({
+    start: canvasLeft + rect.x * zoom,
+    length: rect.width * zoom,
+    scrolled: scroller.scrollLeft,
+    visible: scroller.clientWidth,
+  });
+}
+
+// How far to scroll along one axis for a span to be on screen: no further
+// than it takes.
+function scrollTo(span: {
+  start: number;
+  length: number;
+  scrolled: number;
+  visible: number;
+}): number {
+  if (span.start < span.scrolled) {
+    return span.start;
   }
+  if (span.start + span.length > span.scrolled + span.visible) {
+    return span.start + span.length - span.visible;
+  }
+  return span.scrolled;
 }
 
 function componentIds(): string[] {
@@ -151,6 +186,7 @@ const canvasSelector = ".reportArea";
 const scrollerSelector = ".mainBlock";
 const frameSelector = ".lego-component-repeat";
 const componentSelector = ".lego-component";
+const errorSelector = "ng2-component-error";
 const componentIdPattern = /\bcd-[a-z0-9]+\b/;
 
 const inset = gridSize / 4;

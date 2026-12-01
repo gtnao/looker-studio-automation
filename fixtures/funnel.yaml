@@ -19,16 +19,7 @@ pages:
             text: Purchase funnel
           shape: stepped
           dataLabels:
-            showDimension: false
-            format: number_and_percent
-            percentOf: previous
-            fontFamily: Roboto
-            fontSize: 12
-            fontColor: "#ffffff"
-            bold: true
-            italic: true
-            position: outside
-            backgroundColor: "#434343"
+            show: false
           coloring:
             by: single
             color: "#1a73e8"
@@ -37,7 +28,7 @@ pages:
             borderColor: "#cccccc"
             borderWeight: 1
 
-      # Heights in proportion, which an inverted funnel offers, and no labels.
+      # Heights in proportion, which an inverted funnel offers.
       - id: channel_funnel
         type: funnel_inverted
         rect: { x: 600, y: 50, width: 500, height: 400 }
@@ -52,6 +43,7 @@ pages:
           coloring:
             by: position
 
+      # The options of the data labels.
       - id: labelled_funnel
         type: funnel_stepped
         rect: { x: 50, y: 500, width: 500, height: 350 }
@@ -61,5 +53,28 @@ pages:
         sort: { field: Stage Order, direction: ascending }
         style:
           shape: smooth
+          dataLabels:
+            showDimension: false
+            format: number_and_percent
+            percentOf: previous
+            fontFamily: Roboto
+            fontSize: 12
+            fontColor: "#ffffff"
+            bold: true
+            italic: true
+            position: outside
+            backgroundColor: "#434343"
+          coloring:
+            by: dimension_value
+
+      # Labels that name the stage and leave its number out.
+      - id: named_funnel
+        type: funnel_smooth
+        rect: { x: 600, y: 500, width: 500, height: 350 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
           dataLabels:
             showMetric: false
