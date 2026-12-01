@@ -39,7 +39,10 @@ async function arrange(cellKey: string, fields: string[]): Promise<void> {
     // is swapped, since a list may not be left empty.
     while (
       !holds(await list(), index, field) &&
-      chips(await list()).length > Math.max(index + 1, 1)
+      chips(await list()).length > Math.max(index + 1, 1) &&
+      // A list of a fixed number of fields has none to drop: its fields are
+      // swapped.
+      canRemove(await list(), index)
     ) {
       await removeField(await list(), index);
     }
@@ -88,6 +91,10 @@ async function replaceField(chip: HTMLElement, field: string): Promise<void> {
 
 export async function removeLastField(cell: HTMLElement): Promise<void> {
   await removeField(cell, chips(cell).length - 1);
+}
+
+function canRemove(cell: HTMLElement, index: number): boolean {
+  return chips(cell)[index]?.querySelector(".remove-chip-button") != null;
 }
 
 async function removeField(cell: HTMLElement, index: number): Promise<void> {
