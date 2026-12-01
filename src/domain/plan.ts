@@ -8,6 +8,7 @@ import {
 } from "./conditional-format";
 import type { Component, Dashboard } from "./dashboard";
 import type { ComparisonDateRange, DateRange } from "./date-range";
+import type { FieldEdit } from "./field-edit";
 import { type Filter, type FilterExpression, filterRows } from "./filter";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
@@ -39,6 +40,7 @@ export type Step =
   | { kind: "setDateRange"; range: DateRange }
   | { kind: "setComparisonDateRange"; range: ComparisonDateRange }
   | { kind: "setRanges"; ranges: number[] }
+  | { kind: "editField"; edit: FieldEdit }
   | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue }
   | { kind: "setValueColors"; colors: ValueColor[] };
@@ -106,6 +108,10 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       ...sortSteps(component),
       ...rangeSteps(component),
       ...setupSteps(component),
+      // A field is renamed once everything that names it has been set.
+      ...(component.fieldEdits ?? []).map(
+        (edit): Step => ({ kind: "editField", edit }),
+      ),
       ...optionSteps(["style"], component.style),
       // The formats color what the style has laid out.
       ...conditionalFormatSteps(component),

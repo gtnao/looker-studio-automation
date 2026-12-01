@@ -1,0 +1,38 @@
+# Fields changed as a chart uses them: the name it shows, and for a metric
+# how it is added up, compared and formatted.
+pages:
+  - components:
+      - id: edited_table
+        type: table
+        rect: { x: 50, y: 50, width: 700, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Category]
+        metrics: [Sales, Profit, Quantity, Cost]
+        sort:
+          - { field: Sales, direction: descending }
+        fieldEdits:
+          - { field: Category, name: Product line }
+          - {
+              field: Sales,
+              name: Average sale,
+              aggregation: average,
+              format: number_2,
+            }
+          - {
+              field: Profit,
+              name: Share of profit,
+              comparisonCalculation: percent_of_total,
+            }
+          - {
+              field: Quantity,
+              name: Running quantity,
+              runningCalculation: running_sum,
+            }
+          - { field: Cost, aggregation: maximum, format: financial_2 }
+      - id: edited_scorecard
+        type: scorecard
+        rect: { x: 800, y: 50, width: 300, height: 200 }
+        dataSource: lsa_orders
+        metric: Quantity
+        fieldEdits:
+          - { field: Quantity, name: Typical quantity, aggregation: median }

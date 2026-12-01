@@ -2,6 +2,7 @@ import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
 import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
+import type { FieldEdit } from "@/domain/field-edit";
 import type {
   FieldSlot,
   PlannedFilter,
@@ -52,6 +53,11 @@ export interface Editor {
   setComparisonDateRange(args: {
     component: ComponentHandle;
     range: ComparisonDateRange;
+  }): Promise<EditorResult>;
+  // Changes a field as the chart uses it.
+  editField(args: {
+    component: ComponentHandle;
+    edit: FieldEdit;
   }): Promise<EditorResult>;
   // Makes the chart's scale hold exactly these ranges, each named by where it
   // ends.

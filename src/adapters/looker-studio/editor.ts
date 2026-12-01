@@ -20,6 +20,7 @@ import { reportBindings } from "./catalog/report";
 import { setConditionalFormatList } from "./conditional-formats";
 import { chooseDataSource } from "./data-source";
 import { setComparisonDateRange, setDateRange } from "./date-range";
+import { editField } from "./field-edit";
 import { setFieldList } from "./fields";
 import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
@@ -122,6 +123,13 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "setup");
         await setComparisonDateRange(range);
+        return {};
+      }),
+    editField: ({ component, edit }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "setup");
+        const cells = Object.values(fieldSlotCells[familyOf(component.chart)]);
+        await editField(cells.flat(), edit);
         return {};
       }),
     setRanges: ({ component, ranges }) =>

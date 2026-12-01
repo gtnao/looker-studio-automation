@@ -95,6 +95,8 @@ function applyStep(
       return editor.setDateRange({ component, range: step.range });
     case "setComparisonDateRange":
       return editor.setComparisonDateRange({ component, range: step.range });
+    case "editField":
+      return editor.editField({ component, edit: step.edit });
     case "setRanges":
       return editor.setRanges({ component, ranges: step.ranges });
     case "setConditionalFormats":
