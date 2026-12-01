@@ -1,0 +1,14 @@
+engineStrict: true
+
+strictDepBuilds: true
+blockExoticSubdeps: true
+
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+
+trustPolicy: no-downgrade
+trustLockfile: false
+
+allowBuilds:
+  esbuild: false
