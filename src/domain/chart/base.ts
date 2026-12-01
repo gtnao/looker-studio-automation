@@ -4,4 +4,6 @@ import { rectSchema } from "../rect";
 export const componentBaseSchema = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9_]*$/),
   rect: rectSchema,
+  // The names of the report's filters this component's data passes through.
+  filters: z.array(z.string().min(1)).min(1).optional(),
 });

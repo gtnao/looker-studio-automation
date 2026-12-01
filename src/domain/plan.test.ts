@@ -99,6 +99,95 @@ describe("planDashboard", () => {
   });
 });
 
+describe("planDashboard, for a chart that names filters", () => {
+  const table = {
+    id: "sales",
+    type: "table" as const,
+    rect: { x: 50, y: 50, width: 500, height: 300 },
+    dataSource: "orders",
+    dimensions: ["Category"],
+    metrics: ["Sales"],
+  };
+
+  it("carries each filter whole, as rows of alternatives", () => {
+    const plan = planDashboard({
+      filters: [
+        {
+          name: "Large or online",
+          all: [
+            { field: "Sales", condition: "greater", value: 100 },
+            {
+              any: [
+                { field: "Channel", condition: "equals", value: "Online" },
+                { field: "Channel", condition: "is_null" },
+              ],
+            },
+          ],
+        },
+      ],
+      pages: [{ components: [{ ...table, filters: ["Large or online"] }] }],
+    });
+
+    expect(plan.pages[0]?.components[0]?.steps).toEqual([
+      { kind: "bindDataSource", dataSource: "orders" },
+      { kind: "setFields", slot: "dimension", fields: ["Category"] },
+      { kind: "setFields", slot: "metric", fields: ["Sales"] },
+      {
+        kind: "setFilters",
+        filters: [
+          {
+            name: "Large or online",
+            rows: [
+              [{ field: "Sales", condition: "greater", value: 100 }],
+              [
+                { field: "Channel", condition: "equals", value: "Online" },
+                { field: "Channel", condition: "is_null" },
+              ],
+            ],
+          },
+        ],
+      },
+    ]);
+  });
+});
+
+describe("dashboardSchema", () => {
+  const table = {
+    id: "sales",
+    type: "table",
+    rect: { x: 50, y: 50, width: 500, height: 300 },
+    dataSource: "orders",
+    dimensions: ["Category"],
+    metrics: ["Sales"],
+  };
+
+  it("refuses a chart that names a filter the report does not define", () => {
+    const parsed = dashboardSchema.safeParse({
+      pages: [{ components: [{ ...table, filters: ["Large"] }] }],
+    });
+
+    expect(parsed.error?.issues.map((issue) => issue.message)).toEqual([
+      "No filter is named Large",
+    ]);
+  });
+
+  it("refuses two filters of one name", () => {
+    const filter = {
+      name: "Large",
+      all: [{ field: "Sales", condition: "greater", value: 100 }],
+    };
+
+    const parsed = dashboardSchema.safeParse({
+      filters: [filter, filter],
+      pages: [{ components: [table] }],
+    });
+
+    expect(parsed.error?.issues.map((issue) => issue.message)).toEqual([
+      "Two filters are named Large",
+    ]);
+  });
+});
+
 describe("planDashboard, for a list of fields an option calls up", () => {
   it("sets the list right after the option, ahead of what depends on it", () => {
     const dashboard = dashboardSchema.parse({
@@ -158,6 +247,7 @@ describe("fieldProperties", () => {
       "type",
       "rect",
       "dataSource",
+      "filters",
       "ranges",
       "setup",
       "style",

@@ -67,7 +67,11 @@ export async function removeLastField(cell: HTMLElement): Promise<void> {
   });
 }
 
-async function pickField(opener: HTMLElement, field: string): Promise<void> {
+// Opens a field picker with `opener` and picks the field in it.
+export async function pickField(
+  opener: HTMLElement,
+  field: string,
+): Promise<void> {
   const picker = await openPicker(opener);
   // The picker draws only the fields scrolled into view, so the field is
   // searched for.

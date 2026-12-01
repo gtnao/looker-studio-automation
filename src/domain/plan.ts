@@ -2,6 +2,7 @@ import type { ChartKind } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
 import type { Component, Dashboard } from "./dashboard";
+import { type Filter, type FilterExpression, filterRows } from "./filter";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
 
@@ -23,8 +24,13 @@ export type Step =
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
   | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
+  | { kind: "setFilters"; filters: PlannedFilter[] }
   | { kind: "setRanges"; ranges: number[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
+
+// A filter as the rows of expressions the editor lays it out in: a row passes
+// when one of its expressions holds, the filter when every row passes.
+export type PlannedFilter = { name: string; rows: FilterExpression[][] };
 
 export type FieldSlot = (
   | (typeof fieldProperties)[number]
@@ -44,12 +50,14 @@ export function planDashboard(dashboard: Dashboard): Plan {
       ...placementLayout,
     }),
     pages: dashboard.pages.map((page) => ({
-      components: page.components.map(planComponent),
+      components: page.components.map((component) =>
+        planComponent(component, dashboard.filters ?? []),
+      ),
     })),
   };
 }
 
-function planComponent(component: Component): ComponentPlan {
+function planComponent(component: Component, filters: Filter[]): ComponentPlan {
   return {
     id: component.id,
     chart: component.type,
@@ -59,6 +67,7 @@ function planComponent(component: Component): ComponentPlan {
       // of its data source.
       { kind: "bindDataSource", dataSource: component.dataSource },
       ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
+      ...filterSteps(component, filters),
       // Sorting follows the fields: a chart sorts by what it shows.
       ...sortSteps(component),
       ...rangeSteps(component),
@@ -117,6 +126,22 @@ function sortSteps(component: Component): Step[] {
     const sorts = (Array.isArray(sort) ? sort : [sort]) as Sort[];
     return [{ kind: "setSort", target, sorts }];
   });
+}
+
+// A step carries the filters whole: the editor makes the ones the report does
+// not have yet.
+function filterSteps(component: Component, filters: Filter[]): Step[] {
+  if (component.filters == null) {
+    return [];
+  }
+  const used = component.filters.map((name) => {
+    const filter = filters.find((candidate) => candidate.name === name);
+    if (filter == null) {
+      throw new Error(`No filter is named ${name}`);
+    }
+    return { name, rows: filterRows(filter) };
+  });
+  return [{ kind: "setFilters", filters: used }];
 }
 
 function rangeSteps(component: Component): Step[] {

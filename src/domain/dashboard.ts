@@ -22,6 +22,7 @@ import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
 
+import { filterSchema } from "./filter";
 import { canvasSchema } from "./layout";
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
@@ -57,7 +58,41 @@ const pageSchema = z.strictObject({
   components: z.array(componentSchema),
 });
 
-export const dashboardSchema = z.strictObject({
-  canvas: canvasSchema.optional(),
-  pages: z.array(pageSchema).min(1),
-});
+export const dashboardSchema = z
+  .strictObject({
+    canvas: canvasSchema.optional(),
+    filters: z.array(filterSchema).optional(),
+    pages: z.array(pageSchema).min(1),
+  })
+  .superRefine((dashboard, context) => {
+    const names = (dashboard.filters ?? []).map((filter) => filter.name);
+    for (const [index, name] of names.entries()) {
+      if (names.indexOf(name) !== index) {
+        context.addIssue({
+          code: "custom",
+          path: ["filters", index, "name"],
+          message: `Two filters are named ${name}`,
+        });
+      }
+    }
+    for (const [pageIndex, page] of dashboard.pages.entries()) {
+      for (const [index, component] of page.components.entries()) {
+        for (const [position, name] of (component.filters ?? []).entries()) {
+          if (!names.includes(name)) {
+            context.addIssue({
+              code: "custom",
+              path: [
+                "pages",
+                pageIndex,
+                "components",
+                index,
+                "filters",
+                position,
+              ],
+              message: `No filter is named ${name}`,
+            });
+          }
+        }
+      }
+    }
+  });

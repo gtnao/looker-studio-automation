@@ -1,0 +1,51 @@
+# Filters, with every kind of condition: a chart takes the report's filters
+# by name, and the report gains the ones it does not have yet.
+filters:
+  - name: lsa large furniture and technology
+    all:
+      - { field: Category, condition: in, values: [Furniture, Technology] }
+      - { field: Sales, condition: greater_or_equal, value: 100 }
+      - {
+          field: Order Date,
+          condition: between,
+          from: 2024-01-15,
+          to: 2025-06-30,
+        }
+      - any:
+          - { field: Channel, condition: equals, value: Online }
+          - { field: Channel, condition: starts_with, value: Pa }
+          - { field: City, condition: is_null }
+  - name: lsa not returned
+    all:
+      - { field: Is Returned, condition: equals, value: true, exclude: true }
+      - { field: Product, condition: regexp_contains, value: "^[A-M]" }
+      - { field: Quantity, condition: between, from: 1, to: 20 }
+      - { field: Profit, condition: less, value: 100000 }
+      - { field: Segment, condition: contains, value: o, exclude: true }
+  - name: lsa small orders
+    all:
+      - { field: Sales, condition: less_or_equal, value: 5000 }
+      - { field: Sales, condition: greater, value: 10 }
+      - { field: Subcategory, condition: regexp_match, value: ".*s" }
+
+pages:
+  - components:
+      - id: filtered_sales
+        type: table
+        rect: { x: 50, y: 50, width: 600, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Category, Channel]
+        metrics: [Sales]
+        filters:
+          - lsa large furniture and technology
+          - lsa not returned
+      # A filter the report already has is picked, not made again.
+      - id: filtered_quantity
+        type: column
+        rect: { x: 50, y: 400, width: 600, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Quantity]
+        filters:
+          - lsa not returned
+          - lsa small orders

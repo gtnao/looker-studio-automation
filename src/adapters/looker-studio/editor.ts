@@ -19,6 +19,7 @@ import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
 import { chooseDataSource } from "./data-source";
 import { setFieldList } from "./fields";
+import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
 import {
   cellNow,
@@ -96,6 +97,12 @@ export function createLookerStudioEditor(): Editor {
         }
         await focus(component, "setup");
         await setSorts(layout, sorts);
+        return {};
+      }),
+    setFilters: ({ component, filters }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "setup");
+        await setFilterList(filters);
         return {};
       }),
     setRanges: ({ component, ranges }) =>

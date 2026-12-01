@@ -1,7 +1,7 @@
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
-import type { FieldSlot } from "@/domain/plan";
+import type { FieldSlot, PlannedFilter } from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
 // The report editor, as the steps of a plan see it. A method answers ok only
@@ -28,6 +28,12 @@ export interface Editor {
     component: ComponentHandle;
     target: SortTarget;
     sorts: Sort[];
+  }): Promise<EditorResult>;
+  // Makes the chart use exactly these filters, making the ones the report
+  // does not have yet. A filter is known by its name.
+  setFilters(args: {
+    component: ComponentHandle;
+    filters: PlannedFilter[];
   }): Promise<EditorResult>;
   // Makes the chart's scale hold exactly these ranges, each named by where it
   // ends.
