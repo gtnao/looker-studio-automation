@@ -17,6 +17,7 @@ import {
   type PanelTab,
   showReportPanel,
 } from "./panel";
+import { setSorts } from "./sort";
 import { waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
@@ -38,6 +39,12 @@ export function createLookerStudioEditor(): Editor {
       attempt(async () => {
         await focus(component, "setup");
         await setFieldList(fieldSlotCells[component.chart][slot], fields);
+        return {};
+      }),
+    setSort: ({ component, sorts }) =>
+      attempt(async () => {
+        await focus(component, "setup");
+        await setSorts(sorts);
         return {};
       }),
     setOption: ({ component, path, value }) =>

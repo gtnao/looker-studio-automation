@@ -6,6 +6,8 @@ import {
   fontFamilies,
   fontSizes,
   opacities,
+  textAlignments,
+  titlePositions,
 } from "./choices";
 import { choice, options } from "./options";
 
@@ -20,10 +22,17 @@ export const colorSchema = z.union([
 
 export const titleSchema = options({
   show: z.boolean(),
+  // Lets the editor write the title from the chart's fields, in place of text.
+  generateText: z.boolean(),
   text: z.string(),
   fontFamily: fontFamilySchema,
   fontSize: fontSizeSchema,
   fontColor: colorSchema,
+  bold: z.boolean(),
+  italic: z.boolean(),
+  underline: z.boolean(),
+  position: z.enum(titlePositions),
+  alignment: z.enum(textAlignments),
 });
 
 export const backgroundSchema = options({

@@ -12,6 +12,7 @@ import {
   tooltipPositions,
 } from "./choices";
 import { choice, options } from "./options";
+import { sortSchema } from "./sort";
 import {
   backgroundSchema,
   chartHeaderSchema,
@@ -108,6 +109,11 @@ export const tableSchema = componentBaseSchema.extend({
   dataSource: z.string().min(1),
   dimensions: z.array(z.string().min(1)).min(1),
   metrics: z.array(z.string().min(1)).min(1),
+  // The metrics a viewer may swap in. They take effect once
+  // setup.optionalMetrics is on.
+  optionalMetrics: z.array(z.string().min(1)).min(1).optional(),
+  dateRangeDimension: z.string().min(1).optional(),
+  sort: z.array(sortSchema).min(1).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });

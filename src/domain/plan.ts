@@ -1,5 +1,6 @@
 import type { ChartKind } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
+import type { Sort } from "./chart/sort";
 import type { Component, Dashboard } from "./dashboard";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
@@ -21,9 +22,14 @@ export type ComponentPlan = {
 export type Step =
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
+  | { kind: "setSort"; sorts: Sort[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
-export type FieldSlot = "dimension" | "metric";
+export type FieldSlot =
+  | "dimension"
+  | "metric"
+  | "optionalMetric"
+  | "dateRangeDimension";
 
 export function planDashboard(dashboard: Dashboard): Plan {
   return {
@@ -43,12 +49,28 @@ function planComponent(component: Component): ComponentPlan {
       // The data source comes first: the fields a chart offers are the fields
       // of its data source.
       { kind: "bindDataSource", dataSource: component.dataSource },
-      { kind: "setFields", slot: "dimension", fields: component.dimensions },
-      { kind: "setFields", slot: "metric", fields: component.metrics },
+      ...fieldSteps("dimension", component.dimensions),
+      ...fieldSteps("metric", component.metrics),
+      ...fieldSteps(
+        "dateRangeDimension",
+        component.dateRangeDimension == null
+          ? undefined
+          : [component.dateRangeDimension],
+      ),
+      // Sorting follows the fields: a chart sorts by what it shows.
+      ...(component.sort == null
+        ? []
+        : [{ kind: "setSort" as const, sorts: component.sort }]),
       ...optionSteps(["setup"], component.setup),
+      // The list of optional metrics appears once the option is on.
+      ...fieldSteps("optionalMetric", component.optionalMetrics),
       ...optionSteps(["style"], component.style),
     ],
   };
+}
+
+function fieldSteps(slot: FieldSlot, fields: string[] | undefined): Step[] {
+  return fields == null ? [] : [{ kind: "setFields", slot, fields }];
 }
 
 // One step for each option the definition sets, in the order the schema

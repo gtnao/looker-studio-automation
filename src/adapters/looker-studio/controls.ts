@@ -18,6 +18,17 @@ export function switchControl(): Control<boolean> {
   };
 }
 
+// A button that stays pressed.
+export function pressControl(): Control<boolean> {
+  const button = (cell: HTMLElement) => required(cell, "button[aria-pressed]");
+  return {
+    read: (cell) => button(cell).ariaPressed === "true",
+    set: async (cell) => {
+      button(cell).click();
+    },
+  };
+}
+
 // A dropdown whose options are told apart by the label each value carries.
 export function selectControl<Value extends string>(
   labels: Record<Value, string>,
@@ -90,6 +101,30 @@ export function iconChoiceControl<Value extends string>(
       ),
     set: async (cell, value) => {
       button(cell, value)?.click();
+    },
+  };
+}
+
+// A button that shows the icon of the choice made and opens a menu of icons.
+export function iconMenuControl<Value extends string>(
+  icons: Record<Value, string>,
+): Control<Value> {
+  return {
+    read: (cell) => {
+      const shown = required(cell, "mat-icon.option-icon").dataset.matIconName;
+      return (Object.keys(icons) as Value[]).find(
+        (value) => icons[value] === shown,
+      );
+    },
+    set: async (cell, value) => {
+      required(cell, "button").click();
+      const item = await waitFor(`menu item ${value}`, () =>
+        elements(
+          document,
+          `[role=menuitem] mat-icon[data-mat-icon-name="${icons[value]}"]`,
+        ).find(isVisible),
+      );
+      item.click();
     },
   };
 }

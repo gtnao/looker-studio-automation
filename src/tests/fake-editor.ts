@@ -26,6 +26,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
       }),
     bindDataSource: (args) => answer("bindDataSource", args, {}),
     setFields: (args) => answer("setFields", args, {}),
+    setSort: (args) => answer("setSort", args, {}),
     setOption: (args) => answer("setOption", args, {}),
   };
   return { editor, calls };

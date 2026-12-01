@@ -61,6 +61,8 @@ function applyStep(
         slot: step.slot,
         fields: step.fields,
       });
+    case "setSort":
+      return editor.setSort({ component, sorts: step.sorts });
     case "setOption":
       return editor.setOption({
         component,

@@ -7,6 +7,8 @@ import {
   fontFamilies,
   fontSizes,
   opacities,
+  type textAlignments,
+  type titlePositions,
 } from "@/domain/chart/choices";
 import type {
   backgroundSchema,
@@ -16,8 +18,10 @@ import type {
 import {
   colorControl,
   iconChoiceControl,
+  iconMenuControl,
   numberControl,
   numberSelectControl,
+  pressControl,
   selectControl,
   switchControl,
   textControl,
@@ -65,10 +69,29 @@ export function alignmentControl() {
 
 export const titleBindings: Bindings<z.infer<typeof titleSchema>> = {
   show: style("chartTitleShowTitle", switchControl()),
+  generateText: style("chartTitleAutoGenerateText", pressControl()),
   text: style("chartTitleText", textControl()),
   fontFamily: style("chartTitleFontFamily", fontFamilyControl()),
   fontSize: style("chartTitleFontSize", fontSizeControl()),
   fontColor: style("chartTitleColor", colorControl()),
+  bold: style("chartTitleBold", pressControl()),
+  italic: style("chartTitleItalic", pressControl()),
+  underline: style("chartTitleUnderline", pressControl()),
+  position: style(
+    "chartTitlePosition",
+    iconMenuControl<(typeof titlePositions)[number]>({
+      top: "legend_top",
+      bottom: "legend_bottom",
+    }),
+  ),
+  alignment: style(
+    "chartTitleTextAlignment",
+    iconMenuControl<(typeof textAlignments)[number]>({
+      left: "format_align_left",
+      center: "format_align_center",
+      right: "format_align_right",
+    }),
+  ),
 };
 
 export const backgroundBindings: Bindings<z.infer<typeof backgroundSchema>> = {

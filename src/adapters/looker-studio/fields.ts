@@ -10,7 +10,7 @@ export async function setFieldList(
 ): Promise<void> {
   const cell = await findCell(cellKey);
   for (const [index, field] of fields.entries()) {
-    if (fieldNames(cell)[index] === field) {
+    if (holds(cell, index, field)) {
       continue;
     }
     const chip = chips(cell)[index];
@@ -20,7 +20,7 @@ export async function setFieldList(
       await replaceField(chip, field);
     }
     await waitFor(`${cellKey}[${index}] to become ${field}`, () => {
-      return fieldNames(cell)[index] === field;
+      return holds(cell, index, field);
     });
   }
   // A new chart comes with fields of its own, which may be more than asked for.
@@ -29,7 +29,10 @@ export async function setFieldList(
   }
 }
 
-async function addField(cell: HTMLElement, field: string): Promise<void> {
+export async function addField(
+  cell: HTMLElement,
+  field: string,
+): Promise<void> {
   const add = cell.querySelector<HTMLElement>("button.add-chip");
   if (add == null) {
     throw new Error("The field list takes no more fields");
@@ -47,7 +50,7 @@ async function replaceField(chip: HTMLElement, field: string): Promise<void> {
   await pickField(field);
 }
 
-async function removeLastField(cell: HTMLElement): Promise<void> {
+export async function removeLastField(cell: HTMLElement): Promise<void> {
   const count = chips(cell).length;
   const remove = chips(cell)
     .at(-1)
@@ -81,8 +84,16 @@ async function pickField(field: string): Promise<void> {
   });
 }
 
-function fieldNames(cell: HTMLElement): string[] {
-  return chips(cell).map(fieldName);
+// Where a slot takes a field as another type than its own (a date and time
+// as the date range's date), the editor shows the field's name followed by
+// the type in full-width brackets.
+function holds(cell: HTMLElement, index: number, field: string): boolean {
+  const chip = chips(cell)[index];
+  if (chip == null) {
+    return false;
+  }
+  const name = fieldName(chip);
+  return name === field || name.startsWith(`${field}（`);
 }
 
 function chips(root: HTMLElement): HTMLElement[] {

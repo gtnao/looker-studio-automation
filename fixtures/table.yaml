@@ -8,6 +8,11 @@ pages:
         dataSource: lsa_orders
         dimensions: [Category, Channel]
         metrics: [Sales, Profit]
+        optionalMetrics: [Quantity, Cost]
+        dateRangeDimension: Order Datetime
+        sort:
+          - { field: Profit, direction: ascending }
+          - { field: Category, direction: descending }
         setup:
           drillDown: true
           defaultDrillDownLevel: Channel
@@ -28,6 +33,11 @@ pages:
             fontFamily: Roboto
             fontSize: 20
             fontColor: "#1a73e8"
+            bold: true
+            italic: true
+            underline: true
+            position: bottom
+            alignment: center
           header:
             fontFamily: Georgia
             fontSize: 16
@@ -93,6 +103,9 @@ pages:
             mode: pagination
             perPage: 25
         style:
+          title:
+            show: true
+            generateText: true
           orientation: horizontal
           header:
             show: false

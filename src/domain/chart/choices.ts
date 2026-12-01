@@ -101,3 +101,9 @@ export const decimalPrecisions = [
   "7",
   "8",
 ] as const;
+
+export const titlePositions = ["top", "bottom"] as const;
+
+export const textAlignments = ["left", "center", "right"] as const;
+
+export const sortDirections = ["descending", "ascending"] as const;
