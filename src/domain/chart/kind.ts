@@ -14,6 +14,15 @@ export const chartFamilies = {
   ],
   time_series: ["time_series", "sparkline", "smoothed_time_series"],
   area: ["stacked_area", "percent_stacked_area", "area"],
+  pie: ["pie", "donut"],
+  combo: [
+    "combo",
+    "stacked_combo",
+    "line",
+    "smoothed_line",
+    "boxplot",
+    "candlestick",
+  ],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

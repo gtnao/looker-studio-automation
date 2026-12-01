@@ -10,11 +10,11 @@ import { type Bindings, setup, style } from "./binding";
 import {
   axesBindings,
   gridBindings,
-  leftYAxisBindings,
   legendBindings,
   seriesBindings,
   xAxisBindings,
   xAxisRangeControl,
+  yAxisBindings,
   zoomActionControl,
 } from "./cartesian";
 import {
@@ -50,7 +50,7 @@ export const timeSeriesBindings: Bindings<TimeSeriesOptions> = {
       ...axesBindings,
       xRange: style("hAxisBoundOptions", xAxisRangeControl()),
     },
-    yAxis: leftYAxisBindings,
+    yAxis: yAxisBindings("left"),
     xAxis: {
       ...xAxisBindings,
       tickInterval: style("hAxisTick", numberControl()),

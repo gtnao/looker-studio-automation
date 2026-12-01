@@ -45,18 +45,25 @@ export const axesBindings: Bindings<z.infer<typeof axesSchema>> = {
   alignBothToZero: style("alignBothAxesToZero", switchControl()),
 };
 
-export const leftYAxisBindings: Bindings<z.infer<typeof yAxisSchema>> = {
-  showTitle: style("showLeftYAxisTitle", switchControl()),
-  title: axisTextBindings("leftYAxisTitle"),
-  showLabels: style("showLeftYAxisLabels", switchControl()),
-  labels: axisTextBindings("leftYAxisLabels"),
-  labelRotation: style("leftYAxisLabelsRotation", numberControl()),
-  showLine: style("showLeftYAxisLine", switchControl()),
-  min: style("leftYAxisViewWindowMin", numberControl()),
-  max: style("leftYAxisViewWindowMax", numberControl()),
-  tickInterval: style("leftYAxisTick", numberControl()),
-  logScale: style("leftYAxisLogScale", switchControl()),
-};
+// The fields of the left and the right Y axis share their keys, but for the
+// side.
+export function yAxisBindings(
+  side: "left" | "right",
+): Bindings<z.infer<typeof yAxisSchema>> {
+  const Side = side === "left" ? "Left" : "Right";
+  return {
+    showTitle: style(`show${Side}YAxisTitle`, switchControl()),
+    title: axisTextBindings(`${side}YAxisTitle`),
+    showLabels: style(`show${Side}YAxisLabels`, switchControl()),
+    labels: axisTextBindings(`${side}YAxisLabels`),
+    labelRotation: style(`${side}YAxisLabelsRotation`, numberControl()),
+    showLine: style(`show${Side}YAxisLine`, switchControl()),
+    min: style(`${side}YAxisViewWindowMin`, numberControl()),
+    max: style(`${side}YAxisViewWindowMax`, numberControl()),
+    tickInterval: style(`${side}YAxisTick`, numberControl()),
+    logScale: style(`${side}YAxisLogScale`, switchControl()),
+  };
+}
 
 export const xAxisBindings: Bindings<z.infer<typeof xAxisSchema>> = {
   showTitle: style("showHAxisTitle", switchControl()),
@@ -224,7 +231,7 @@ function axisTextBindings(
   };
 }
 
-function lineStyleControl() {
+export function lineStyleControl() {
   return selectControl<(typeof gridLineStyles)[number]>({
     dashed: "破線",
     dotted: "点線",

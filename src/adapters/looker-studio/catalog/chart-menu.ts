@@ -20,4 +20,12 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   stacked_area: "積み上げ面グラフ",
   percent_stacked_area: "100% 積み上げ面グラフ",
   area: "面グラフ",
+  pie: "円グラフ",
+  donut: "ドーナツグラフ",
+  combo: "複合グラフ",
+  stacked_combo: "積み上げ複合グラフ",
+  line: "折れ線グラフ",
+  smoothed_line: "平滑線グラフ",
+  boxplot: "箱ひげチャート",
+  candlestick: "ローソク足チャート",
 };

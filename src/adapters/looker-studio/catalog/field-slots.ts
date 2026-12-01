@@ -39,6 +39,8 @@ export const fieldSlotCells: Record<
   bar: cartesianFields,
   time_series: cartesianFields,
   area: cartesianFields,
+  pie: { ...cartesianFields, metric: "pieMetric" },
+  combo: cartesianFields,
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -63,4 +65,6 @@ export const sortLayouts: Record<
   },
   time_series: {},
   area: { primary: singleSort },
+  pie: { primary: singleSort },
+  combo: { primary: singleSort },
 };

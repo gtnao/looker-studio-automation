@@ -18,10 +18,10 @@ import {
   axesBindings,
   dataLabelsBindings,
   gridBindings,
-  leftYAxisBindings,
   legendBindings,
   xAxisBindings,
   xAxisRangeControl,
+  yAxisBindings,
   zoomActionControl,
 } from "./cartesian";
 import {
@@ -78,7 +78,7 @@ export const areaBindings: Bindings<AreaOptions> = {
       ...axesBindings,
       xRange: style("hAxisBoundOptions", xAxisRangeControl()),
     },
-    yAxis: leftYAxisBindings,
+    yAxis: yAxisBindings("left"),
     xAxis: {
       ...xAxisBindings,
       tickInterval: style("hAxisTick", numberControl()),

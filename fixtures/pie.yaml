@@ -1,0 +1,92 @@
+# Every option a pie or donut chart takes, each set to something other than
+# what the editor gives a new chart.
+pages:
+  - components:
+      - id: sales_by_category
+        type: pie
+        rect: { x: 50, y: 50, width: 500, height: 400 }
+        dataSource: lsa_orders
+        dimension: Category
+        drillDownDimensions: [Category, Subcategory]
+        metric: Sales
+        optionalMetrics: [Profit, Quantity]
+        dateRangeDimension: Order Datetime
+        sort: { field: Category, direction: ascending }
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Category
+          optionalMetrics: true
+          slices:
+            from: bottom
+            count: 4
+            groupOthers: false
+          interactions:
+            crossFilter: false
+            changeSorting: false
+        style:
+          title:
+            show: true
+            text: Sales by category
+          slicePadding: 0.03
+          sliceCornerRadius: 6
+          hole: 0.4
+          coloring:
+            by: single
+            color: "#1a73e8"
+          labels:
+            text: value
+            fontFamily: Roboto
+            fontSize: 12
+            fontColor: "#ffffff"
+            contrast: high
+          legend:
+            position: bottom
+            alignment: center
+            maxLines: 2
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#434343"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+          chartHeader:
+            visibility: always
+
+      # The color of the slice that gathers the rest, and a legend to the right.
+      - id: orders_by_city
+        type: donut
+        rect: { x: 600, y: 50, width: 500, height: 400 }
+        dataSource: lsa_orders
+        dimension: City
+        metric: Quantity
+        setup:
+          metricSliders: true
+          slices:
+            count: 5
+        style:
+          hole: 0.7
+          coloring:
+            by: position
+            othersColor: "#999999"
+          labels:
+            text: label
+            fontSize: auto
+          legend:
+            show: false
+
+      - id: sales_by_segment
+        type: pie
+        rect: { x: 50, y: 500, width: 400, height: 300 }
+        dataSource: lsa_orders
+        dimension: Segment
+        metric: Sales
+        setup:
+          slices:
+            showAll: true
+        style:
+          coloring:
+            by: dimension_value
+          labels:
+            text: none
+          legend:
+            position: right

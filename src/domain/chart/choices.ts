@@ -168,3 +168,11 @@ export const areaColorings = ["position", "dimension_value"] as const;
 
 // What a line does where its data has a gap.
 export const missingDataLines = ["zero", "break", "interpolate"] as const;
+
+export const sliceLabels = ["none", "percent", "label", "value"] as const;
+
+export const textContrasts = ["none", "low", "medium", "high"] as const;
+
+export const axisSides = ["left", "right"] as const;
+
+export const dataLabelPositions = ["top", "bottom"] as const;

@@ -1,0 +1,148 @@
+# Every option a combo, line, box plot or candlestick chart takes, each set to
+# something other than what the editor gives a new chart.
+pages:
+  - components:
+      - id: sales_and_profit
+        type: combo
+        rect: { x: 50, y: 50, width: 600, height: 400 }
+        dataSource: lsa_orders
+        dimension: Category
+        drillDownDimensions: [Category, Subcategory]
+        metrics: [Sales, Profit]
+        optionalMetrics: [Quantity, Cost]
+        dateRangeDimension: Order Datetime
+        sort: { field: Category, direction: ascending }
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Category
+          optionalMetrics: true
+          points:
+            from: bottom
+            count: 4
+            groupOthers: false
+          interactions:
+            crossFilter: false
+            changeSorting: false
+            zoom: true
+        style:
+          title:
+            show: true
+            text: Sales and profit
+          series:
+            - type: bars
+              color: "#1a73e8"
+              cumulative: true
+              axis: right
+              dataLabels:
+                show: true
+                compactNumbers: false
+                decimalPrecision: "0"
+                fontFamily: Roboto
+                fontSize: 9
+                fontColor: "#1a73e8"
+                bold: true
+                italic: true
+                backgroundColor: "#ffffff"
+            - type: line
+              color: "#e64a19"
+              lineWeight: 3
+              lineStyle: dashed
+              gradient: false
+              showPoints: true
+              stepped: true
+              axis: left
+          barWidth: 40
+          barBorderColor: "#434343"
+          dataLabelPosition: top
+          axes:
+            lineColor: "#666666"
+            reverseX: true
+          yAxis:
+            showTitle: true
+            title:
+              fontColor: "#e64a19"
+            labels:
+              fontSize: 10
+            showLine: true
+          rightYAxis:
+            showTitle: false
+            labels:
+              fontSize: 10
+              fontColor: "#1a73e8"
+            labelRotation: 30
+            showLine: true
+            min: 0
+            logScale: false
+          xAxis:
+            showTitle: true
+            labelRotation: 45
+          grid:
+            background: "#fafafa"
+            showXLines: true
+            yLineStyle: dashed
+            showRightYLines: true
+            rightYLineStyle: dotted
+            rightYLineColor: "#b7b7b7"
+          legend:
+            position: bottom
+            alignment: center
+          zoomBy: scroll
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # A stacked chart turned into one that is not, showing every point.
+      - id: sales_cost_by_city
+        type: stacked_combo
+        rect: { x: 700, y: 50, width: 450, height: 400 }
+        dataSource: lsa_orders
+        dimension: City
+        metrics: [Sales, Cost, Profit]
+        setup:
+          metricSliders: true
+          points:
+            showAll: true
+        style:
+          stacked: false
+          legend:
+            show: false
+
+      # Lines broken down by a second dimension, drawn smooth, with the point
+      # that gathers the rest.
+      - id: sales_by_segment
+        type: line
+        rect: { x: 50, y: 500, width: 500, height: 350 }
+        dataSource: lsa_orders
+        dimension: Category
+        breakdownDimension: Segment
+        metrics: [Sales]
+        setup:
+          points:
+            count: 3
+        style:
+          smooth: true
+          othersColor: "#999999"
+          axes:
+            show: false
+
+      # A box plot and a candlestick chart run along dates.
+      - id: scores
+        type: boxplot
+        rect: { x: 600, y: 500, width: 300, height: 350 }
+        dataSource: lsa_score_stats
+        dimension: Quarter
+        metrics: [Min, Q1, Median, Q3, Max]
+        style:
+          series:
+            - color: "#0f9d58"
+              fillColor: "#e6f4ea"
+
+      - id: prices
+        type: candlestick
+        rect: { x: 950, y: 500, width: 200, height: 350 }
+        dataSource: lsa_stock_prices
+        dimension: Date
+        metrics: [Low, Open, Close, High]
+        style:
+          series:
+            - color: "#b71c1c"

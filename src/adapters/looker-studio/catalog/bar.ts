@@ -19,9 +19,9 @@ import {
   axesBindings,
   dataLabelsBindings,
   gridBindings,
-  leftYAxisBindings,
   legendBindings,
   xAxisBindings,
+  yAxisBindings,
   zoomActionControl,
 } from "./cartesian";
 import {
@@ -83,7 +83,7 @@ export const barBindings: Bindings<BarOptions> = {
       othersColor: style("othersColor", colorControl()),
     },
     axes: axesBindings,
-    yAxis: leftYAxisBindings,
+    yAxis: yAxisBindings("left"),
     xAxis: xAxisBindings,
     grid: gridBindings,
     legend: legendBindings,
