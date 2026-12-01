@@ -1,0 +1,3601 @@
+Month,Source,Landing Page,Outcome,Users
+2025-01-01,Organic Search,Home,Purchase,711
+2025-01-01,Organic Search,Home,Signup,1353
+2025-01-01,Organic Search,Home,Add to Cart,1802
+2025-01-01,Organic Search,Home,Bounce,6580
+2025-01-01,Organic Search,Product,Purchase,901
+2025-01-01,Organic Search,Product,Signup,1769
+2025-01-01,Organic Search,Product,Add to Cart,1060
+2025-01-01,Organic Search,Product,Bounce,5514
+2025-01-01,Organic Search,Campaign,Purchase,438
+2025-01-01,Organic Search,Campaign,Signup,634
+2025-01-01,Organic Search,Campaign,Add to Cart,962
+2025-01-01,Organic Search,Campaign,Bounce,1678
+2025-01-01,Organic Search,Blog,Purchase,252
+2025-01-01,Organic Search,Blog,Signup,361
+2025-01-01,Organic Search,Blog,Add to Cart,603
+2025-01-01,Organic Search,Blog,Bounce,2058
+2025-01-01,Organic Search,Pricing,Purchase,105
+2025-01-01,Organic Search,Pricing,Signup,233
+2025-01-01,Organic Search,Pricing,Add to Cart,320
+2025-01-01,Organic Search,Pricing,Bounce,1727
+2025-01-01,Paid Search,Home,Purchase,436
+2025-01-01,Paid Search,Home,Signup,458
+2025-01-01,Paid Search,Home,Add to Cart,1002
+2025-01-01,Paid Search,Home,Bounce,1919
+2025-01-01,Paid Search,Product,Purchase,459
+2025-01-01,Paid Search,Product,Signup,515
+2025-01-01,Paid Search,Product,Add to Cart,568
+2025-01-01,Paid Search,Product,Bounce,4085
+2025-01-01,Paid Search,Campaign,Purchase,138
+2025-01-01,Paid Search,Campaign,Signup,243
+2025-01-01,Paid Search,Campaign,Add to Cart,561
+2025-01-01,Paid Search,Campaign,Bounce,1752
+2025-01-01,Paid Search,Blog,Purchase,119
+2025-01-01,Paid Search,Blog,Signup,345
+2025-01-01,Paid Search,Blog,Add to Cart,334
+2025-01-01,Paid Search,Blog,Bounce,1233
+2025-01-01,Paid Search,Pricing,Purchase,73
+2025-01-01,Paid Search,Pricing,Signup,227
+2025-01-01,Paid Search,Pricing,Add to Cart,248
+2025-01-01,Paid Search,Pricing,Bounce,988
+2025-01-01,Social,Home,Purchase,378
+2025-01-01,Social,Home,Signup,422
+2025-01-01,Social,Home,Add to Cart,576
+2025-01-01,Social,Home,Bounce,1582
+2025-01-01,Social,Product,Purchase,240
+2025-01-01,Social,Product,Signup,383
+2025-01-01,Social,Product,Add to Cart,635
+2025-01-01,Social,Product,Bounce,2727
+2025-01-01,Social,Campaign,Purchase,86
+2025-01-01,Social,Campaign,Signup,287
+2025-01-01,Social,Campaign,Add to Cart,281
+2025-01-01,Social,Campaign,Bounce,915
+2025-01-01,Social,Blog,Purchase,144
+2025-01-01,Social,Blog,Signup,198
+2025-01-01,Social,Blog,Add to Cart,221
+2025-01-01,Social,Blog,Bounce,851
+2025-01-01,Social,Pricing,Purchase,89
+2025-01-01,Social,Pricing,Signup,86
+2025-01-01,Social,Pricing,Add to Cart,238
+2025-01-01,Social,Pricing,Bounce,356
+2025-01-01,Email,Home,Purchase,172
+2025-01-01,Email,Home,Signup,321
+2025-01-01,Email,Home,Add to Cart,199
+2025-01-01,Email,Home,Bounce,1328
+2025-01-01,Email,Product,Purchase,150
+2025-01-01,Email,Product,Signup,312
+2025-01-01,Email,Product,Add to Cart,229
+2025-01-01,Email,Product,Bounce,803
+2025-01-01,Email,Campaign,Purchase,53
+2025-01-01,Email,Campaign,Signup,171
+2025-01-01,Email,Campaign,Add to Cart,122
+2025-01-01,Email,Campaign,Bounce,650
+2025-01-01,Email,Blog,Purchase,77
+2025-01-01,Email,Blog,Signup,136
+2025-01-01,Email,Blog,Add to Cart,113
+2025-01-01,Email,Blog,Bounce,381
+2025-01-01,Email,Pricing,Purchase,39
+2025-01-01,Email,Pricing,Signup,82
+2025-01-01,Email,Pricing,Add to Cart,59
+2025-01-01,Email,Pricing,Bounce,345
+2025-01-01,Direct,Home,Purchase,311
+2025-01-01,Direct,Home,Signup,567
+2025-01-01,Direct,Home,Add to Cart,356
+2025-01-01,Direct,Home,Bounce,2564
+2025-01-01,Direct,Product,Purchase,197
+2025-01-01,Direct,Product,Signup,448
+2025-01-01,Direct,Product,Add to Cart,720
+2025-01-01,Direct,Product,Bounce,2942
+2025-01-01,Direct,Campaign,Purchase,109
+2025-01-01,Direct,Campaign,Signup,295
+2025-01-01,Direct,Campaign,Add to Cart,293
+2025-01-01,Direct,Campaign,Bounce,803
+2025-01-01,Direct,Blog,Purchase,86
+2025-01-01,Direct,Blog,Signup,130
+2025-01-01,Direct,Blog,Add to Cart,150
+2025-01-01,Direct,Blog,Bounce,543
+2025-01-01,Direct,Pricing,Purchase,77
+2025-01-01,Direct,Pricing,Signup,164
+2025-01-01,Direct,Pricing,Add to Cart,110
+2025-01-01,Direct,Pricing,Bounce,321
+2025-01-01,Referral,Home,Purchase,150
+2025-01-01,Referral,Home,Signup,194
+2025-01-01,Referral,Home,Add to Cart,224
+2025-01-01,Referral,Home,Bounce,639
+2025-01-01,Referral,Product,Purchase,135
+2025-01-01,Referral,Product,Signup,278
+2025-01-01,Referral,Product,Add to Cart,273
+2025-01-01,Referral,Product,Bounce,885
+2025-01-01,Referral,Campaign,Purchase,34
+2025-01-01,Referral,Campaign,Signup,125
+2025-01-01,Referral,Campaign,Add to Cart,76
+2025-01-01,Referral,Campaign,Bounce,402
+2025-01-01,Referral,Blog,Purchase,54
+2025-01-01,Referral,Blog,Signup,53
+2025-01-01,Referral,Blog,Add to Cart,115
+2025-01-01,Referral,Blog,Bounce,440
+2025-01-01,Referral,Pricing,Purchase,31
+2025-01-01,Referral,Pricing,Signup,62
+2025-01-01,Referral,Pricing,Add to Cart,44
+2025-01-01,Referral,Pricing,Bounce,204
+2025-02-01,Organic Search,Home,Purchase,480
+2025-02-01,Organic Search,Home,Signup,1489
+2025-02-01,Organic Search,Home,Add to Cart,1254
+2025-02-01,Organic Search,Home,Bounce,4816
+2025-02-01,Organic Search,Product,Purchase,1089
+2025-02-01,Organic Search,Product,Signup,1746
+2025-02-01,Organic Search,Product,Add to Cart,2418
+2025-02-01,Organic Search,Product,Bounce,5621
+2025-02-01,Organic Search,Campaign,Purchase,330
+2025-02-01,Organic Search,Campaign,Signup,691
+2025-02-01,Organic Search,Campaign,Add to Cart,738
+2025-02-01,Organic Search,Campaign,Bounce,2083
+2025-02-01,Organic Search,Blog,Purchase,246
+2025-02-01,Organic Search,Blog,Signup,334
+2025-02-01,Organic Search,Blog,Add to Cart,541
+2025-02-01,Organic Search,Blog,Bounce,2783
+2025-02-01,Organic Search,Pricing,Purchase,243
+2025-02-01,Organic Search,Pricing,Signup,343
+2025-02-01,Organic Search,Pricing,Add to Cart,400
+2025-02-01,Organic Search,Pricing,Bounce,1162
+2025-02-01,Paid Search,Home,Purchase,248
+2025-02-01,Paid Search,Home,Signup,530
+2025-02-01,Paid Search,Home,Add to Cart,1022
+2025-02-01,Paid Search,Home,Bounce,3597
+2025-02-01,Paid Search,Product,Purchase,384
+2025-02-01,Paid Search,Product,Signup,930
+2025-02-01,Paid Search,Product,Add to Cart,1187
+2025-02-01,Paid Search,Product,Bounce,3748
+2025-02-01,Paid Search,Campaign,Purchase,209
+2025-02-01,Paid Search,Campaign,Signup,391
+2025-02-01,Paid Search,Campaign,Add to Cart,371
+2025-02-01,Paid Search,Campaign,Bounce,1617
+2025-02-01,Paid Search,Blog,Purchase,122
+2025-02-01,Paid Search,Blog,Signup,256
+2025-02-01,Paid Search,Blog,Add to Cart,405
+2025-02-01,Paid Search,Blog,Bounce,1281
+2025-02-01,Paid Search,Pricing,Purchase,82
+2025-02-01,Paid Search,Pricing,Signup,234
+2025-02-01,Paid Search,Pricing,Add to Cart,249
+2025-02-01,Paid Search,Pricing,Bounce,789
+2025-02-01,Social,Home,Purchase,180
+2025-02-01,Social,Home,Signup,538
+2025-02-01,Social,Home,Add to Cart,534
+2025-02-01,Social,Home,Bounce,2529
+2025-02-01,Social,Product,Purchase,335
+2025-02-01,Social,Product,Signup,758
+2025-02-01,Social,Product,Add to Cart,870
+2025-02-01,Social,Product,Bounce,3212
+2025-02-01,Social,Campaign,Purchase,130
+2025-02-01,Social,Campaign,Signup,289
+2025-02-01,Social,Campaign,Add to Cart,397
+2025-02-01,Social,Campaign,Bounce,1404
+2025-02-01,Social,Blog,Purchase,104
+2025-02-01,Social,Blog,Signup,264
+2025-02-01,Social,Blog,Add to Cart,345
+2025-02-01,Social,Blog,Bounce,1023
+2025-02-01,Social,Pricing,Purchase,109
+2025-02-01,Social,Pricing,Signup,188
+2025-02-01,Social,Pricing,Add to Cart,180
+2025-02-01,Social,Pricing,Bounce,607
+2025-02-01,Email,Home,Purchase,108
+2025-02-01,Email,Home,Signup,329
+2025-02-01,Email,Home,Add to Cart,450
+2025-02-01,Email,Home,Bounce,1091
+2025-02-01,Email,Product,Purchase,199
+2025-02-01,Email,Product,Signup,355
+2025-02-01,Email,Product,Add to Cart,460
+2025-02-01,Email,Product,Bounce,956
+2025-02-01,Email,Campaign,Purchase,90
+2025-02-01,Email,Campaign,Signup,138
+2025-02-01,Email,Campaign,Add to Cart,188
+2025-02-01,Email,Campaign,Bounce,520
+2025-02-01,Email,Blog,Purchase,65
+2025-02-01,Email,Blog,Signup,126
+2025-02-01,Email,Blog,Add to Cart,148
+2025-02-01,Email,Blog,Bounce,523
+2025-02-01,Email,Pricing,Purchase,24
+2025-02-01,Email,Pricing,Signup,50
+2025-02-01,Email,Pricing,Add to Cart,84
+2025-02-01,Email,Pricing,Bounce,332
+2025-02-01,Direct,Home,Purchase,201
+2025-02-01,Direct,Home,Signup,521
+2025-02-01,Direct,Home,Add to Cart,644
+2025-02-01,Direct,Home,Bounce,1232
+2025-02-01,Direct,Product,Purchase,295
+2025-02-01,Direct,Product,Signup,413
+2025-02-01,Direct,Product,Add to Cart,438
+2025-02-01,Direct,Product,Bounce,1604
+2025-02-01,Direct,Campaign,Purchase,110
+2025-02-01,Direct,Campaign,Signup,169
+2025-02-01,Direct,Campaign,Add to Cart,220
+2025-02-01,Direct,Campaign,Bounce,611
+2025-02-01,Direct,Blog,Purchase,100
+2025-02-01,Direct,Blog,Signup,164
+2025-02-01,Direct,Blog,Add to Cart,254
+2025-02-01,Direct,Blog,Bounce,834
+2025-02-01,Direct,Pricing,Purchase,54
+2025-02-01,Direct,Pricing,Signup,160
+2025-02-01,Direct,Pricing,Add to Cart,93
+2025-02-01,Direct,Pricing,Bounce,479
+2025-02-01,Referral,Home,Purchase,91
+2025-02-01,Referral,Home,Signup,180
+2025-02-01,Referral,Home,Add to Cart,173
+2025-02-01,Referral,Home,Bounce,1055
+2025-02-01,Referral,Product,Purchase,116
+2025-02-01,Referral,Product,Signup,142
+2025-02-01,Referral,Product,Add to Cart,318
+2025-02-01,Referral,Product,Bounce,657
+2025-02-01,Referral,Campaign,Purchase,57
+2025-02-01,Referral,Campaign,Signup,84
+2025-02-01,Referral,Campaign,Add to Cart,133
+2025-02-01,Referral,Campaign,Bounce,569
+2025-02-01,Referral,Blog,Purchase,55
+2025-02-01,Referral,Blog,Signup,72
+2025-02-01,Referral,Blog,Add to Cart,125
+2025-02-01,Referral,Blog,Bounce,371
+2025-02-01,Referral,Pricing,Purchase,26
+2025-02-01,Referral,Pricing,Signup,37
+2025-02-01,Referral,Pricing,Add to Cart,71
+2025-02-01,Referral,Pricing,Bounce,233
+2025-03-01,Organic Search,Home,Purchase,935
+2025-03-01,Organic Search,Home,Signup,1646
+2025-03-01,Organic Search,Home,Add to Cart,1674
+2025-03-01,Organic Search,Home,Bounce,4523
+2025-03-01,Organic Search,Product,Purchase,1050
+2025-03-01,Organic Search,Product,Signup,839
+2025-03-01,Organic Search,Product,Add to Cart,1233
+2025-03-01,Organic Search,Product,Bounce,6306
+2025-03-01,Organic Search,Campaign,Purchase,373
+2025-03-01,Organic Search,Campaign,Signup,426
+2025-03-01,Organic Search,Campaign,Add to Cart,850
+2025-03-01,Organic Search,Campaign,Bounce,3371
+2025-03-01,Organic Search,Blog,Purchase,246
+2025-03-01,Organic Search,Blog,Signup,453
+2025-03-01,Organic Search,Blog,Add to Cart,481
+2025-03-01,Organic Search,Blog,Bounce,1711
+2025-03-01,Organic Search,Pricing,Purchase,251
+2025-03-01,Organic Search,Pricing,Signup,288
+2025-03-01,Organic Search,Pricing,Add to Cart,562
+2025-03-01,Organic Search,Pricing,Bounce,1822
+2025-03-01,Paid Search,Home,Purchase,409
+2025-03-01,Paid Search,Home,Signup,537
+2025-03-01,Paid Search,Home,Add to Cart,1185
+2025-03-01,Paid Search,Home,Bounce,2844
+2025-03-01,Paid Search,Product,Purchase,413
+2025-03-01,Paid Search,Product,Signup,664
+2025-03-01,Paid Search,Product,Add to Cart,1385
+2025-03-01,Paid Search,Product,Bounce,3306
+2025-03-01,Paid Search,Campaign,Purchase,157
+2025-03-01,Paid Search,Campaign,Signup,326
+2025-03-01,Paid Search,Campaign,Add to Cart,298
+2025-03-01,Paid Search,Campaign,Bounce,1565
+2025-03-01,Paid Search,Blog,Purchase,145
+2025-03-01,Paid Search,Blog,Signup,222
+2025-03-01,Paid Search,Blog,Add to Cart,419
+2025-03-01,Paid Search,Blog,Bounce,1439
+2025-03-01,Paid Search,Pricing,Purchase,61
+2025-03-01,Paid Search,Pricing,Signup,182
+2025-03-01,Paid Search,Pricing,Add to Cart,186
+2025-03-01,Paid Search,Pricing,Bounce,1025
+2025-03-01,Social,Home,Purchase,372
+2025-03-01,Social,Home,Signup,424
+2025-03-01,Social,Home,Add to Cart,557
+2025-03-01,Social,Home,Bounce,1651
+2025-03-01,Social,Product,Purchase,493
+2025-03-01,Social,Product,Signup,518
+2025-03-01,Social,Product,Add to Cart,867
+2025-03-01,Social,Product,Bounce,2608
+2025-03-01,Social,Campaign,Purchase,169
+2025-03-01,Social,Campaign,Signup,288
+2025-03-01,Social,Campaign,Add to Cart,409
+2025-03-01,Social,Campaign,Bounce,792
+2025-03-01,Social,Blog,Purchase,147
+2025-03-01,Social,Blog,Signup,179
+2025-03-01,Social,Blog,Add to Cart,281
+2025-03-01,Social,Blog,Bounce,793
+2025-03-01,Social,Pricing,Purchase,67
+2025-03-01,Social,Pricing,Signup,145
+2025-03-01,Social,Pricing,Add to Cart,177
+2025-03-01,Social,Pricing,Bounce,540
+2025-03-01,Email,Home,Purchase,181
+2025-03-01,Email,Home,Signup,285
+2025-03-01,Email,Home,Add to Cart,215
+2025-03-01,Email,Home,Bounce,915
+2025-03-01,Email,Product,Purchase,171
+2025-03-01,Email,Product,Signup,414
+2025-03-01,Email,Product,Add to Cart,523
+2025-03-01,Email,Product,Bounce,1379
+2025-03-01,Email,Campaign,Purchase,46
+2025-03-01,Email,Campaign,Signup,162
+2025-03-01,Email,Campaign,Add to Cart,161
+2025-03-01,Email,Campaign,Bounce,605
+2025-03-01,Email,Blog,Purchase,70
+2025-03-01,Email,Blog,Signup,117
+2025-03-01,Email,Blog,Add to Cart,134
+2025-03-01,Email,Blog,Bounce,606
+2025-03-01,Email,Pricing,Purchase,36
+2025-03-01,Email,Pricing,Signup,64
+2025-03-01,Email,Pricing,Add to Cart,116
+2025-03-01,Email,Pricing,Bounce,230
+2025-03-01,Direct,Home,Purchase,222
+2025-03-01,Direct,Home,Signup,588
+2025-03-01,Direct,Home,Add to Cart,391
+2025-03-01,Direct,Home,Bounce,2534
+2025-03-01,Direct,Product,Purchase,358
+2025-03-01,Direct,Product,Signup,514
+2025-03-01,Direct,Product,Add to Cart,579
+2025-03-01,Direct,Product,Bounce,2852
+2025-03-01,Direct,Campaign,Purchase,176
+2025-03-01,Direct,Campaign,Signup,166
+2025-03-01,Direct,Campaign,Add to Cart,294
+2025-03-01,Direct,Campaign,Bounce,1037
+2025-03-01,Direct,Blog,Purchase,106
+2025-03-01,Direct,Blog,Signup,161
+2025-03-01,Direct,Blog,Add to Cart,173
+2025-03-01,Direct,Blog,Bounce,853
+2025-03-01,Direct,Pricing,Purchase,88
+2025-03-01,Direct,Pricing,Signup,81
+2025-03-01,Direct,Pricing,Add to Cart,125
+2025-03-01,Direct,Pricing,Bounce,668
+2025-03-01,Referral,Home,Purchase,140
+2025-03-01,Referral,Home,Signup,225
+2025-03-01,Referral,Home,Add to Cart,159
+2025-03-01,Referral,Home,Bounce,1008
+2025-03-01,Referral,Product,Purchase,184
+2025-03-01,Referral,Product,Signup,325
+2025-03-01,Referral,Product,Add to Cart,347
+2025-03-01,Referral,Product,Bounce,638
+2025-03-01,Referral,Campaign,Purchase,72
+2025-03-01,Referral,Campaign,Signup,77
+2025-03-01,Referral,Campaign,Add to Cart,143
+2025-03-01,Referral,Campaign,Bounce,582
+2025-03-01,Referral,Blog,Purchase,53
+2025-03-01,Referral,Blog,Signup,56
+2025-03-01,Referral,Blog,Add to Cart,85
+2025-03-01,Referral,Blog,Bounce,456
+2025-03-01,Referral,Pricing,Purchase,21
+2025-03-01,Referral,Pricing,Signup,57
+2025-03-01,Referral,Pricing,Add to Cart,63
+2025-03-01,Referral,Pricing,Bounce,166
+2025-04-01,Organic Search,Home,Purchase,772
+2025-04-01,Organic Search,Home,Signup,782
+2025-04-01,Organic Search,Home,Add to Cart,1087
+2025-04-01,Organic Search,Home,Bounce,4769
+2025-04-01,Organic Search,Product,Purchase,540
+2025-04-01,Organic Search,Product,Signup,928
+2025-04-01,Organic Search,Product,Add to Cart,1959
+2025-04-01,Organic Search,Product,Bounce,7353
+2025-04-01,Organic Search,Campaign,Purchase,458
+2025-04-01,Organic Search,Campaign,Signup,435
+2025-04-01,Organic Search,Campaign,Add to Cart,748
+2025-04-01,Organic Search,Campaign,Bounce,2248
+2025-04-01,Organic Search,Blog,Purchase,304
+2025-04-01,Organic Search,Blog,Signup,488
+2025-04-01,Organic Search,Blog,Add to Cart,855
+2025-04-01,Organic Search,Blog,Bounce,1899
+2025-04-01,Organic Search,Pricing,Purchase,120
+2025-04-01,Organic Search,Pricing,Signup,380
+2025-04-01,Organic Search,Pricing,Add to Cart,304
+2025-04-01,Organic Search,Pricing,Bounce,1555
+2025-04-01,Paid Search,Home,Purchase,392
+2025-04-01,Paid Search,Home,Signup,909
+2025-04-01,Paid Search,Home,Add to Cart,918
+2025-04-01,Paid Search,Home,Bounce,3216
+2025-04-01,Paid Search,Product,Purchase,369
+2025-04-01,Paid Search,Product,Signup,831
+2025-04-01,Paid Search,Product,Add to Cart,824
+2025-04-01,Paid Search,Product,Bounce,4107
+2025-04-01,Paid Search,Campaign,Purchase,198
+2025-04-01,Paid Search,Campaign,Signup,241
+2025-04-01,Paid Search,Campaign,Add to Cart,346
+2025-04-01,Paid Search,Campaign,Bounce,1315
+2025-04-01,Paid Search,Blog,Purchase,186
+2025-04-01,Paid Search,Blog,Signup,203
+2025-04-01,Paid Search,Blog,Add to Cart,412
+2025-04-01,Paid Search,Blog,Bounce,1318
+2025-04-01,Paid Search,Pricing,Purchase,69
+2025-04-01,Paid Search,Pricing,Signup,207
+2025-04-01,Paid Search,Pricing,Add to Cart,157
+2025-04-01,Paid Search,Pricing,Bounce,547
+2025-04-01,Social,Home,Purchase,336
+2025-04-01,Social,Home,Signup,432
+2025-04-01,Social,Home,Add to Cart,916
+2025-04-01,Social,Home,Bounce,2309
+2025-04-01,Social,Product,Purchase,313
+2025-04-01,Social,Product,Signup,790
+2025-04-01,Social,Product,Add to Cart,512
+2025-04-01,Social,Product,Bounce,3230
+2025-04-01,Social,Campaign,Purchase,100
+2025-04-01,Social,Campaign,Signup,197
+2025-04-01,Social,Campaign,Add to Cart,479
+2025-04-01,Social,Campaign,Bounce,1343
+2025-04-01,Social,Blog,Purchase,97
+2025-04-01,Social,Blog,Signup,151
+2025-04-01,Social,Blog,Add to Cart,388
+2025-04-01,Social,Blog,Bounce,1062
+2025-04-01,Social,Pricing,Purchase,104
+2025-04-01,Social,Pricing,Signup,103
+2025-04-01,Social,Pricing,Add to Cart,206
+2025-04-01,Social,Pricing,Bounce,552
+2025-04-01,Email,Home,Purchase,123
+2025-04-01,Email,Home,Signup,237
+2025-04-01,Email,Home,Add to Cart,383
+2025-04-01,Email,Home,Bounce,1031
+2025-04-01,Email,Product,Purchase,165
+2025-04-01,Email,Product,Signup,226
+2025-04-01,Email,Product,Add to Cart,519
+2025-04-01,Email,Product,Bounce,1530
+2025-04-01,Email,Campaign,Purchase,97
+2025-04-01,Email,Campaign,Signup,129
+2025-04-01,Email,Campaign,Add to Cart,225
+2025-04-01,Email,Campaign,Bounce,594
+2025-04-01,Email,Blog,Purchase,67
+2025-04-01,Email,Blog,Signup,115
+2025-04-01,Email,Blog,Add to Cart,167
+2025-04-01,Email,Blog,Bounce,430
+2025-04-01,Email,Pricing,Purchase,28
+2025-04-01,Email,Pricing,Signup,45
+2025-04-01,Email,Pricing,Add to Cart,71
+2025-04-01,Email,Pricing,Bounce,197
+2025-04-01,Direct,Home,Purchase,358
+2025-04-01,Direct,Home,Signup,471
+2025-04-01,Direct,Home,Add to Cart,744
+2025-04-01,Direct,Home,Bounce,1232
+2025-04-01,Direct,Product,Purchase,311
+2025-04-01,Direct,Product,Signup,733
+2025-04-01,Direct,Product,Add to Cart,787
+2025-04-01,Direct,Product,Bounce,2258
+2025-04-01,Direct,Campaign,Purchase,133
+2025-04-01,Direct,Campaign,Signup,162
+2025-04-01,Direct,Campaign,Add to Cart,222
+2025-04-01,Direct,Campaign,Bounce,746
+2025-04-01,Direct,Blog,Purchase,98
+2025-04-01,Direct,Blog,Signup,174
+2025-04-01,Direct,Blog,Add to Cart,321
+2025-04-01,Direct,Blog,Bounce,592
+2025-04-01,Direct,Pricing,Purchase,58
+2025-04-01,Direct,Pricing,Signup,105
+2025-04-01,Direct,Pricing,Add to Cart,119
+2025-04-01,Direct,Pricing,Bounce,454
+2025-04-01,Referral,Home,Purchase,92
+2025-04-01,Referral,Home,Signup,202
+2025-04-01,Referral,Home,Add to Cart,165
+2025-04-01,Referral,Home,Bounce,1178
+2025-04-01,Referral,Product,Purchase,122
+2025-04-01,Referral,Product,Signup,323
+2025-04-01,Referral,Product,Add to Cart,354
+2025-04-01,Referral,Product,Bounce,1169
+2025-04-01,Referral,Campaign,Purchase,57
+2025-04-01,Referral,Campaign,Signup,139
+2025-04-01,Referral,Campaign,Add to Cart,91
+2025-04-01,Referral,Campaign,Bounce,499
+2025-04-01,Referral,Blog,Purchase,39
+2025-04-01,Referral,Blog,Signup,93
+2025-04-01,Referral,Blog,Add to Cart,124
+2025-04-01,Referral,Blog,Bounce,257
+2025-04-01,Referral,Pricing,Purchase,23
+2025-04-01,Referral,Pricing,Signup,33
+2025-04-01,Referral,Pricing,Add to Cart,55
+2025-04-01,Referral,Pricing,Bounce,155
+2025-05-01,Organic Search,Home,Purchase,665
+2025-05-01,Organic Search,Home,Signup,1743
+2025-05-01,Organic Search,Home,Add to Cart,1449
+2025-05-01,Organic Search,Home,Bounce,4603
+2025-05-01,Organic Search,Product,Purchase,821
+2025-05-01,Organic Search,Product,Signup,1219
+2025-05-01,Organic Search,Product,Add to Cart,2249
+2025-05-01,Organic Search,Product,Bounce,7424
+2025-05-01,Organic Search,Campaign,Purchase,263
+2025-05-01,Organic Search,Campaign,Signup,501
+2025-05-01,Organic Search,Campaign,Add to Cart,924
+2025-05-01,Organic Search,Campaign,Bounce,3664
+2025-05-01,Organic Search,Blog,Purchase,322
+2025-05-01,Organic Search,Blog,Signup,477
+2025-05-01,Organic Search,Blog,Add to Cart,897
+2025-05-01,Organic Search,Blog,Bounce,1311
+2025-05-01,Organic Search,Pricing,Purchase,124
+2025-05-01,Organic Search,Pricing,Signup,412
+2025-05-01,Organic Search,Pricing,Add to Cart,402
+2025-05-01,Organic Search,Pricing,Bounce,919
+2025-05-01,Paid Search,Home,Purchase,416
+2025-05-01,Paid Search,Home,Signup,977
+2025-05-01,Paid Search,Home,Add to Cart,916
+2025-05-01,Paid Search,Home,Bounce,2649
+2025-05-01,Paid Search,Product,Purchase,316
+2025-05-01,Paid Search,Product,Signup,538
+2025-05-01,Paid Search,Product,Add to Cart,1389
+2025-05-01,Paid Search,Product,Bounce,3487
+2025-05-01,Paid Search,Campaign,Purchase,270
+2025-05-01,Paid Search,Campaign,Signup,225
+2025-05-01,Paid Search,Campaign,Add to Cart,358
+2025-05-01,Paid Search,Campaign,Bounce,963
+2025-05-01,Paid Search,Blog,Purchase,147
+2025-05-01,Paid Search,Blog,Signup,182
+2025-05-01,Paid Search,Blog,Add to Cart,290
+2025-05-01,Paid Search,Blog,Bounce,1115
+2025-05-01,Paid Search,Pricing,Purchase,90
+2025-05-01,Paid Search,Pricing,Signup,120
+2025-05-01,Paid Search,Pricing,Add to Cart,151
+2025-05-01,Paid Search,Pricing,Bounce,1105
+2025-05-01,Social,Home,Purchase,238
+2025-05-01,Social,Home,Signup,565
+2025-05-01,Social,Home,Add to Cart,666
+2025-05-01,Social,Home,Bounce,2468
+2025-05-01,Social,Product,Purchase,250
+2025-05-01,Social,Product,Signup,558
+2025-05-01,Social,Product,Add to Cart,578
+2025-05-01,Social,Product,Bounce,2904
+2025-05-01,Social,Campaign,Purchase,214
+2025-05-01,Social,Campaign,Signup,303
+2025-05-01,Social,Campaign,Add to Cart,464
+2025-05-01,Social,Campaign,Bounce,929
+2025-05-01,Social,Blog,Purchase,78
+2025-05-01,Social,Blog,Signup,231
+2025-05-01,Social,Blog,Add to Cart,285
+2025-05-01,Social,Blog,Bounce,1018
+2025-05-01,Social,Pricing,Purchase,77
+2025-05-01,Social,Pricing,Signup,164
+2025-05-01,Social,Pricing,Add to Cart,227
+2025-05-01,Social,Pricing,Bounce,854
+2025-05-01,Email,Home,Purchase,135
+2025-05-01,Email,Home,Signup,269
+2025-05-01,Email,Home,Add to Cart,455
+2025-05-01,Email,Home,Bounce,938
+2025-05-01,Email,Product,Purchase,129
+2025-05-01,Email,Product,Signup,278
+2025-05-01,Email,Product,Add to Cart,282
+2025-05-01,Email,Product,Bounce,1711
+2025-05-01,Email,Campaign,Purchase,100
+2025-05-01,Email,Campaign,Signup,119
+2025-05-01,Email,Campaign,Add to Cart,127
+2025-05-01,Email,Campaign,Bounce,400
+2025-05-01,Email,Blog,Purchase,51
+2025-05-01,Email,Blog,Signup,75
+2025-05-01,Email,Blog,Add to Cart,136
+2025-05-01,Email,Blog,Bounce,511
+2025-05-01,Email,Pricing,Purchase,34
+2025-05-01,Email,Pricing,Signup,48
+2025-05-01,Email,Pricing,Add to Cart,111
+2025-05-01,Email,Pricing,Bounce,205
+2025-05-01,Direct,Home,Purchase,213
+2025-05-01,Direct,Home,Signup,407
+2025-05-01,Direct,Home,Add to Cart,568
+2025-05-01,Direct,Home,Bounce,1430
+2025-05-01,Direct,Product,Purchase,307
+2025-05-01,Direct,Product,Signup,488
+2025-05-01,Direct,Product,Add to Cart,886
+2025-05-01,Direct,Product,Bounce,2569
+2025-05-01,Direct,Campaign,Purchase,185
+2025-05-01,Direct,Campaign,Signup,276
+2025-05-01,Direct,Campaign,Add to Cart,381
+2025-05-01,Direct,Campaign,Bounce,1116
+2025-05-01,Direct,Blog,Purchase,107
+2025-05-01,Direct,Blog,Signup,246
+2025-05-01,Direct,Blog,Add to Cart,284
+2025-05-01,Direct,Blog,Bounce,1149
+2025-05-01,Direct,Pricing,Purchase,88
+2025-05-01,Direct,Pricing,Signup,152
+2025-05-01,Direct,Pricing,Add to Cart,137
+2025-05-01,Direct,Pricing,Bounce,702
+2025-05-01,Referral,Home,Purchase,109
+2025-05-01,Referral,Home,Signup,148
+2025-05-01,Referral,Home,Add to Cart,176
+2025-05-01,Referral,Home,Bounce,664
+2025-05-01,Referral,Product,Purchase,113
+2025-05-01,Referral,Product,Signup,280
+2025-05-01,Referral,Product,Add to Cart,261
+2025-05-01,Referral,Product,Bounce,685
+2025-05-01,Referral,Campaign,Purchase,72
+2025-05-01,Referral,Campaign,Signup,110
+2025-05-01,Referral,Campaign,Add to Cart,84
+2025-05-01,Referral,Campaign,Bounce,289
+2025-05-01,Referral,Blog,Purchase,33
+2025-05-01,Referral,Blog,Signup,74
+2025-05-01,Referral,Blog,Add to Cart,139
+2025-05-01,Referral,Blog,Bounce,491
+2025-05-01,Referral,Pricing,Purchase,34
+2025-05-01,Referral,Pricing,Signup,44
+2025-05-01,Referral,Pricing,Add to Cart,68
+2025-05-01,Referral,Pricing,Bounce,214
+2025-06-01,Organic Search,Home,Purchase,641
+2025-06-01,Organic Search,Home,Signup,791
+2025-06-01,Organic Search,Home,Add to Cart,1781
+2025-06-01,Organic Search,Home,Bounce,7018
+2025-06-01,Organic Search,Product,Purchase,1022
+2025-06-01,Organic Search,Product,Signup,1024
+2025-06-01,Organic Search,Product,Add to Cart,1994
+2025-06-01,Organic Search,Product,Bounce,4783
+2025-06-01,Organic Search,Campaign,Purchase,433
+2025-06-01,Organic Search,Campaign,Signup,621
+2025-06-01,Organic Search,Campaign,Add to Cart,1127
+2025-06-01,Organic Search,Campaign,Bounce,3437
+2025-06-01,Organic Search,Blog,Purchase,206
+2025-06-01,Organic Search,Blog,Signup,443
+2025-06-01,Organic Search,Blog,Add to Cart,889
+2025-06-01,Organic Search,Blog,Bounce,2156
+2025-06-01,Organic Search,Pricing,Purchase,187
+2025-06-01,Organic Search,Pricing,Signup,329
+2025-06-01,Organic Search,Pricing,Add to Cart,540
+2025-06-01,Organic Search,Pricing,Bounce,2001
+2025-06-01,Paid Search,Home,Purchase,422
+2025-06-01,Paid Search,Home,Signup,992
+2025-06-01,Paid Search,Home,Add to Cart,998
+2025-06-01,Paid Search,Home,Bounce,2110
+2025-06-01,Paid Search,Product,Purchase,601
+2025-06-01,Paid Search,Product,Signup,787
+2025-06-01,Paid Search,Product,Add to Cart,694
+2025-06-01,Paid Search,Product,Bounce,4985
+2025-06-01,Paid Search,Campaign,Purchase,129
+2025-06-01,Paid Search,Campaign,Signup,382
+2025-06-01,Paid Search,Campaign,Add to Cart,456
+2025-06-01,Paid Search,Campaign,Bounce,2017
+2025-06-01,Paid Search,Blog,Purchase,150
+2025-06-01,Paid Search,Blog,Signup,222
+2025-06-01,Paid Search,Blog,Add to Cart,304
+2025-06-01,Paid Search,Blog,Bounce,940
+2025-06-01,Paid Search,Pricing,Purchase,115
+2025-06-01,Paid Search,Pricing,Signup,170
+2025-06-01,Paid Search,Pricing,Add to Cart,296
+2025-06-01,Paid Search,Pricing,Bounce,653
+2025-06-01,Social,Home,Purchase,290
+2025-06-01,Social,Home,Signup,460
+2025-06-01,Social,Home,Add to Cart,1028
+2025-06-01,Social,Home,Bounce,3145
+2025-06-01,Social,Product,Purchase,492
+2025-06-01,Social,Product,Signup,736
+2025-06-01,Social,Product,Add to Cart,796
+2025-06-01,Social,Product,Bounce,2061
+2025-06-01,Social,Campaign,Purchase,208
+2025-06-01,Social,Campaign,Signup,286
+2025-06-01,Social,Campaign,Add to Cart,233
+2025-06-01,Social,Campaign,Bounce,909
+2025-06-01,Social,Blog,Purchase,89
+2025-06-01,Social,Blog,Signup,270
+2025-06-01,Social,Blog,Add to Cart,391
+2025-06-01,Social,Blog,Bounce,751
+2025-06-01,Social,Pricing,Purchase,108
+2025-06-01,Social,Pricing,Signup,132
+2025-06-01,Social,Pricing,Add to Cart,226
+2025-06-01,Social,Pricing,Bounce,850
+2025-06-01,Email,Home,Purchase,181
+2025-06-01,Email,Home,Signup,357
+2025-06-01,Email,Home,Add to Cart,334
+2025-06-01,Email,Home,Bounce,751
+2025-06-01,Email,Product,Purchase,194
+2025-06-01,Email,Product,Signup,359
+2025-06-01,Email,Product,Add to Cart,323
+2025-06-01,Email,Product,Bounce,1314
+2025-06-01,Email,Campaign,Purchase,70
+2025-06-01,Email,Campaign,Signup,89
+2025-06-01,Email,Campaign,Add to Cart,157
+2025-06-01,Email,Campaign,Bounce,560
+2025-06-01,Email,Blog,Purchase,64
+2025-06-01,Email,Blog,Signup,134
+2025-06-01,Email,Blog,Add to Cart,136
+2025-06-01,Email,Blog,Bounce,685
+2025-06-01,Email,Pricing,Purchase,55
+2025-06-01,Email,Pricing,Signup,103
+2025-06-01,Email,Pricing,Add to Cart,114
+2025-06-01,Email,Pricing,Bounce,374
+2025-06-01,Direct,Home,Purchase,296
+2025-06-01,Direct,Home,Signup,625
+2025-06-01,Direct,Home,Add to Cart,577
+2025-06-01,Direct,Home,Bounce,2325
+2025-06-01,Direct,Product,Purchase,384
+2025-06-01,Direct,Product,Signup,599
+2025-06-01,Direct,Product,Add to Cart,626
+2025-06-01,Direct,Product,Bounce,1671
+2025-06-01,Direct,Campaign,Purchase,96
+2025-06-01,Direct,Campaign,Signup,223
+2025-06-01,Direct,Campaign,Add to Cart,345
+2025-06-01,Direct,Campaign,Bounce,1306
+2025-06-01,Direct,Blog,Purchase,135
+2025-06-01,Direct,Blog,Signup,170
+2025-06-01,Direct,Blog,Add to Cart,348
+2025-06-01,Direct,Blog,Bounce,709
+2025-06-01,Direct,Pricing,Purchase,90
+2025-06-01,Direct,Pricing,Signup,88
+2025-06-01,Direct,Pricing,Add to Cart,208
+2025-06-01,Direct,Pricing,Bounce,655
+2025-06-01,Referral,Home,Purchase,168
+2025-06-01,Referral,Home,Signup,285
+2025-06-01,Referral,Home,Add to Cart,319
+2025-06-01,Referral,Home,Bounce,1178
+2025-06-01,Referral,Product,Purchase,171
+2025-06-01,Referral,Product,Signup,274
+2025-06-01,Referral,Product,Add to Cart,248
+2025-06-01,Referral,Product,Bounce,1096
+2025-06-01,Referral,Campaign,Purchase,81
+2025-06-01,Referral,Campaign,Signup,85
+2025-06-01,Referral,Campaign,Add to Cart,191
+2025-06-01,Referral,Campaign,Bounce,479
+2025-06-01,Referral,Blog,Purchase,45
+2025-06-01,Referral,Blog,Signup,52
+2025-06-01,Referral,Blog,Add to Cart,101
+2025-06-01,Referral,Blog,Bounce,275
+2025-06-01,Referral,Pricing,Purchase,37
+2025-06-01,Referral,Pricing,Signup,76
+2025-06-01,Referral,Pricing,Add to Cart,98
+2025-06-01,Referral,Pricing,Bounce,269
+2025-07-01,Organic Search,Home,Purchase,691
+2025-07-01,Organic Search,Home,Signup,914
+2025-07-01,Organic Search,Home,Add to Cart,1969
+2025-07-01,Organic Search,Home,Bounce,5947
+2025-07-01,Organic Search,Product,Purchase,1039
+2025-07-01,Organic Search,Product,Signup,1396
+2025-07-01,Organic Search,Product,Add to Cart,2613
+2025-07-01,Organic Search,Product,Bounce,5124
+2025-07-01,Organic Search,Campaign,Purchase,321
+2025-07-01,Organic Search,Campaign,Signup,541
+2025-07-01,Organic Search,Campaign,Add to Cart,939
+2025-07-01,Organic Search,Campaign,Bounce,3758
+2025-07-01,Organic Search,Blog,Purchase,223
+2025-07-01,Organic Search,Blog,Signup,588
+2025-07-01,Organic Search,Blog,Add to Cart,830
+2025-07-01,Organic Search,Blog,Bounce,1778
+2025-07-01,Organic Search,Pricing,Purchase,131
+2025-07-01,Organic Search,Pricing,Signup,373
+2025-07-01,Organic Search,Pricing,Add to Cart,576
+2025-07-01,Organic Search,Pricing,Bounce,1981
+2025-07-01,Paid Search,Home,Purchase,499
+2025-07-01,Paid Search,Home,Signup,690
+2025-07-01,Paid Search,Home,Add to Cart,893
+2025-07-01,Paid Search,Home,Bounce,3241
+2025-07-01,Paid Search,Product,Purchase,652
+2025-07-01,Paid Search,Product,Signup,726
+2025-07-01,Paid Search,Product,Add to Cart,914
+2025-07-01,Paid Search,Product,Bounce,4008
+2025-07-01,Paid Search,Campaign,Purchase,290
+2025-07-01,Paid Search,Campaign,Signup,277
+2025-07-01,Paid Search,Campaign,Add to Cart,296
+2025-07-01,Paid Search,Campaign,Bounce,1097
+2025-07-01,Paid Search,Blog,Purchase,177
+2025-07-01,Paid Search,Blog,Signup,320
+2025-07-01,Paid Search,Blog,Add to Cart,284
+2025-07-01,Paid Search,Blog,Bounce,953
+2025-07-01,Paid Search,Pricing,Purchase,121
+2025-07-01,Paid Search,Pricing,Signup,220
+2025-07-01,Paid Search,Pricing,Add to Cart,292
+2025-07-01,Paid Search,Pricing,Bounce,999
+2025-07-01,Social,Home,Purchase,219
+2025-07-01,Social,Home,Signup,584
+2025-07-01,Social,Home,Add to Cart,964
+2025-07-01,Social,Home,Bounce,3462
+2025-07-01,Social,Product,Purchase,337
+2025-07-01,Social,Product,Signup,883
+2025-07-01,Social,Product,Add to Cart,990
+2025-07-01,Social,Product,Bounce,3966
+2025-07-01,Social,Campaign,Purchase,132
+2025-07-01,Social,Campaign,Signup,342
+2025-07-01,Social,Campaign,Add to Cart,483
+2025-07-01,Social,Campaign,Bounce,1243
+2025-07-01,Social,Blog,Purchase,92
+2025-07-01,Social,Blog,Signup,178
+2025-07-01,Social,Blog,Add to Cart,220
+2025-07-01,Social,Blog,Bounce,683
+2025-07-01,Social,Pricing,Purchase,65
+2025-07-01,Social,Pricing,Signup,172
+2025-07-01,Social,Pricing,Add to Cart,138
+2025-07-01,Social,Pricing,Bounce,815
+2025-07-01,Email,Home,Purchase,200
+2025-07-01,Email,Home,Signup,370
+2025-07-01,Email,Home,Add to Cart,472
+2025-07-01,Email,Home,Bounce,1483
+2025-07-01,Email,Product,Purchase,264
+2025-07-01,Email,Product,Signup,471
+2025-07-01,Email,Product,Add to Cart,488
+2025-07-01,Email,Product,Bounce,2028
+2025-07-01,Email,Campaign,Purchase,57
+2025-07-01,Email,Campaign,Signup,100
+2025-07-01,Email,Campaign,Add to Cart,123
+2025-07-01,Email,Campaign,Bounce,484
+2025-07-01,Email,Blog,Purchase,60
+2025-07-01,Email,Blog,Signup,114
+2025-07-01,Email,Blog,Add to Cart,174
+2025-07-01,Email,Blog,Bounce,605
+2025-07-01,Email,Pricing,Purchase,30
+2025-07-01,Email,Pricing,Signup,72
+2025-07-01,Email,Pricing,Add to Cart,104
+2025-07-01,Email,Pricing,Bounce,304
+2025-07-01,Direct,Home,Purchase,205
+2025-07-01,Direct,Home,Signup,557
+2025-07-01,Direct,Home,Add to Cart,598
+2025-07-01,Direct,Home,Bounce,2544
+2025-07-01,Direct,Product,Purchase,343
+2025-07-01,Direct,Product,Signup,827
+2025-07-01,Direct,Product,Add to Cart,1052
+2025-07-01,Direct,Product,Bounce,1702
+2025-07-01,Direct,Campaign,Purchase,178
+2025-07-01,Direct,Campaign,Signup,304
+2025-07-01,Direct,Campaign,Add to Cart,278
+2025-07-01,Direct,Campaign,Bounce,769
+2025-07-01,Direct,Blog,Purchase,116
+2025-07-01,Direct,Blog,Signup,182
+2025-07-01,Direct,Blog,Add to Cart,316
+2025-07-01,Direct,Blog,Bounce,1184
+2025-07-01,Direct,Pricing,Purchase,71
+2025-07-01,Direct,Pricing,Signup,114
+2025-07-01,Direct,Pricing,Add to Cart,177
+2025-07-01,Direct,Pricing,Bounce,684
+2025-07-01,Referral,Home,Purchase,156
+2025-07-01,Referral,Home,Signup,235
+2025-07-01,Referral,Home,Add to Cart,238
+2025-07-01,Referral,Home,Bounce,826
+2025-07-01,Referral,Product,Purchase,189
+2025-07-01,Referral,Product,Signup,262
+2025-07-01,Referral,Product,Add to Cart,213
+2025-07-01,Referral,Product,Bounce,1038
+2025-07-01,Referral,Campaign,Purchase,50
+2025-07-01,Referral,Campaign,Signup,125
+2025-07-01,Referral,Campaign,Add to Cart,93
+2025-07-01,Referral,Campaign,Bounce,388
+2025-07-01,Referral,Blog,Purchase,34
+2025-07-01,Referral,Blog,Signup,87
+2025-07-01,Referral,Blog,Add to Cart,158
+2025-07-01,Referral,Blog,Bounce,392
+2025-07-01,Referral,Pricing,Purchase,30
+2025-07-01,Referral,Pricing,Signup,79
+2025-07-01,Referral,Pricing,Add to Cart,51
+2025-07-01,Referral,Pricing,Bounce,224
+2025-08-01,Organic Search,Home,Purchase,973
+2025-08-01,Organic Search,Home,Signup,824
+2025-08-01,Organic Search,Home,Add to Cart,2127
+2025-08-01,Organic Search,Home,Bounce,5197
+2025-08-01,Organic Search,Product,Purchase,557
+2025-08-01,Organic Search,Product,Signup,1274
+2025-08-01,Organic Search,Product,Add to Cart,1978
+2025-08-01,Organic Search,Product,Bounce,6183
+2025-08-01,Organic Search,Campaign,Purchase,395
+2025-08-01,Organic Search,Campaign,Signup,438
+2025-08-01,Organic Search,Campaign,Add to Cart,679
+2025-08-01,Organic Search,Campaign,Bounce,4033
+2025-08-01,Organic Search,Blog,Purchase,297
+2025-08-01,Organic Search,Blog,Signup,533
+2025-08-01,Organic Search,Blog,Add to Cart,468
+2025-08-01,Organic Search,Blog,Bounce,1925
+2025-08-01,Organic Search,Pricing,Purchase,283
+2025-08-01,Organic Search,Pricing,Signup,418
+2025-08-01,Organic Search,Pricing,Add to Cart,470
+2025-08-01,Organic Search,Pricing,Bounce,1001
+2025-08-01,Paid Search,Home,Purchase,396
+2025-08-01,Paid Search,Home,Signup,926
+2025-08-01,Paid Search,Home,Add to Cart,923
+2025-08-01,Paid Search,Home,Bounce,3491
+2025-08-01,Paid Search,Product,Purchase,668
+2025-08-01,Paid Search,Product,Signup,987
+2025-08-01,Paid Search,Product,Add to Cart,1260
+2025-08-01,Paid Search,Product,Bounce,2383
+2025-08-01,Paid Search,Campaign,Purchase,134
+2025-08-01,Paid Search,Campaign,Signup,460
+2025-08-01,Paid Search,Campaign,Add to Cart,453
+2025-08-01,Paid Search,Campaign,Bounce,2110
+2025-08-01,Paid Search,Blog,Purchase,218
+2025-08-01,Paid Search,Blog,Signup,403
+2025-08-01,Paid Search,Blog,Add to Cart,351
+2025-08-01,Paid Search,Blog,Bounce,1818
+2025-08-01,Paid Search,Pricing,Purchase,139
+2025-08-01,Paid Search,Pricing,Signup,265
+2025-08-01,Paid Search,Pricing,Add to Cart,186
+2025-08-01,Paid Search,Pricing,Bounce,1061
+2025-08-01,Social,Home,Purchase,324
+2025-08-01,Social,Home,Signup,835
+2025-08-01,Social,Home,Add to Cart,1087
+2025-08-01,Social,Home,Bounce,2010
+2025-08-01,Social,Product,Purchase,378
+2025-08-01,Social,Product,Signup,577
+2025-08-01,Social,Product,Add to Cart,887
+2025-08-01,Social,Product,Bounce,2514
+2025-08-01,Social,Campaign,Purchase,196
+2025-08-01,Social,Campaign,Signup,211
+2025-08-01,Social,Campaign,Add to Cart,286
+2025-08-01,Social,Campaign,Bounce,1255
+2025-08-01,Social,Blog,Purchase,91
+2025-08-01,Social,Blog,Signup,219
+2025-08-01,Social,Blog,Add to Cart,411
+2025-08-01,Social,Blog,Bounce,1360
+2025-08-01,Social,Pricing,Purchase,69
+2025-08-01,Social,Pricing,Signup,99
+2025-08-01,Social,Pricing,Add to Cart,262
+2025-08-01,Social,Pricing,Bounce,948
+2025-08-01,Email,Home,Purchase,186
+2025-08-01,Email,Home,Signup,215
+2025-08-01,Email,Home,Add to Cart,307
+2025-08-01,Email,Home,Bounce,1736
+2025-08-01,Email,Product,Purchase,272
+2025-08-01,Email,Product,Signup,221
+2025-08-01,Email,Product,Add to Cart,340
+2025-08-01,Email,Product,Bounce,1430
+2025-08-01,Email,Campaign,Purchase,70
+2025-08-01,Email,Campaign,Signup,182
+2025-08-01,Email,Campaign,Add to Cart,175
+2025-08-01,Email,Campaign,Bounce,792
+2025-08-01,Email,Blog,Purchase,50
+2025-08-01,Email,Blog,Signup,123
+2025-08-01,Email,Blog,Add to Cart,215
+2025-08-01,Email,Blog,Bounce,603
+2025-08-01,Email,Pricing,Purchase,31
+2025-08-01,Email,Pricing,Signup,55
+2025-08-01,Email,Pricing,Add to Cart,115
+2025-08-01,Email,Pricing,Bounce,311
+2025-08-01,Direct,Home,Purchase,271
+2025-08-01,Direct,Home,Signup,521
+2025-08-01,Direct,Home,Add to Cart,726
+2025-08-01,Direct,Home,Bounce,3121
+2025-08-01,Direct,Product,Purchase,280
+2025-08-01,Direct,Product,Signup,653
+2025-08-01,Direct,Product,Add to Cart,645
+2025-08-01,Direct,Product,Bounce,2749
+2025-08-01,Direct,Campaign,Purchase,179
+2025-08-01,Direct,Campaign,Signup,187
+2025-08-01,Direct,Campaign,Add to Cart,335
+2025-08-01,Direct,Campaign,Bounce,1324
+2025-08-01,Direct,Blog,Purchase,73
+2025-08-01,Direct,Blog,Signup,258
+2025-08-01,Direct,Blog,Add to Cart,255
+2025-08-01,Direct,Blog,Bounce,912
+2025-08-01,Direct,Pricing,Purchase,88
+2025-08-01,Direct,Pricing,Signup,174
+2025-08-01,Direct,Pricing,Add to Cart,117
+2025-08-01,Direct,Pricing,Bounce,606
+2025-08-01,Referral,Home,Purchase,81
+2025-08-01,Referral,Home,Signup,206
+2025-08-01,Referral,Home,Add to Cart,256
+2025-08-01,Referral,Home,Bounce,601
+2025-08-01,Referral,Product,Purchase,127
+2025-08-01,Referral,Product,Signup,254
+2025-08-01,Referral,Product,Add to Cart,383
+2025-08-01,Referral,Product,Bounce,1523
+2025-08-01,Referral,Campaign,Purchase,58
+2025-08-01,Referral,Campaign,Signup,116
+2025-08-01,Referral,Campaign,Add to Cart,171
+2025-08-01,Referral,Campaign,Bounce,657
+2025-08-01,Referral,Blog,Purchase,70
+2025-08-01,Referral,Blog,Signup,126
+2025-08-01,Referral,Blog,Add to Cart,98
+2025-08-01,Referral,Blog,Bounce,285
+2025-08-01,Referral,Pricing,Purchase,46
+2025-08-01,Referral,Pricing,Signup,40
+2025-08-01,Referral,Pricing,Add to Cart,74
+2025-08-01,Referral,Pricing,Bounce,309
+2025-09-01,Organic Search,Home,Purchase,817
+2025-09-01,Organic Search,Home,Signup,1273
+2025-09-01,Organic Search,Home,Add to Cart,2408
+2025-09-01,Organic Search,Home,Bounce,5029
+2025-09-01,Organic Search,Product,Purchase,970
+2025-09-01,Organic Search,Product,Signup,2061
+2025-09-01,Organic Search,Product,Add to Cart,1489
+2025-09-01,Organic Search,Product,Bounce,6157
+2025-09-01,Organic Search,Campaign,Purchase,397
+2025-09-01,Organic Search,Campaign,Signup,735
+2025-09-01,Organic Search,Campaign,Add to Cart,688
+2025-09-01,Organic Search,Campaign,Bounce,2885
+2025-09-01,Organic Search,Blog,Purchase,207
+2025-09-01,Organic Search,Blog,Signup,374
+2025-09-01,Organic Search,Blog,Add to Cart,628
+2025-09-01,Organic Search,Blog,Bounce,1713
+2025-09-01,Organic Search,Pricing,Purchase,292
+2025-09-01,Organic Search,Pricing,Signup,302
+2025-09-01,Organic Search,Pricing,Add to Cart,393
+2025-09-01,Organic Search,Pricing,Bounce,1960
+2025-09-01,Paid Search,Home,Purchase,529
+2025-09-01,Paid Search,Home,Signup,628
+2025-09-01,Paid Search,Home,Add to Cart,1261
+2025-09-01,Paid Search,Home,Bounce,3663
+2025-09-01,Paid Search,Product,Purchase,471
+2025-09-01,Paid Search,Product,Signup,999
+2025-09-01,Paid Search,Product,Add to Cart,928
+2025-09-01,Paid Search,Product,Bounce,3148
+2025-09-01,Paid Search,Campaign,Purchase,288
+2025-09-01,Paid Search,Campaign,Signup,369
+2025-09-01,Paid Search,Campaign,Add to Cart,658
+2025-09-01,Paid Search,Campaign,Bounce,1234
+2025-09-01,Paid Search,Blog,Purchase,126
+2025-09-01,Paid Search,Blog,Signup,199
+2025-09-01,Paid Search,Blog,Add to Cart,476
+2025-09-01,Paid Search,Blog,Bounce,1396
+2025-09-01,Paid Search,Pricing,Purchase,71
+2025-09-01,Paid Search,Pricing,Signup,131
+2025-09-01,Paid Search,Pricing,Add to Cart,335
+2025-09-01,Paid Search,Pricing,Bounce,883
+2025-09-01,Social,Home,Purchase,460
+2025-09-01,Social,Home,Signup,392
+2025-09-01,Social,Home,Add to Cart,855
+2025-09-01,Social,Home,Bounce,1848
+2025-09-01,Social,Product,Purchase,487
+2025-09-01,Social,Product,Signup,789
+2025-09-01,Social,Product,Add to Cart,1015
+2025-09-01,Social,Product,Bounce,2414
+2025-09-01,Social,Campaign,Purchase,241
+2025-09-01,Social,Campaign,Signup,214
+2025-09-01,Social,Campaign,Add to Cart,260
+2025-09-01,Social,Campaign,Bounce,1527
+2025-09-01,Social,Blog,Purchase,95
+2025-09-01,Social,Blog,Signup,162
+2025-09-01,Social,Blog,Add to Cart,309
+2025-09-01,Social,Blog,Bounce,1192
+2025-09-01,Social,Pricing,Purchase,124
+2025-09-01,Social,Pricing,Signup,194
+2025-09-01,Social,Pricing,Add to Cart,139
+2025-09-01,Social,Pricing,Bounce,791
+2025-09-01,Email,Home,Purchase,226
+2025-09-01,Email,Home,Signup,216
+2025-09-01,Email,Home,Add to Cart,480
+2025-09-01,Email,Home,Bounce,1074
+2025-09-01,Email,Product,Purchase,173
+2025-09-01,Email,Product,Signup,217
+2025-09-01,Email,Product,Add to Cart,562
+2025-09-01,Email,Product,Bounce,1573
+2025-09-01,Email,Campaign,Purchase,117
+2025-09-01,Email,Campaign,Signup,151
+2025-09-01,Email,Campaign,Add to Cart,144
+2025-09-01,Email,Campaign,Bounce,514
+2025-09-01,Email,Blog,Purchase,57
+2025-09-01,Email,Blog,Signup,168
+2025-09-01,Email,Blog,Add to Cart,122
+2025-09-01,Email,Blog,Bounce,357
+2025-09-01,Email,Pricing,Purchase,41
+2025-09-01,Email,Pricing,Signup,54
+2025-09-01,Email,Pricing,Add to Cart,100
+2025-09-01,Email,Pricing,Bounce,389
+2025-09-01,Direct,Home,Purchase,348
+2025-09-01,Direct,Home,Signup,402
+2025-09-01,Direct,Home,Add to Cart,497
+2025-09-01,Direct,Home,Bounce,2314
+2025-09-01,Direct,Product,Purchase,416
+2025-09-01,Direct,Product,Signup,607
+2025-09-01,Direct,Product,Add to Cart,863
+2025-09-01,Direct,Product,Bounce,3615
+2025-09-01,Direct,Campaign,Purchase,111
+2025-09-01,Direct,Campaign,Signup,221
+2025-09-01,Direct,Campaign,Add to Cart,347
+2025-09-01,Direct,Campaign,Bounce,1198
+2025-09-01,Direct,Blog,Purchase,164
+2025-09-01,Direct,Blog,Signup,227
+2025-09-01,Direct,Blog,Add to Cart,315
+2025-09-01,Direct,Blog,Bounce,872
+2025-09-01,Direct,Pricing,Purchase,101
+2025-09-01,Direct,Pricing,Signup,183
+2025-09-01,Direct,Pricing,Add to Cart,155
+2025-09-01,Direct,Pricing,Bounce,426
+2025-09-01,Referral,Home,Purchase,107
+2025-09-01,Referral,Home,Signup,206
+2025-09-01,Referral,Home,Add to Cart,393
+2025-09-01,Referral,Home,Bounce,810
+2025-09-01,Referral,Product,Purchase,171
+2025-09-01,Referral,Product,Signup,302
+2025-09-01,Referral,Product,Add to Cart,477
+2025-09-01,Referral,Product,Bounce,807
+2025-09-01,Referral,Campaign,Purchase,80
+2025-09-01,Referral,Campaign,Signup,101
+2025-09-01,Referral,Campaign,Add to Cart,102
+2025-09-01,Referral,Campaign,Bounce,552
+2025-09-01,Referral,Blog,Purchase,67
+2025-09-01,Referral,Blog,Signup,99
+2025-09-01,Referral,Blog,Add to Cart,76
+2025-09-01,Referral,Blog,Bounce,550
+2025-09-01,Referral,Pricing,Purchase,32
+2025-09-01,Referral,Pricing,Signup,68
+2025-09-01,Referral,Pricing,Add to Cart,94
+2025-09-01,Referral,Pricing,Bounce,215
+2025-10-01,Organic Search,Home,Purchase,757
+2025-10-01,Organic Search,Home,Signup,1235
+2025-10-01,Organic Search,Home,Add to Cart,1244
+2025-10-01,Organic Search,Home,Bounce,3995
+2025-10-01,Organic Search,Product,Purchase,1119
+2025-10-01,Organic Search,Product,Signup,1549
+2025-10-01,Organic Search,Product,Add to Cart,2781
+2025-10-01,Organic Search,Product,Bounce,4651
+2025-10-01,Organic Search,Campaign,Purchase,343
+2025-10-01,Organic Search,Campaign,Signup,532
+2025-10-01,Organic Search,Campaign,Add to Cart,1246
+2025-10-01,Organic Search,Campaign,Bounce,3778
+2025-10-01,Organic Search,Blog,Purchase,430
+2025-10-01,Organic Search,Blog,Signup,575
+2025-10-01,Organic Search,Blog,Add to Cart,502
+2025-10-01,Organic Search,Blog,Bounce,2288
+2025-10-01,Organic Search,Pricing,Purchase,170
+2025-10-01,Organic Search,Pricing,Signup,237
+2025-10-01,Organic Search,Pricing,Add to Cart,516
+2025-10-01,Organic Search,Pricing,Bounce,1360
+2025-10-01,Paid Search,Home,Purchase,311
+2025-10-01,Paid Search,Home,Signup,802
+2025-10-01,Paid Search,Home,Add to Cart,1376
+2025-10-01,Paid Search,Home,Bounce,4622
+2025-10-01,Paid Search,Product,Purchase,515
+2025-10-01,Paid Search,Product,Signup,632
+2025-10-01,Paid Search,Product,Add to Cart,1448
+2025-10-01,Paid Search,Product,Bounce,2749
+2025-10-01,Paid Search,Campaign,Purchase,233
+2025-10-01,Paid Search,Campaign,Signup,265
+2025-10-01,Paid Search,Campaign,Add to Cart,710
+2025-10-01,Paid Search,Campaign,Bounce,1761
+2025-10-01,Paid Search,Blog,Purchase,172
+2025-10-01,Paid Search,Blog,Signup,260
+2025-10-01,Paid Search,Blog,Add to Cart,425
+2025-10-01,Paid Search,Blog,Bounce,1878
+2025-10-01,Paid Search,Pricing,Purchase,114
+2025-10-01,Paid Search,Pricing,Signup,162
+2025-10-01,Paid Search,Pricing,Add to Cart,275
+2025-10-01,Paid Search,Pricing,Bounce,1212
+2025-10-01,Social,Home,Purchase,329
+2025-10-01,Social,Home,Signup,704
+2025-10-01,Social,Home,Add to Cart,1091
+2025-10-01,Social,Home,Bounce,2345
+2025-10-01,Social,Product,Purchase,529
+2025-10-01,Social,Product,Signup,759
+2025-10-01,Social,Product,Add to Cart,678
+2025-10-01,Social,Product,Bounce,2044
+2025-10-01,Social,Campaign,Purchase,245
+2025-10-01,Social,Campaign,Signup,309
+2025-10-01,Social,Campaign,Add to Cart,390
+2025-10-01,Social,Campaign,Bounce,1817
+2025-10-01,Social,Blog,Purchase,153
+2025-10-01,Social,Blog,Signup,254
+2025-10-01,Social,Blog,Add to Cart,270
+2025-10-01,Social,Blog,Bounce,1303
+2025-10-01,Social,Pricing,Purchase,78
+2025-10-01,Social,Pricing,Signup,165
+2025-10-01,Social,Pricing,Add to Cart,263
+2025-10-01,Social,Pricing,Bounce,787
+2025-10-01,Email,Home,Purchase,128
+2025-10-01,Email,Home,Signup,242
+2025-10-01,Email,Home,Add to Cart,472
+2025-10-01,Email,Home,Bounce,1612
+2025-10-01,Email,Product,Purchase,144
+2025-10-01,Email,Product,Signup,518
+2025-10-01,Email,Product,Add to Cart,337
+2025-10-01,Email,Product,Bounce,1167
+2025-10-01,Email,Campaign,Purchase,61
+2025-10-01,Email,Campaign,Signup,152
+2025-10-01,Email,Campaign,Add to Cart,223
+2025-10-01,Email,Campaign,Bounce,876
+2025-10-01,Email,Blog,Purchase,53
+2025-10-01,Email,Blog,Signup,147
+2025-10-01,Email,Blog,Add to Cart,111
+2025-10-01,Email,Blog,Bounce,580
+2025-10-01,Email,Pricing,Purchase,38
+2025-10-01,Email,Pricing,Signup,75
+2025-10-01,Email,Pricing,Add to Cart,69
+2025-10-01,Email,Pricing,Bounce,427
+2025-10-01,Direct,Home,Purchase,221
+2025-10-01,Direct,Home,Signup,674
+2025-10-01,Direct,Home,Add to Cart,621
+2025-10-01,Direct,Home,Bounce,2559
+2025-10-01,Direct,Product,Purchase,412
+2025-10-01,Direct,Product,Signup,643
+2025-10-01,Direct,Product,Add to Cart,1084
+2025-10-01,Direct,Product,Bounce,3715
+2025-10-01,Direct,Campaign,Purchase,131
+2025-10-01,Direct,Campaign,Signup,241
+2025-10-01,Direct,Campaign,Add to Cart,465
+2025-10-01,Direct,Campaign,Bounce,842
+2025-10-01,Direct,Blog,Purchase,119
+2025-10-01,Direct,Blog,Signup,207
+2025-10-01,Direct,Blog,Add to Cart,395
+2025-10-01,Direct,Blog,Bounce,670
+2025-10-01,Direct,Pricing,Purchase,95
+2025-10-01,Direct,Pricing,Signup,178
+2025-10-01,Direct,Pricing,Add to Cart,225
+2025-10-01,Direct,Pricing,Bounce,382
+2025-10-01,Referral,Home,Purchase,184
+2025-10-01,Referral,Home,Signup,202
+2025-10-01,Referral,Home,Add to Cart,393
+2025-10-01,Referral,Home,Bounce,1153
+2025-10-01,Referral,Product,Purchase,148
+2025-10-01,Referral,Product,Signup,353
+2025-10-01,Referral,Product,Add to Cart,408
+2025-10-01,Referral,Product,Bounce,1039
+2025-10-01,Referral,Campaign,Purchase,80
+2025-10-01,Referral,Campaign,Signup,119
+2025-10-01,Referral,Campaign,Add to Cart,179
+2025-10-01,Referral,Campaign,Bounce,557
+2025-10-01,Referral,Blog,Purchase,67
+2025-10-01,Referral,Blog,Signup,69
+2025-10-01,Referral,Blog,Add to Cart,122
+2025-10-01,Referral,Blog,Bounce,245
+2025-10-01,Referral,Pricing,Purchase,44
+2025-10-01,Referral,Pricing,Signup,77
+2025-10-01,Referral,Pricing,Add to Cart,103
+2025-10-01,Referral,Pricing,Bounce,172
+2025-11-01,Organic Search,Home,Purchase,860
+2025-11-01,Organic Search,Home,Signup,1439
+2025-11-01,Organic Search,Home,Add to Cart,1309
+2025-11-01,Organic Search,Home,Bounce,4783
+2025-11-01,Organic Search,Product,Purchase,1346
+2025-11-01,Organic Search,Product,Signup,2190
+2025-11-01,Organic Search,Product,Add to Cart,1736
+2025-11-01,Organic Search,Product,Bounce,9250
+2025-11-01,Organic Search,Campaign,Purchase,468
+2025-11-01,Organic Search,Campaign,Signup,664
+2025-11-01,Organic Search,Campaign,Add to Cart,1050
+2025-11-01,Organic Search,Campaign,Bounce,2457
+2025-11-01,Organic Search,Blog,Purchase,274
+2025-11-01,Organic Search,Blog,Signup,356
+2025-11-01,Organic Search,Blog,Add to Cart,847
+2025-11-01,Organic Search,Blog,Bounce,2674
+2025-11-01,Organic Search,Pricing,Purchase,266
+2025-11-01,Organic Search,Pricing,Signup,391
+2025-11-01,Organic Search,Pricing,Add to Cart,475
+2025-11-01,Organic Search,Pricing,Bounce,1414
+2025-11-01,Paid Search,Home,Purchase,552
+2025-11-01,Paid Search,Home,Signup,730
+2025-11-01,Paid Search,Home,Add to Cart,1127
+2025-11-01,Paid Search,Home,Bounce,4205
+2025-11-01,Paid Search,Product,Purchase,518
+2025-11-01,Paid Search,Product,Signup,1090
+2025-11-01,Paid Search,Product,Add to Cart,792
+2025-11-01,Paid Search,Product,Bounce,3288
+2025-11-01,Paid Search,Campaign,Purchase,295
+2025-11-01,Paid Search,Campaign,Signup,292
+2025-11-01,Paid Search,Campaign,Add to Cart,337
+2025-11-01,Paid Search,Campaign,Bounce,1066
+2025-11-01,Paid Search,Blog,Purchase,225
+2025-11-01,Paid Search,Blog,Signup,222
+2025-11-01,Paid Search,Blog,Add to Cart,404
+2025-11-01,Paid Search,Blog,Bounce,1326
+2025-11-01,Paid Search,Pricing,Purchase,154
+2025-11-01,Paid Search,Pricing,Signup,212
+2025-11-01,Paid Search,Pricing,Add to Cart,283
+2025-11-01,Paid Search,Pricing,Bounce,576
+2025-11-01,Social,Home,Purchase,459
+2025-11-01,Social,Home,Signup,790
+2025-11-01,Social,Home,Add to Cart,919
+2025-11-01,Social,Home,Bounce,3536
+2025-11-01,Social,Product,Purchase,473
+2025-11-01,Social,Product,Signup,890
+2025-11-01,Social,Product,Add to Cart,1250
+2025-11-01,Social,Product,Bounce,3560
+2025-11-01,Social,Campaign,Purchase,114
+2025-11-01,Social,Campaign,Signup,425
+2025-11-01,Social,Campaign,Add to Cart,582
+2025-11-01,Social,Campaign,Bounce,1061
+2025-11-01,Social,Blog,Purchase,97
+2025-11-01,Social,Blog,Signup,227
+2025-11-01,Social,Blog,Add to Cart,227
+2025-11-01,Social,Blog,Bounce,999
+2025-11-01,Social,Pricing,Purchase,66
+2025-11-01,Social,Pricing,Signup,134
+2025-11-01,Social,Pricing,Add to Cart,134
+2025-11-01,Social,Pricing,Bounce,701
+2025-11-01,Email,Home,Purchase,156
+2025-11-01,Email,Home,Signup,385
+2025-11-01,Email,Home,Add to Cart,381
+2025-11-01,Email,Home,Bounce,1022
+2025-11-01,Email,Product,Purchase,295
+2025-11-01,Email,Product,Signup,499
+2025-11-01,Email,Product,Add to Cart,562
+2025-11-01,Email,Product,Bounce,1258
+2025-11-01,Email,Campaign,Purchase,85
+2025-11-01,Email,Campaign,Signup,156
+2025-11-01,Email,Campaign,Add to Cart,193
+2025-11-01,Email,Campaign,Bounce,433
+2025-11-01,Email,Blog,Purchase,71
+2025-11-01,Email,Blog,Signup,158
+2025-11-01,Email,Blog,Add to Cart,193
+2025-11-01,Email,Blog,Bounce,718
+2025-11-01,Email,Pricing,Purchase,56
+2025-11-01,Email,Pricing,Signup,105
+2025-11-01,Email,Pricing,Add to Cart,144
+2025-11-01,Email,Pricing,Bounce,496
+2025-11-01,Direct,Home,Purchase,401
+2025-11-01,Direct,Home,Signup,531
+2025-11-01,Direct,Home,Add to Cart,825
+2025-11-01,Direct,Home,Bounce,2749
+2025-11-01,Direct,Product,Purchase,495
+2025-11-01,Direct,Product,Signup,778
+2025-11-01,Direct,Product,Add to Cart,815
+2025-11-01,Direct,Product,Bounce,2143
+2025-11-01,Direct,Campaign,Purchase,140
+2025-11-01,Direct,Campaign,Signup,227
+2025-11-01,Direct,Campaign,Add to Cart,419
+2025-11-01,Direct,Campaign,Bounce,1483
+2025-11-01,Direct,Blog,Purchase,98
+2025-11-01,Direct,Blog,Signup,233
+2025-11-01,Direct,Blog,Add to Cart,372
+2025-11-01,Direct,Blog,Bounce,871
+2025-11-01,Direct,Pricing,Purchase,58
+2025-11-01,Direct,Pricing,Signup,164
+2025-11-01,Direct,Pricing,Add to Cart,173
+2025-11-01,Direct,Pricing,Bounce,465
+2025-11-01,Referral,Home,Purchase,115
+2025-11-01,Referral,Home,Signup,147
+2025-11-01,Referral,Home,Add to Cart,225
+2025-11-01,Referral,Home,Bounce,983
+2025-11-01,Referral,Product,Purchase,111
+2025-11-01,Referral,Product,Signup,172
+2025-11-01,Referral,Product,Add to Cart,380
+2025-11-01,Referral,Product,Bounce,1667
+2025-11-01,Referral,Campaign,Purchase,88
+2025-11-01,Referral,Campaign,Signup,105
+2025-11-01,Referral,Campaign,Add to Cart,210
+2025-11-01,Referral,Campaign,Bounce,347
+2025-11-01,Referral,Blog,Purchase,40
+2025-11-01,Referral,Blog,Signup,59
+2025-11-01,Referral,Blog,Add to Cart,81
+2025-11-01,Referral,Blog,Bounce,452
+2025-11-01,Referral,Pricing,Purchase,44
+2025-11-01,Referral,Pricing,Signup,63
+2025-11-01,Referral,Pricing,Add to Cart,103
+2025-11-01,Referral,Pricing,Bounce,268
+2025-12-01,Organic Search,Home,Purchase,1142
+2025-12-01,Organic Search,Home,Signup,1626
+2025-12-01,Organic Search,Home,Add to Cart,1981
+2025-12-01,Organic Search,Home,Bounce,4726
+2025-12-01,Organic Search,Product,Purchase,939
+2025-12-01,Organic Search,Product,Signup,1663
+2025-12-01,Organic Search,Product,Add to Cart,2825
+2025-12-01,Organic Search,Product,Bounce,5866
+2025-12-01,Organic Search,Campaign,Purchase,357
+2025-12-01,Organic Search,Campaign,Signup,938
+2025-12-01,Organic Search,Campaign,Add to Cart,632
+2025-12-01,Organic Search,Campaign,Bounce,3303
+2025-12-01,Organic Search,Blog,Purchase,265
+2025-12-01,Organic Search,Blog,Signup,678
+2025-12-01,Organic Search,Blog,Add to Cart,828
+2025-12-01,Organic Search,Blog,Bounce,1733
+2025-12-01,Organic Search,Pricing,Purchase,270
+2025-12-01,Organic Search,Pricing,Signup,369
+2025-12-01,Organic Search,Pricing,Add to Cart,439
+2025-12-01,Organic Search,Pricing,Bounce,2199
+2025-12-01,Paid Search,Home,Purchase,581
+2025-12-01,Paid Search,Home,Signup,705
+2025-12-01,Paid Search,Home,Add to Cart,1221
+2025-12-01,Paid Search,Home,Bounce,2491
+2025-12-01,Paid Search,Product,Purchase,562
+2025-12-01,Paid Search,Product,Signup,646
+2025-12-01,Paid Search,Product,Add to Cart,1388
+2025-12-01,Paid Search,Product,Bounce,5542
+2025-12-01,Paid Search,Campaign,Purchase,263
+2025-12-01,Paid Search,Campaign,Signup,263
+2025-12-01,Paid Search,Campaign,Add to Cart,540
+2025-12-01,Paid Search,Campaign,Bounce,1738
+2025-12-01,Paid Search,Blog,Purchase,181
+2025-12-01,Paid Search,Blog,Signup,239
+2025-12-01,Paid Search,Blog,Add to Cart,351
+2025-12-01,Paid Search,Blog,Bounce,1368
+2025-12-01,Paid Search,Pricing,Purchase,83
+2025-12-01,Paid Search,Pricing,Signup,252
+2025-12-01,Paid Search,Pricing,Add to Cart,226
+2025-12-01,Paid Search,Pricing,Bounce,791
+2025-12-01,Social,Home,Purchase,255
+2025-12-01,Social,Home,Signup,560
+2025-12-01,Social,Home,Add to Cart,1150
+2025-12-01,Social,Home,Bounce,2376
+2025-12-01,Social,Product,Purchase,300
+2025-12-01,Social,Product,Signup,680
+2025-12-01,Social,Product,Add to Cart,1353
+2025-12-01,Social,Product,Bounce,2230
+2025-12-01,Social,Campaign,Purchase,166
+2025-12-01,Social,Campaign,Signup,255
+2025-12-01,Social,Campaign,Add to Cart,489
+2025-12-01,Social,Campaign,Bounce,1382
+2025-12-01,Social,Blog,Purchase,103
+2025-12-01,Social,Blog,Signup,343
+2025-12-01,Social,Blog,Add to Cart,295
+2025-12-01,Social,Blog,Bounce,1310
+2025-12-01,Social,Pricing,Purchase,97
+2025-12-01,Social,Pricing,Signup,230
+2025-12-01,Social,Pricing,Add to Cart,147
+2025-12-01,Social,Pricing,Bounce,595
+2025-12-01,Email,Home,Purchase,157
+2025-12-01,Email,Home,Signup,269
+2025-12-01,Email,Home,Add to Cart,537
+2025-12-01,Email,Home,Bounce,1428
+2025-12-01,Email,Product,Purchase,194
+2025-12-01,Email,Product,Signup,390
+2025-12-01,Email,Product,Add to Cart,637
+2025-12-01,Email,Product,Bounce,1756
+2025-12-01,Email,Campaign,Purchase,91
+2025-12-01,Email,Campaign,Signup,187
+2025-12-01,Email,Campaign,Add to Cart,233
+2025-12-01,Email,Campaign,Bounce,659
+2025-12-01,Email,Blog,Purchase,71
+2025-12-01,Email,Blog,Signup,93
+2025-12-01,Email,Blog,Add to Cart,162
+2025-12-01,Email,Blog,Bounce,743
+2025-12-01,Email,Pricing,Purchase,42
+2025-12-01,Email,Pricing,Signup,79
+2025-12-01,Email,Pricing,Add to Cart,123
+2025-12-01,Email,Pricing,Bounce,407
+2025-12-01,Direct,Home,Purchase,246
+2025-12-01,Direct,Home,Signup,557
+2025-12-01,Direct,Home,Add to Cart,888
+2025-12-01,Direct,Home,Bounce,1579
+2025-12-01,Direct,Product,Purchase,266
+2025-12-01,Direct,Product,Signup,818
+2025-12-01,Direct,Product,Add to Cart,1156
+2025-12-01,Direct,Product,Bounce,1903
+2025-12-01,Direct,Campaign,Purchase,110
+2025-12-01,Direct,Campaign,Signup,320
+2025-12-01,Direct,Campaign,Add to Cart,309
+2025-12-01,Direct,Campaign,Bounce,1403
+2025-12-01,Direct,Blog,Purchase,83
+2025-12-01,Direct,Blog,Signup,224
+2025-12-01,Direct,Blog,Add to Cart,218
+2025-12-01,Direct,Blog,Bounce,864
+2025-12-01,Direct,Pricing,Purchase,102
+2025-12-01,Direct,Pricing,Signup,156
+2025-12-01,Direct,Pricing,Add to Cart,256
+2025-12-01,Direct,Pricing,Bounce,847
+2025-12-01,Referral,Home,Purchase,156
+2025-12-01,Referral,Home,Signup,318
+2025-12-01,Referral,Home,Add to Cart,238
+2025-12-01,Referral,Home,Bounce,1047
+2025-12-01,Referral,Product,Purchase,142
+2025-12-01,Referral,Product,Signup,320
+2025-12-01,Referral,Product,Add to Cart,257
+2025-12-01,Referral,Product,Bounce,1632
+2025-12-01,Referral,Campaign,Purchase,63
+2025-12-01,Referral,Campaign,Signup,153
+2025-12-01,Referral,Campaign,Add to Cart,217
+2025-12-01,Referral,Campaign,Bounce,723
+2025-12-01,Referral,Blog,Purchase,52
+2025-12-01,Referral,Blog,Signup,128
+2025-12-01,Referral,Blog,Add to Cart,179
+2025-12-01,Referral,Blog,Bounce,301
+2025-12-01,Referral,Pricing,Purchase,45
+2025-12-01,Referral,Pricing,Signup,78
+2025-12-01,Referral,Pricing,Add to Cart,82
+2025-12-01,Referral,Pricing,Bounce,234
+2026-01-01,Organic Search,Home,Purchase,646
+2026-01-01,Organic Search,Home,Signup,1422
+2026-01-01,Organic Search,Home,Add to Cart,2648
+2026-01-01,Organic Search,Home,Bounce,6046
+2026-01-01,Organic Search,Product,Purchase,820
+2026-01-01,Organic Search,Product,Signup,1956
+2026-01-01,Organic Search,Product,Add to Cart,2181
+2026-01-01,Organic Search,Product,Bounce,8349
+2026-01-01,Organic Search,Campaign,Purchase,421
+2026-01-01,Organic Search,Campaign,Signup,634
+2026-01-01,Organic Search,Campaign,Add to Cart,618
+2026-01-01,Organic Search,Campaign,Bounce,4115
+2026-01-01,Organic Search,Blog,Purchase,394
+2026-01-01,Organic Search,Blog,Signup,486
+2026-01-01,Organic Search,Blog,Add to Cart,786
+2026-01-01,Organic Search,Blog,Bounce,2794
+2026-01-01,Organic Search,Pricing,Purchase,233
+2026-01-01,Organic Search,Pricing,Signup,539
+2026-01-01,Organic Search,Pricing,Add to Cart,641
+2026-01-01,Organic Search,Pricing,Bounce,1478
+2026-01-01,Paid Search,Home,Purchase,423
+2026-01-01,Paid Search,Home,Signup,926
+2026-01-01,Paid Search,Home,Add to Cart,798
+2026-01-01,Paid Search,Home,Bounce,4911
+2026-01-01,Paid Search,Product,Purchase,360
+2026-01-01,Paid Search,Product,Signup,991
+2026-01-01,Paid Search,Product,Add to Cart,1044
+2026-01-01,Paid Search,Product,Bounce,4341
+2026-01-01,Paid Search,Campaign,Purchase,154
+2026-01-01,Paid Search,Campaign,Signup,331
+2026-01-01,Paid Search,Campaign,Add to Cart,760
+2026-01-01,Paid Search,Campaign,Bounce,2242
+2026-01-01,Paid Search,Blog,Purchase,151
+2026-01-01,Paid Search,Blog,Signup,328
+2026-01-01,Paid Search,Blog,Add to Cart,273
+2026-01-01,Paid Search,Blog,Bounce,1017
+2026-01-01,Paid Search,Pricing,Purchase,97
+2026-01-01,Paid Search,Pricing,Signup,314
+2026-01-01,Paid Search,Pricing,Add to Cart,247
+2026-01-01,Paid Search,Pricing,Bounce,775
+2026-01-01,Social,Home,Purchase,253
+2026-01-01,Social,Home,Signup,468
+2026-01-01,Social,Home,Add to Cart,1221
+2026-01-01,Social,Home,Bounce,3476
+2026-01-01,Social,Product,Purchase,606
+2026-01-01,Social,Product,Signup,1006
+2026-01-01,Social,Product,Add to Cart,1251
+2026-01-01,Social,Product,Bounce,2735
+2026-01-01,Social,Campaign,Purchase,142
+2026-01-01,Social,Campaign,Signup,277
+2026-01-01,Social,Campaign,Add to Cart,285
+2026-01-01,Social,Campaign,Bounce,1079
+2026-01-01,Social,Blog,Purchase,182
+2026-01-01,Social,Blog,Signup,270
+2026-01-01,Social,Blog,Add to Cart,212
+2026-01-01,Social,Blog,Bounce,984
+2026-01-01,Social,Pricing,Purchase,132
+2026-01-01,Social,Pricing,Signup,232
+2026-01-01,Social,Pricing,Add to Cart,276
+2026-01-01,Social,Pricing,Bounce,921
+2026-01-01,Email,Home,Purchase,258
+2026-01-01,Email,Home,Signup,355
+2026-01-01,Email,Home,Add to Cart,396
+2026-01-01,Email,Home,Bounce,1543
+2026-01-01,Email,Product,Purchase,187
+2026-01-01,Email,Product,Signup,249
+2026-01-01,Email,Product,Add to Cart,412
+2026-01-01,Email,Product,Bounce,1643
+2026-01-01,Email,Campaign,Purchase,67
+2026-01-01,Email,Campaign,Signup,113
+2026-01-01,Email,Campaign,Add to Cart,174
+2026-01-01,Email,Campaign,Bounce,652
+2026-01-01,Email,Blog,Purchase,106
+2026-01-01,Email,Blog,Signup,134
+2026-01-01,Email,Blog,Add to Cart,222
+2026-01-01,Email,Blog,Bounce,697
+2026-01-01,Email,Pricing,Purchase,55
+2026-01-01,Email,Pricing,Signup,77
+2026-01-01,Email,Pricing,Add to Cart,106
+2026-01-01,Email,Pricing,Bounce,331
+2026-01-01,Direct,Home,Purchase,376
+2026-01-01,Direct,Home,Signup,764
+2026-01-01,Direct,Home,Add to Cart,943
+2026-01-01,Direct,Home,Bounce,2133
+2026-01-01,Direct,Product,Purchase,285
+2026-01-01,Direct,Product,Signup,421
+2026-01-01,Direct,Product,Add to Cart,953
+2026-01-01,Direct,Product,Bounce,2329
+2026-01-01,Direct,Campaign,Purchase,102
+2026-01-01,Direct,Campaign,Signup,250
+2026-01-01,Direct,Campaign,Add to Cart,299
+2026-01-01,Direct,Campaign,Bounce,974
+2026-01-01,Direct,Blog,Purchase,153
+2026-01-01,Direct,Blog,Signup,254
+2026-01-01,Direct,Blog,Add to Cart,252
+2026-01-01,Direct,Blog,Bounce,1208
+2026-01-01,Direct,Pricing,Purchase,69
+2026-01-01,Direct,Pricing,Signup,212
+2026-01-01,Direct,Pricing,Add to Cart,141
+2026-01-01,Direct,Pricing,Bounce,730
+2026-01-01,Referral,Home,Purchase,169
+2026-01-01,Referral,Home,Signup,302
+2026-01-01,Referral,Home,Add to Cart,324
+2026-01-01,Referral,Home,Bounce,1418
+2026-01-01,Referral,Product,Purchase,187
+2026-01-01,Referral,Product,Signup,343
+2026-01-01,Referral,Product,Add to Cart,253
+2026-01-01,Referral,Product,Bounce,956
+2026-01-01,Referral,Campaign,Purchase,70
+2026-01-01,Referral,Campaign,Signup,132
+2026-01-01,Referral,Campaign,Add to Cart,110
+2026-01-01,Referral,Campaign,Bounce,652
+2026-01-01,Referral,Blog,Purchase,51
+2026-01-01,Referral,Blog,Signup,100
+2026-01-01,Referral,Blog,Add to Cart,133
+2026-01-01,Referral,Blog,Bounce,555
+2026-01-01,Referral,Pricing,Purchase,32
+2026-01-01,Referral,Pricing,Signup,71
+2026-01-01,Referral,Pricing,Add to Cart,94
+2026-01-01,Referral,Pricing,Bounce,327
+2026-02-01,Organic Search,Home,Purchase,759
+2026-02-01,Organic Search,Home,Signup,1288
+2026-02-01,Organic Search,Home,Add to Cart,1964
+2026-02-01,Organic Search,Home,Bounce,7247
+2026-02-01,Organic Search,Product,Purchase,1163
+2026-02-01,Organic Search,Product,Signup,1290
+2026-02-01,Organic Search,Product,Add to Cart,2245
+2026-02-01,Organic Search,Product,Bounce,8200
+2026-02-01,Organic Search,Campaign,Purchase,337
+2026-02-01,Organic Search,Campaign,Signup,533
+2026-02-01,Organic Search,Campaign,Add to Cart,1350
+2026-02-01,Organic Search,Campaign,Bounce,2067
+2026-02-01,Organic Search,Blog,Purchase,357
+2026-02-01,Organic Search,Blog,Signup,523
+2026-02-01,Organic Search,Blog,Add to Cart,502
+2026-02-01,Organic Search,Blog,Bounce,2188
+2026-02-01,Organic Search,Pricing,Purchase,173
+2026-02-01,Organic Search,Pricing,Signup,383
+2026-02-01,Organic Search,Pricing,Add to Cart,712
+2026-02-01,Organic Search,Pricing,Bounce,1186
+2026-02-01,Paid Search,Home,Purchase,437
+2026-02-01,Paid Search,Home,Signup,1004
+2026-02-01,Paid Search,Home,Add to Cart,1229
+2026-02-01,Paid Search,Home,Bounce,2297
+2026-02-01,Paid Search,Product,Purchase,453
+2026-02-01,Paid Search,Product,Signup,836
+2026-02-01,Paid Search,Product,Add to Cart,1715
+2026-02-01,Paid Search,Product,Bounce,4144
+2026-02-01,Paid Search,Campaign,Purchase,200
+2026-02-01,Paid Search,Campaign,Signup,427
+2026-02-01,Paid Search,Campaign,Add to Cart,552
+2026-02-01,Paid Search,Campaign,Bounce,1340
+2026-02-01,Paid Search,Blog,Purchase,225
+2026-02-01,Paid Search,Blog,Signup,409
+2026-02-01,Paid Search,Blog,Add to Cart,438
+2026-02-01,Paid Search,Blog,Bounce,1534
+2026-02-01,Paid Search,Pricing,Purchase,161
+2026-02-01,Paid Search,Pricing,Signup,316
+2026-02-01,Paid Search,Pricing,Add to Cart,324
+2026-02-01,Paid Search,Pricing,Bounce,631
+2026-02-01,Social,Home,Purchase,398
+2026-02-01,Social,Home,Signup,785
+2026-02-01,Social,Home,Add to Cart,773
+2026-02-01,Social,Home,Bounce,3419
+2026-02-01,Social,Product,Purchase,414
+2026-02-01,Social,Product,Signup,886
+2026-02-01,Social,Product,Add to Cart,1138
+2026-02-01,Social,Product,Bounce,3949
+2026-02-01,Social,Campaign,Purchase,266
+2026-02-01,Social,Campaign,Signup,405
+2026-02-01,Social,Campaign,Add to Cart,521
+2026-02-01,Social,Campaign,Bounce,1733
+2026-02-01,Social,Blog,Purchase,124
+2026-02-01,Social,Blog,Signup,303
+2026-02-01,Social,Blog,Add to Cart,392
+2026-02-01,Social,Blog,Bounce,773
+2026-02-01,Social,Pricing,Purchase,127
+2026-02-01,Social,Pricing,Signup,144
+2026-02-01,Social,Pricing,Add to Cart,236
+2026-02-01,Social,Pricing,Bounce,809
+2026-02-01,Email,Home,Purchase,234
+2026-02-01,Email,Home,Signup,421
+2026-02-01,Email,Home,Add to Cart,435
+2026-02-01,Email,Home,Bounce,2014
+2026-02-01,Email,Product,Purchase,221
+2026-02-01,Email,Product,Signup,427
+2026-02-01,Email,Product,Add to Cart,726
+2026-02-01,Email,Product,Bounce,1493
+2026-02-01,Email,Campaign,Purchase,116
+2026-02-01,Email,Campaign,Signup,237
+2026-02-01,Email,Campaign,Add to Cart,149
+2026-02-01,Email,Campaign,Bounce,910
+2026-02-01,Email,Blog,Purchase,89
+2026-02-01,Email,Blog,Signup,143
+2026-02-01,Email,Blog,Add to Cart,220
+2026-02-01,Email,Blog,Bounce,767
+2026-02-01,Email,Pricing,Purchase,38
+2026-02-01,Email,Pricing,Signup,91
+2026-02-01,Email,Pricing,Add to Cart,130
+2026-02-01,Email,Pricing,Bounce,460
+2026-02-01,Direct,Home,Purchase,475
+2026-02-01,Direct,Home,Signup,755
+2026-02-01,Direct,Home,Add to Cart,987
+2026-02-01,Direct,Home,Bounce,1699
+2026-02-01,Direct,Product,Purchase,381
+2026-02-01,Direct,Product,Signup,944
+2026-02-01,Direct,Product,Add to Cart,1238
+2026-02-01,Direct,Product,Bounce,3665
+2026-02-01,Direct,Campaign,Purchase,150
+2026-02-01,Direct,Campaign,Signup,369
+2026-02-01,Direct,Campaign,Add to Cart,401
+2026-02-01,Direct,Campaign,Bounce,1478
+2026-02-01,Direct,Blog,Purchase,154
+2026-02-01,Direct,Blog,Signup,314
+2026-02-01,Direct,Blog,Add to Cart,366
+2026-02-01,Direct,Blog,Bounce,1435
+2026-02-01,Direct,Pricing,Purchase,92
+2026-02-01,Direct,Pricing,Signup,161
+2026-02-01,Direct,Pricing,Add to Cart,234
+2026-02-01,Direct,Pricing,Bounce,729
+2026-02-01,Referral,Home,Purchase,95
+2026-02-01,Referral,Home,Signup,356
+2026-02-01,Referral,Home,Add to Cart,286
+2026-02-01,Referral,Home,Bounce,1117
+2026-02-01,Referral,Product,Purchase,110
+2026-02-01,Referral,Product,Signup,228
+2026-02-01,Referral,Product,Add to Cart,525
+2026-02-01,Referral,Product,Bounce,1071
+2026-02-01,Referral,Campaign,Purchase,62
+2026-02-01,Referral,Campaign,Signup,162
+2026-02-01,Referral,Campaign,Add to Cart,132
+2026-02-01,Referral,Campaign,Bounce,633
+2026-02-01,Referral,Blog,Purchase,62
+2026-02-01,Referral,Blog,Signup,137
+2026-02-01,Referral,Blog,Add to Cart,131
+2026-02-01,Referral,Blog,Bounce,385
+2026-02-01,Referral,Pricing,Purchase,32
+2026-02-01,Referral,Pricing,Signup,61
+2026-02-01,Referral,Pricing,Add to Cart,53
+2026-02-01,Referral,Pricing,Bounce,207
+2026-03-01,Organic Search,Home,Purchase,655
+2026-03-01,Organic Search,Home,Signup,1358
+2026-03-01,Organic Search,Home,Add to Cart,2491
+2026-03-01,Organic Search,Home,Bounce,9252
+2026-03-01,Organic Search,Product,Purchase,939
+2026-03-01,Organic Search,Product,Signup,1488
+2026-03-01,Organic Search,Product,Add to Cart,1996
+2026-03-01,Organic Search,Product,Bounce,8798
+2026-03-01,Organic Search,Campaign,Purchase,447
+2026-03-01,Organic Search,Campaign,Signup,553
+2026-03-01,Organic Search,Campaign,Add to Cart,1044
+2026-03-01,Organic Search,Campaign,Bounce,2786
+2026-03-01,Organic Search,Blog,Purchase,260
+2026-03-01,Organic Search,Blog,Signup,783
+2026-03-01,Organic Search,Blog,Add to Cart,561
+2026-03-01,Organic Search,Blog,Bounce,2601
+2026-03-01,Organic Search,Pricing,Purchase,294
+2026-03-01,Organic Search,Pricing,Signup,439
+2026-03-01,Organic Search,Pricing,Add to Cart,710
+2026-03-01,Organic Search,Pricing,Bounce,1556
+2026-03-01,Paid Search,Home,Purchase,687
+2026-03-01,Paid Search,Home,Signup,562
+2026-03-01,Paid Search,Home,Add to Cart,1499
+2026-03-01,Paid Search,Home,Bounce,3567
+2026-03-01,Paid Search,Product,Purchase,355
+2026-03-01,Paid Search,Product,Signup,834
+2026-03-01,Paid Search,Product,Add to Cart,1848
+2026-03-01,Paid Search,Product,Bounce,5197
+2026-03-01,Paid Search,Campaign,Purchase,301
+2026-03-01,Paid Search,Campaign,Signup,553
+2026-03-01,Paid Search,Campaign,Add to Cart,344
+2026-03-01,Paid Search,Campaign,Bounce,1605
+2026-03-01,Paid Search,Blog,Purchase,196
+2026-03-01,Paid Search,Blog,Signup,470
+2026-03-01,Paid Search,Blog,Add to Cart,604
+2026-03-01,Paid Search,Blog,Bounce,1093
+2026-03-01,Paid Search,Pricing,Purchase,187
+2026-03-01,Paid Search,Pricing,Signup,246
+2026-03-01,Paid Search,Pricing,Add to Cart,256
+2026-03-01,Paid Search,Pricing,Bounce,674
+2026-03-01,Social,Home,Purchase,381
+2026-03-01,Social,Home,Signup,720
+2026-03-01,Social,Home,Add to Cart,877
+2026-03-01,Social,Home,Bounce,2577
+2026-03-01,Social,Product,Purchase,641
+2026-03-01,Social,Product,Signup,810
+2026-03-01,Social,Product,Add to Cart,899
+2026-03-01,Social,Product,Bounce,4331
+2026-03-01,Social,Campaign,Purchase,161
+2026-03-01,Social,Campaign,Signup,332
+2026-03-01,Social,Campaign,Add to Cart,311
+2026-03-01,Social,Campaign,Bounce,1200
+2026-03-01,Social,Blog,Purchase,226
+2026-03-01,Social,Blog,Signup,311
+2026-03-01,Social,Blog,Add to Cart,371
+2026-03-01,Social,Blog,Bounce,1383
+2026-03-01,Social,Pricing,Purchase,122
+2026-03-01,Social,Pricing,Signup,192
+2026-03-01,Social,Pricing,Add to Cart,217
+2026-03-01,Social,Pricing,Bounce,581
+2026-03-01,Email,Home,Purchase,126
+2026-03-01,Email,Home,Signup,246
+2026-03-01,Email,Home,Add to Cart,421
+2026-03-01,Email,Home,Bounce,923
+2026-03-01,Email,Product,Purchase,269
+2026-03-01,Email,Product,Signup,359
+2026-03-01,Email,Product,Add to Cart,418
+2026-03-01,Email,Product,Bounce,1508
+2026-03-01,Email,Campaign,Purchase,100
+2026-03-01,Email,Campaign,Signup,136
+2026-03-01,Email,Campaign,Add to Cart,292
+2026-03-01,Email,Campaign,Bounce,749
+2026-03-01,Email,Blog,Purchase,53
+2026-03-01,Email,Blog,Signup,94
+2026-03-01,Email,Blog,Add to Cart,239
+2026-03-01,Email,Blog,Bounce,645
+2026-03-01,Email,Pricing,Purchase,44
+2026-03-01,Email,Pricing,Signup,110
+2026-03-01,Email,Pricing,Add to Cart,77
+2026-03-01,Email,Pricing,Bounce,531
+2026-03-01,Direct,Home,Purchase,478
+2026-03-01,Direct,Home,Signup,701
+2026-03-01,Direct,Home,Add to Cart,510
+2026-03-01,Direct,Home,Bounce,2500
+2026-03-01,Direct,Product,Purchase,524
+2026-03-01,Direct,Product,Signup,777
+2026-03-01,Direct,Product,Add to Cart,713
+2026-03-01,Direct,Product,Bounce,2442
+2026-03-01,Direct,Campaign,Purchase,115
+2026-03-01,Direct,Campaign,Signup,315
+2026-03-01,Direct,Campaign,Add to Cart,297
+2026-03-01,Direct,Campaign,Bounce,1271
+2026-03-01,Direct,Blog,Purchase,186
+2026-03-01,Direct,Blog,Signup,327
+2026-03-01,Direct,Blog,Add to Cart,316
+2026-03-01,Direct,Blog,Bounce,1304
+2026-03-01,Direct,Pricing,Purchase,66
+2026-03-01,Direct,Pricing,Signup,224
+2026-03-01,Direct,Pricing,Add to Cart,274
+2026-03-01,Direct,Pricing,Bounce,699
+2026-03-01,Referral,Home,Purchase,198
+2026-03-01,Referral,Home,Signup,222
+2026-03-01,Referral,Home,Add to Cart,473
+2026-03-01,Referral,Home,Bounce,977
+2026-03-01,Referral,Product,Purchase,237
+2026-03-01,Referral,Product,Signup,393
+2026-03-01,Referral,Product,Add to Cart,537
+2026-03-01,Referral,Product,Bounce,1570
+2026-03-01,Referral,Campaign,Purchase,50
+2026-03-01,Referral,Campaign,Signup,109
+2026-03-01,Referral,Campaign,Add to Cart,192
+2026-03-01,Referral,Campaign,Bounce,755
+2026-03-01,Referral,Blog,Purchase,69
+2026-03-01,Referral,Blog,Signup,67
+2026-03-01,Referral,Blog,Add to Cart,120
+2026-03-01,Referral,Blog,Bounce,399
+2026-03-01,Referral,Pricing,Purchase,29
+2026-03-01,Referral,Pricing,Signup,55
+2026-03-01,Referral,Pricing,Add to Cart,92
+2026-03-01,Referral,Pricing,Bounce,272
+2026-04-01,Organic Search,Home,Purchase,757
+2026-04-01,Organic Search,Home,Signup,1514
+2026-04-01,Organic Search,Home,Add to Cart,2843
+2026-04-01,Organic Search,Home,Bounce,7520
+2026-04-01,Organic Search,Product,Purchase,1304
+2026-04-01,Organic Search,Product,Signup,2557
+2026-04-01,Organic Search,Product,Add to Cart,1526
+2026-04-01,Organic Search,Product,Bounce,10622
+2026-04-01,Organic Search,Campaign,Purchase,314
+2026-04-01,Organic Search,Campaign,Signup,616
+2026-04-01,Organic Search,Campaign,Add to Cart,1247
+2026-04-01,Organic Search,Campaign,Bounce,4196
+2026-04-01,Organic Search,Blog,Purchase,406
+2026-04-01,Organic Search,Blog,Signup,639
+2026-04-01,Organic Search,Blog,Add to Cart,986
+2026-04-01,Organic Search,Blog,Bounce,2631
+2026-04-01,Organic Search,Pricing,Purchase,187
+2026-04-01,Organic Search,Pricing,Signup,336
+2026-04-01,Organic Search,Pricing,Add to Cart,385
+2026-04-01,Organic Search,Pricing,Bounce,1171
+2026-04-01,Paid Search,Home,Purchase,704
+2026-04-01,Paid Search,Home,Signup,1230
+2026-04-01,Paid Search,Home,Add to Cart,1022
+2026-04-01,Paid Search,Home,Bounce,3606
+2026-04-01,Paid Search,Product,Purchase,496
+2026-04-01,Paid Search,Product,Signup,1293
+2026-04-01,Paid Search,Product,Add to Cart,1349
+2026-04-01,Paid Search,Product,Bounce,3331
+2026-04-01,Paid Search,Campaign,Purchase,337
+2026-04-01,Paid Search,Campaign,Signup,607
+2026-04-01,Paid Search,Campaign,Add to Cart,370
+2026-04-01,Paid Search,Campaign,Bounce,1875
+2026-04-01,Paid Search,Blog,Purchase,160
+2026-04-01,Paid Search,Blog,Signup,402
+2026-04-01,Paid Search,Blog,Add to Cart,412
+2026-04-01,Paid Search,Blog,Bounce,1300
+2026-04-01,Paid Search,Pricing,Purchase,116
+2026-04-01,Paid Search,Pricing,Signup,262
+2026-04-01,Paid Search,Pricing,Add to Cart,311
+2026-04-01,Paid Search,Pricing,Bounce,1024
+2026-04-01,Social,Home,Purchase,473
+2026-04-01,Social,Home,Signup,708
+2026-04-01,Social,Home,Add to Cart,1263
+2026-04-01,Social,Home,Bounce,2950
+2026-04-01,Social,Product,Purchase,595
+2026-04-01,Social,Product,Signup,1135
+2026-04-01,Social,Product,Add to Cart,1191
+2026-04-01,Social,Product,Bounce,3878
+2026-04-01,Social,Campaign,Purchase,254
+2026-04-01,Social,Campaign,Signup,423
+2026-04-01,Social,Campaign,Add to Cart,351
+2026-04-01,Social,Campaign,Bounce,1447
+2026-04-01,Social,Blog,Purchase,120
+2026-04-01,Social,Blog,Signup,178
+2026-04-01,Social,Blog,Add to Cart,428
+2026-04-01,Social,Blog,Bounce,1070
+2026-04-01,Social,Pricing,Purchase,88
+2026-04-01,Social,Pricing,Signup,119
+2026-04-01,Social,Pricing,Add to Cart,153
+2026-04-01,Social,Pricing,Bounce,940
+2026-04-01,Email,Home,Purchase,183
+2026-04-01,Email,Home,Signup,343
+2026-04-01,Email,Home,Add to Cart,530
+2026-04-01,Email,Home,Bounce,2056
+2026-04-01,Email,Product,Purchase,280
+2026-04-01,Email,Product,Signup,327
+2026-04-01,Email,Product,Add to Cart,755
+2026-04-01,Email,Product,Bounce,1351
+2026-04-01,Email,Campaign,Purchase,110
+2026-04-01,Email,Campaign,Signup,201
+2026-04-01,Email,Campaign,Add to Cart,193
+2026-04-01,Email,Campaign,Bounce,1016
+2026-04-01,Email,Blog,Purchase,90
+2026-04-01,Email,Blog,Signup,169
+2026-04-01,Email,Blog,Add to Cart,132
+2026-04-01,Email,Blog,Bounce,785
+2026-04-01,Email,Pricing,Purchase,45
+2026-04-01,Email,Pricing,Signup,105
+2026-04-01,Email,Pricing,Add to Cart,147
+2026-04-01,Email,Pricing,Bounce,354
+2026-04-01,Direct,Home,Purchase,293
+2026-04-01,Direct,Home,Signup,547
+2026-04-01,Direct,Home,Add to Cart,1125
+2026-04-01,Direct,Home,Bounce,3056
+2026-04-01,Direct,Product,Purchase,412
+2026-04-01,Direct,Product,Signup,775
+2026-04-01,Direct,Product,Add to Cart,1068
+2026-04-01,Direct,Product,Bounce,2564
+2026-04-01,Direct,Campaign,Purchase,119
+2026-04-01,Direct,Campaign,Signup,217
+2026-04-01,Direct,Campaign,Add to Cart,433
+2026-04-01,Direct,Campaign,Bounce,1464
+2026-04-01,Direct,Blog,Purchase,200
+2026-04-01,Direct,Blog,Signup,277
+2026-04-01,Direct,Blog,Add to Cart,417
+2026-04-01,Direct,Blog,Bounce,1508
+2026-04-01,Direct,Pricing,Purchase,96
+2026-04-01,Direct,Pricing,Signup,158
+2026-04-01,Direct,Pricing,Add to Cart,212
+2026-04-01,Direct,Pricing,Bounce,649
+2026-04-01,Referral,Home,Purchase,187
+2026-04-01,Referral,Home,Signup,287
+2026-04-01,Referral,Home,Add to Cart,243
+2026-04-01,Referral,Home,Bounce,1587
+2026-04-01,Referral,Product,Purchase,184
+2026-04-01,Referral,Product,Signup,379
+2026-04-01,Referral,Product,Add to Cart,422
+2026-04-01,Referral,Product,Bounce,1453
+2026-04-01,Referral,Campaign,Purchase,82
+2026-04-01,Referral,Campaign,Signup,93
+2026-04-01,Referral,Campaign,Add to Cart,122
+2026-04-01,Referral,Campaign,Bounce,689
+2026-04-01,Referral,Blog,Purchase,54
+2026-04-01,Referral,Blog,Signup,76
+2026-04-01,Referral,Blog,Add to Cart,174
+2026-04-01,Referral,Blog,Bounce,557
+2026-04-01,Referral,Pricing,Purchase,50
+2026-04-01,Referral,Pricing,Signup,65
+2026-04-01,Referral,Pricing,Add to Cart,65
+2026-04-01,Referral,Pricing,Bounce,374
+2026-05-01,Organic Search,Home,Purchase,733
+2026-05-01,Organic Search,Home,Signup,1884
+2026-05-01,Organic Search,Home,Add to Cart,2471
+2026-05-01,Organic Search,Home,Bounce,5829
+2026-05-01,Organic Search,Product,Purchase,666
+2026-05-01,Organic Search,Product,Signup,2078
+2026-05-01,Organic Search,Product,Add to Cart,3070
+2026-05-01,Organic Search,Product,Bounce,8894
+2026-05-01,Organic Search,Campaign,Purchase,658
+2026-05-01,Organic Search,Campaign,Signup,650
+2026-05-01,Organic Search,Campaign,Add to Cart,1265
+2026-05-01,Organic Search,Campaign,Bounce,3375
+2026-05-01,Organic Search,Blog,Purchase,404
+2026-05-01,Organic Search,Blog,Signup,559
+2026-05-01,Organic Search,Blog,Add to Cart,670
+2026-05-01,Organic Search,Blog,Bounce,2958
+2026-05-01,Organic Search,Pricing,Purchase,274
+2026-05-01,Organic Search,Pricing,Signup,588
+2026-05-01,Organic Search,Pricing,Add to Cart,616
+2026-05-01,Organic Search,Pricing,Bounce,1898
+2026-05-01,Paid Search,Home,Purchase,591
+2026-05-01,Paid Search,Home,Signup,1017
+2026-05-01,Paid Search,Home,Add to Cart,1099
+2026-05-01,Paid Search,Home,Bounce,3217
+2026-05-01,Paid Search,Product,Purchase,705
+2026-05-01,Paid Search,Product,Signup,979
+2026-05-01,Paid Search,Product,Add to Cart,871
+2026-05-01,Paid Search,Product,Bounce,3396
+2026-05-01,Paid Search,Campaign,Purchase,233
+2026-05-01,Paid Search,Campaign,Signup,530
+2026-05-01,Paid Search,Campaign,Add to Cart,667
+2026-05-01,Paid Search,Campaign,Bounce,1962
+2026-05-01,Paid Search,Blog,Purchase,264
+2026-05-01,Paid Search,Blog,Signup,317
+2026-05-01,Paid Search,Blog,Add to Cart,418
+2026-05-01,Paid Search,Blog,Bounce,1900
+2026-05-01,Paid Search,Pricing,Purchase,160
+2026-05-01,Paid Search,Pricing,Signup,231
+2026-05-01,Paid Search,Pricing,Add to Cart,415
+2026-05-01,Paid Search,Pricing,Bounce,655
+2026-05-01,Social,Home,Purchase,434
+2026-05-01,Social,Home,Signup,950
+2026-05-01,Social,Home,Add to Cart,1237
+2026-05-01,Social,Home,Bounce,2387
+2026-05-01,Social,Product,Purchase,613
+2026-05-01,Social,Product,Signup,884
+2026-05-01,Social,Product,Add to Cart,1493
+2026-05-01,Social,Product,Bounce,3184
+2026-05-01,Social,Campaign,Purchase,238
+2026-05-01,Social,Campaign,Signup,411
+2026-05-01,Social,Campaign,Add to Cart,660
+2026-05-01,Social,Campaign,Bounce,1378
+2026-05-01,Social,Blog,Purchase,153
+2026-05-01,Social,Blog,Signup,206
+2026-05-01,Social,Blog,Add to Cart,435
+2026-05-01,Social,Blog,Bounce,830
+2026-05-01,Social,Pricing,Purchase,143
+2026-05-01,Social,Pricing,Signup,141
+2026-05-01,Social,Pricing,Add to Cart,190
+2026-05-01,Social,Pricing,Bounce,1147
+2026-05-01,Email,Home,Purchase,210
+2026-05-01,Email,Home,Signup,444
+2026-05-01,Email,Home,Add to Cart,416
+2026-05-01,Email,Home,Bounce,1256
+2026-05-01,Email,Product,Purchase,220
+2026-05-01,Email,Product,Signup,597
+2026-05-01,Email,Product,Add to Cart,417
+2026-05-01,Email,Product,Bounce,2443
+2026-05-01,Email,Campaign,Purchase,137
+2026-05-01,Email,Campaign,Signup,211
+2026-05-01,Email,Campaign,Add to Cart,192
+2026-05-01,Email,Campaign,Bounce,937
+2026-05-01,Email,Blog,Purchase,111
+2026-05-01,Email,Blog,Signup,158
+2026-05-01,Email,Blog,Add to Cart,147
+2026-05-01,Email,Blog,Bounce,688
+2026-05-01,Email,Pricing,Purchase,76
+2026-05-01,Email,Pricing,Signup,105
+2026-05-01,Email,Pricing,Add to Cart,91
+2026-05-01,Email,Pricing,Bounce,321
+2026-05-01,Direct,Home,Purchase,407
+2026-05-01,Direct,Home,Signup,412
+2026-05-01,Direct,Home,Add to Cart,499
+2026-05-01,Direct,Home,Bounce,2490
+2026-05-01,Direct,Product,Purchase,347
+2026-05-01,Direct,Product,Signup,749
+2026-05-01,Direct,Product,Add to Cart,638
+2026-05-01,Direct,Product,Bounce,3384
+2026-05-01,Direct,Campaign,Purchase,210
+2026-05-01,Direct,Campaign,Signup,275
+2026-05-01,Direct,Campaign,Add to Cart,442
+2026-05-01,Direct,Campaign,Bounce,1414
+2026-05-01,Direct,Blog,Purchase,181
+2026-05-01,Direct,Blog,Signup,274
+2026-05-01,Direct,Blog,Add to Cart,368
+2026-05-01,Direct,Blog,Bounce,1164
+2026-05-01,Direct,Pricing,Purchase,123
+2026-05-01,Direct,Pricing,Signup,116
+2026-05-01,Direct,Pricing,Add to Cart,153
+2026-05-01,Direct,Pricing,Bounce,954
+2026-05-01,Referral,Home,Purchase,200
+2026-05-01,Referral,Home,Signup,167
+2026-05-01,Referral,Home,Add to Cart,468
+2026-05-01,Referral,Home,Bounce,1290
+2026-05-01,Referral,Product,Purchase,237
+2026-05-01,Referral,Product,Signup,375
+2026-05-01,Referral,Product,Add to Cart,374
+2026-05-01,Referral,Product,Bounce,956
+2026-05-01,Referral,Campaign,Purchase,95
+2026-05-01,Referral,Campaign,Signup,161
+2026-05-01,Referral,Campaign,Add to Cart,173
+2026-05-01,Referral,Campaign,Bounce,484
+2026-05-01,Referral,Blog,Purchase,56
+2026-05-01,Referral,Blog,Signup,149
+2026-05-01,Referral,Blog,Add to Cart,138
+2026-05-01,Referral,Blog,Bounce,364
+2026-05-01,Referral,Pricing,Purchase,58
+2026-05-01,Referral,Pricing,Signup,102
+2026-05-01,Referral,Pricing,Add to Cart,70
+2026-05-01,Referral,Pricing,Bounce,239
+2026-06-01,Organic Search,Home,Purchase,1146
+2026-06-01,Organic Search,Home,Signup,1541
+2026-06-01,Organic Search,Home,Add to Cart,2134
+2026-06-01,Organic Search,Home,Bounce,8333
+2026-06-01,Organic Search,Product,Purchase,925
+2026-06-01,Organic Search,Product,Signup,2126
+2026-06-01,Organic Search,Product,Add to Cart,1940
+2026-06-01,Organic Search,Product,Bounce,6586
+2026-06-01,Organic Search,Campaign,Purchase,501
+2026-06-01,Organic Search,Campaign,Signup,798
+2026-06-01,Organic Search,Campaign,Add to Cart,1433
+2026-06-01,Organic Search,Campaign,Bounce,2595
+2026-06-01,Organic Search,Blog,Purchase,516
+2026-06-01,Organic Search,Blog,Signup,548
+2026-06-01,Organic Search,Blog,Add to Cart,762
+2026-06-01,Organic Search,Blog,Bounce,1990
+2026-06-01,Organic Search,Pricing,Purchase,220
+2026-06-01,Organic Search,Pricing,Signup,625
+2026-06-01,Organic Search,Pricing,Add to Cart,517
+2026-06-01,Organic Search,Pricing,Bounce,2457
+2026-06-01,Paid Search,Home,Purchase,743
+2026-06-01,Paid Search,Home,Signup,1089
+2026-06-01,Paid Search,Home,Add to Cart,904
+2026-06-01,Paid Search,Home,Bounce,3814
+2026-06-01,Paid Search,Product,Purchase,460
+2026-06-01,Paid Search,Product,Signup,878
+2026-06-01,Paid Search,Product,Add to Cart,1226
+2026-06-01,Paid Search,Product,Bounce,3449
+2026-06-01,Paid Search,Campaign,Purchase,307
+2026-06-01,Paid Search,Campaign,Signup,479
+2026-06-01,Paid Search,Campaign,Add to Cart,504
+2026-06-01,Paid Search,Campaign,Bounce,1621
+2026-06-01,Paid Search,Blog,Purchase,153
+2026-06-01,Paid Search,Blog,Signup,260
+2026-06-01,Paid Search,Blog,Add to Cart,460
+2026-06-01,Paid Search,Blog,Bounce,1065
+2026-06-01,Paid Search,Pricing,Purchase,146
+2026-06-01,Paid Search,Pricing,Signup,201
+2026-06-01,Paid Search,Pricing,Add to Cart,393
+2026-06-01,Paid Search,Pricing,Bounce,875
+2026-06-01,Social,Home,Purchase,553
+2026-06-01,Social,Home,Signup,1021
+2026-06-01,Social,Home,Add to Cart,1301
+2026-06-01,Social,Home,Bounce,2525
+2026-06-01,Social,Product,Purchase,674
+2026-06-01,Social,Product,Signup,859
+2026-06-01,Social,Product,Add to Cart,1477
+2026-06-01,Social,Product,Bounce,3658
+2026-06-01,Social,Campaign,Purchase,222
+2026-06-01,Social,Campaign,Signup,303
+2026-06-01,Social,Campaign,Add to Cart,584
+2026-06-01,Social,Campaign,Bounce,1443
+2026-06-01,Social,Blog,Purchase,225
+2026-06-01,Social,Blog,Signup,351
+2026-06-01,Social,Blog,Add to Cart,365
+2026-06-01,Social,Blog,Bounce,807
+2026-06-01,Social,Pricing,Purchase,93
+2026-06-01,Social,Pricing,Signup,187
+2026-06-01,Social,Pricing,Add to Cart,231
+2026-06-01,Social,Pricing,Bounce,917
+2026-06-01,Email,Home,Purchase,130
+2026-06-01,Email,Home,Signup,366
+2026-06-01,Email,Home,Add to Cart,636
+2026-06-01,Email,Home,Bounce,2199
+2026-06-01,Email,Product,Purchase,289
+2026-06-01,Email,Product,Signup,505
+2026-06-01,Email,Product,Add to Cart,611
+2026-06-01,Email,Product,Bounce,2635
+2026-06-01,Email,Campaign,Purchase,132
+2026-06-01,Email,Campaign,Signup,182
+2026-06-01,Email,Campaign,Add to Cart,241
+2026-06-01,Email,Campaign,Bounce,1090
+2026-06-01,Email,Blog,Purchase,89
+2026-06-01,Email,Blog,Signup,162
+2026-06-01,Email,Blog,Add to Cart,163
+2026-06-01,Email,Blog,Bounce,730
+2026-06-01,Email,Pricing,Purchase,56
+2026-06-01,Email,Pricing,Signup,136
+2026-06-01,Email,Pricing,Add to Cart,180
+2026-06-01,Email,Pricing,Bounce,601
+2026-06-01,Direct,Home,Purchase,512
+2026-06-01,Direct,Home,Signup,418
+2026-06-01,Direct,Home,Add to Cart,557
+2026-06-01,Direct,Home,Bounce,2461
+2026-06-01,Direct,Product,Purchase,554
+2026-06-01,Direct,Product,Signup,804
+2026-06-01,Direct,Product,Add to Cart,796
+2026-06-01,Direct,Product,Bounce,2243
+2026-06-01,Direct,Campaign,Purchase,150
+2026-06-01,Direct,Campaign,Signup,231
+2026-06-01,Direct,Campaign,Add to Cart,302
+2026-06-01,Direct,Campaign,Bounce,1689
+2026-06-01,Direct,Blog,Purchase,113
+2026-06-01,Direct,Blog,Signup,193
+2026-06-01,Direct,Blog,Add to Cart,371
+2026-06-01,Direct,Blog,Bounce,796
+2026-06-01,Direct,Pricing,Purchase,127
+2026-06-01,Direct,Pricing,Signup,196
+2026-06-01,Direct,Pricing,Add to Cart,294
+2026-06-01,Direct,Pricing,Bounce,889
+2026-06-01,Referral,Home,Purchase,191
+2026-06-01,Referral,Home,Signup,229
+2026-06-01,Referral,Home,Add to Cart,340
+2026-06-01,Referral,Home,Bounce,1094
+2026-06-01,Referral,Product,Purchase,172
+2026-06-01,Referral,Product,Signup,438
+2026-06-01,Referral,Product,Add to Cart,402
+2026-06-01,Referral,Product,Bounce,1750
+2026-06-01,Referral,Campaign,Purchase,89
+2026-06-01,Referral,Campaign,Signup,94
+2026-06-01,Referral,Campaign,Add to Cart,139
+2026-06-01,Referral,Campaign,Bounce,643
+2026-06-01,Referral,Blog,Purchase,79
+2026-06-01,Referral,Blog,Signup,88
+2026-06-01,Referral,Blog,Add to Cart,116
+2026-06-01,Referral,Blog,Bounce,436
+2026-06-01,Referral,Pricing,Purchase,41
+2026-06-01,Referral,Pricing,Signup,70
+2026-06-01,Referral,Pricing,Add to Cart,129
+2026-06-01,Referral,Pricing,Bounce,350
+2026-07-01,Organic Search,Home,Purchase,812
+2026-07-01,Organic Search,Home,Signup,1512
+2026-07-01,Organic Search,Home,Add to Cart,2235
+2026-07-01,Organic Search,Home,Bounce,5393
+2026-07-01,Organic Search,Product,Purchase,1052
+2026-07-01,Organic Search,Product,Signup,1314
+2026-07-01,Organic Search,Product,Add to Cart,2915
+2026-07-01,Organic Search,Product,Bounce,11176
+2026-07-01,Organic Search,Campaign,Purchase,651
+2026-07-01,Organic Search,Campaign,Signup,931
+2026-07-01,Organic Search,Campaign,Add to Cart,1008
+2026-07-01,Organic Search,Campaign,Bounce,3879
+2026-07-01,Organic Search,Blog,Purchase,412
+2026-07-01,Organic Search,Blog,Signup,512
+2026-07-01,Organic Search,Blog,Add to Cart,917
+2026-07-01,Organic Search,Blog,Bounce,2955
+2026-07-01,Organic Search,Pricing,Purchase,199
+2026-07-01,Organic Search,Pricing,Signup,439
+2026-07-01,Organic Search,Pricing,Add to Cart,751
+2026-07-01,Organic Search,Pricing,Bounce,2197
+2026-07-01,Paid Search,Home,Purchase,473
+2026-07-01,Paid Search,Home,Signup,759
+2026-07-01,Paid Search,Home,Add to Cart,1362
+2026-07-01,Paid Search,Home,Bounce,4287
+2026-07-01,Paid Search,Product,Purchase,536
+2026-07-01,Paid Search,Product,Signup,1093
+2026-07-01,Paid Search,Product,Add to Cart,1332
+2026-07-01,Paid Search,Product,Bounce,5287
+2026-07-01,Paid Search,Campaign,Purchase,357
+2026-07-01,Paid Search,Campaign,Signup,431
+2026-07-01,Paid Search,Campaign,Add to Cart,635
+2026-07-01,Paid Search,Campaign,Bounce,2158
+2026-07-01,Paid Search,Blog,Purchase,248
+2026-07-01,Paid Search,Blog,Signup,305
+2026-07-01,Paid Search,Blog,Add to Cart,393
+2026-07-01,Paid Search,Blog,Bounce,2201
+2026-07-01,Paid Search,Pricing,Purchase,104
+2026-07-01,Paid Search,Pricing,Signup,293
+2026-07-01,Paid Search,Pricing,Add to Cart,265
+2026-07-01,Paid Search,Pricing,Bounce,1089
+2026-07-01,Social,Home,Purchase,421
+2026-07-01,Social,Home,Signup,607
+2026-07-01,Social,Home,Add to Cart,731
+2026-07-01,Social,Home,Bounce,4494
+2026-07-01,Social,Product,Purchase,322
+2026-07-01,Social,Product,Signup,639
+2026-07-01,Social,Product,Add to Cart,1371
+2026-07-01,Social,Product,Bounce,3443
+2026-07-01,Social,Campaign,Purchase,165
+2026-07-01,Social,Campaign,Signup,468
+2026-07-01,Social,Campaign,Add to Cart,683
+2026-07-01,Social,Campaign,Bounce,1260
+2026-07-01,Social,Blog,Purchase,204
+2026-07-01,Social,Blog,Signup,281
+2026-07-01,Social,Blog,Add to Cart,552
+2026-07-01,Social,Blog,Bounce,1418
+2026-07-01,Social,Pricing,Purchase,153
+2026-07-01,Social,Pricing,Signup,231
+2026-07-01,Social,Pricing,Add to Cart,185
+2026-07-01,Social,Pricing,Bounce,836
+2026-07-01,Email,Home,Purchase,255
+2026-07-01,Email,Home,Signup,277
+2026-07-01,Email,Home,Add to Cart,330
+2026-07-01,Email,Home,Bounce,2291
+2026-07-01,Email,Product,Purchase,342
+2026-07-01,Email,Product,Signup,501
+2026-07-01,Email,Product,Add to Cart,374
+2026-07-01,Email,Product,Bounce,2228
+2026-07-01,Email,Campaign,Purchase,152
+2026-07-01,Email,Campaign,Signup,235
+2026-07-01,Email,Campaign,Add to Cart,289
+2026-07-01,Email,Campaign,Bounce,783
+2026-07-01,Email,Blog,Purchase,97
+2026-07-01,Email,Blog,Signup,205
+2026-07-01,Email,Blog,Add to Cart,197
+2026-07-01,Email,Blog,Bounce,434
+2026-07-01,Email,Pricing,Purchase,41
+2026-07-01,Email,Pricing,Signup,139
+2026-07-01,Email,Pricing,Add to Cart,153
+2026-07-01,Email,Pricing,Bounce,591
+2026-07-01,Direct,Home,Purchase,275
+2026-07-01,Direct,Home,Signup,459
+2026-07-01,Direct,Home,Add to Cart,990
+2026-07-01,Direct,Home,Bounce,2714
+2026-07-01,Direct,Product,Purchase,434
+2026-07-01,Direct,Product,Signup,616
+2026-07-01,Direct,Product,Add to Cart,1220
+2026-07-01,Direct,Product,Bounce,4115
+2026-07-01,Direct,Campaign,Purchase,226
+2026-07-01,Direct,Campaign,Signup,317
+2026-07-01,Direct,Campaign,Add to Cart,428
+2026-07-01,Direct,Campaign,Bounce,1319
+2026-07-01,Direct,Blog,Purchase,149
+2026-07-01,Direct,Blog,Signup,231
+2026-07-01,Direct,Blog,Add to Cart,336
+2026-07-01,Direct,Blog,Bounce,1577
+2026-07-01,Direct,Pricing,Purchase,127
+2026-07-01,Direct,Pricing,Signup,126
+2026-07-01,Direct,Pricing,Add to Cart,261
+2026-07-01,Direct,Pricing,Bounce,964
+2026-07-01,Referral,Home,Purchase,144
+2026-07-01,Referral,Home,Signup,377
+2026-07-01,Referral,Home,Add to Cart,500
+2026-07-01,Referral,Home,Bounce,810
+2026-07-01,Referral,Product,Purchase,211
+2026-07-01,Referral,Product,Signup,303
+2026-07-01,Referral,Product,Add to Cart,420
+2026-07-01,Referral,Product,Bounce,1495
+2026-07-01,Referral,Campaign,Purchase,105
+2026-07-01,Referral,Campaign,Signup,159
+2026-07-01,Referral,Campaign,Add to Cart,242
+2026-07-01,Referral,Campaign,Bounce,493
+2026-07-01,Referral,Blog,Purchase,81
+2026-07-01,Referral,Blog,Signup,105
+2026-07-01,Referral,Blog,Add to Cart,110
+2026-07-01,Referral,Blog,Bounce,613
+2026-07-01,Referral,Pricing,Purchase,46
+2026-07-01,Referral,Pricing,Signup,59
+2026-07-01,Referral,Pricing,Add to Cart,129
+2026-07-01,Referral,Pricing,Bounce,326
+2026-08-01,Organic Search,Home,Purchase,1146
+2026-08-01,Organic Search,Home,Signup,2445
+2026-08-01,Organic Search,Home,Add to Cart,1950
+2026-08-01,Organic Search,Home,Bounce,7813
+2026-08-01,Organic Search,Product,Purchase,1217
+2026-08-01,Organic Search,Product,Signup,1702
+2026-08-01,Organic Search,Product,Add to Cart,2714
+2026-08-01,Organic Search,Product,Bounce,12090
+2026-08-01,Organic Search,Campaign,Purchase,582
+2026-08-01,Organic Search,Campaign,Signup,715
+2026-08-01,Organic Search,Campaign,Add to Cart,1298
+2026-08-01,Organic Search,Campaign,Bounce,4122
+2026-08-01,Organic Search,Blog,Purchase,360
+2026-08-01,Organic Search,Blog,Signup,801
+2026-08-01,Organic Search,Blog,Add to Cart,815
+2026-08-01,Organic Search,Blog,Bounce,3698
+2026-08-01,Organic Search,Pricing,Purchase,244
+2026-08-01,Organic Search,Pricing,Signup,591
+2026-08-01,Organic Search,Pricing,Add to Cart,505
+2026-08-01,Organic Search,Pricing,Bounce,1484
+2026-08-01,Paid Search,Home,Purchase,482
+2026-08-01,Paid Search,Home,Signup,685
+2026-08-01,Paid Search,Home,Add to Cart,1635
+2026-08-01,Paid Search,Home,Bounce,5856
+2026-08-01,Paid Search,Product,Purchase,608
+2026-08-01,Paid Search,Product,Signup,904
+2026-08-01,Paid Search,Product,Add to Cart,1916
+2026-08-01,Paid Search,Product,Bounce,6267
+2026-08-01,Paid Search,Campaign,Purchase,222
+2026-08-01,Paid Search,Campaign,Signup,413
+2026-08-01,Paid Search,Campaign,Add to Cart,627
+2026-08-01,Paid Search,Campaign,Bounce,1479
+2026-08-01,Paid Search,Blog,Purchase,171
+2026-08-01,Paid Search,Blog,Signup,359
+2026-08-01,Paid Search,Blog,Add to Cart,350
+2026-08-01,Paid Search,Blog,Bounce,1200
+2026-08-01,Paid Search,Pricing,Purchase,161
+2026-08-01,Paid Search,Pricing,Signup,219
+2026-08-01,Paid Search,Pricing,Add to Cart,447
+2026-08-01,Paid Search,Pricing,Bounce,1531
+2026-08-01,Social,Home,Purchase,508
+2026-08-01,Social,Home,Signup,641
+2026-08-01,Social,Home,Add to Cart,1215
+2026-08-01,Social,Home,Bounce,2922
+2026-08-01,Social,Product,Purchase,676
+2026-08-01,Social,Product,Signup,857
+2026-08-01,Social,Product,Add to Cart,1354
+2026-08-01,Social,Product,Bounce,4699
+2026-08-01,Social,Campaign,Purchase,259
+2026-08-01,Social,Campaign,Signup,470
+2026-08-01,Social,Campaign,Add to Cart,439
+2026-08-01,Social,Campaign,Bounce,1210
+2026-08-01,Social,Blog,Purchase,160
+2026-08-01,Social,Blog,Signup,428
+2026-08-01,Social,Blog,Add to Cart,253
+2026-08-01,Social,Blog,Bounce,1108
+2026-08-01,Social,Pricing,Purchase,101
+2026-08-01,Social,Pricing,Signup,198
+2026-08-01,Social,Pricing,Add to Cart,347
+2026-08-01,Social,Pricing,Bounce,659
+2026-08-01,Email,Home,Purchase,152
+2026-08-01,Email,Home,Signup,240
+2026-08-01,Email,Home,Add to Cart,438
+2026-08-01,Email,Home,Bounce,1981
+2026-08-01,Email,Product,Purchase,251
+2026-08-01,Email,Product,Signup,510
+2026-08-01,Email,Product,Add to Cart,593
+2026-08-01,Email,Product,Bounce,1738
+2026-08-01,Email,Campaign,Purchase,103
+2026-08-01,Email,Campaign,Signup,123
+2026-08-01,Email,Campaign,Add to Cart,342
+2026-08-01,Email,Campaign,Bounce,994
+2026-08-01,Email,Blog,Purchase,60
+2026-08-01,Email,Blog,Signup,119
+2026-08-01,Email,Blog,Add to Cart,246
+2026-08-01,Email,Blog,Bounce,675
+2026-08-01,Email,Pricing,Purchase,71
+2026-08-01,Email,Pricing,Signup,125
+2026-08-01,Email,Pricing,Add to Cart,96
+2026-08-01,Email,Pricing,Bounce,562
+2026-08-01,Direct,Home,Purchase,297
+2026-08-01,Direct,Home,Signup,486
+2026-08-01,Direct,Home,Add to Cart,1054
+2026-08-01,Direct,Home,Bounce,3675
+2026-08-01,Direct,Product,Purchase,384
+2026-08-01,Direct,Product,Signup,725
+2026-08-01,Direct,Product,Add to Cart,1220
+2026-08-01,Direct,Product,Bounce,2861
+2026-08-01,Direct,Campaign,Purchase,187
+2026-08-01,Direct,Campaign,Signup,477
+2026-08-01,Direct,Campaign,Add to Cart,309
+2026-08-01,Direct,Campaign,Bounce,1988
+2026-08-01,Direct,Blog,Purchase,205
+2026-08-01,Direct,Blog,Signup,382
+2026-08-01,Direct,Blog,Add to Cart,280
+2026-08-01,Direct,Blog,Bounce,890
+2026-08-01,Direct,Pricing,Purchase,99
+2026-08-01,Direct,Pricing,Signup,134
+2026-08-01,Direct,Pricing,Add to Cart,314
+2026-08-01,Direct,Pricing,Bounce,827
+2026-08-01,Referral,Home,Purchase,213
+2026-08-01,Referral,Home,Signup,291
+2026-08-01,Referral,Home,Add to Cart,377
+2026-08-01,Referral,Home,Bounce,1716
+2026-08-01,Referral,Product,Purchase,137
+2026-08-01,Referral,Product,Signup,267
+2026-08-01,Referral,Product,Add to Cart,565
+2026-08-01,Referral,Product,Bounce,1572
+2026-08-01,Referral,Campaign,Purchase,102
+2026-08-01,Referral,Campaign,Signup,204
+2026-08-01,Referral,Campaign,Add to Cart,229
+2026-08-01,Referral,Campaign,Bounce,684
+2026-08-01,Referral,Blog,Purchase,80
+2026-08-01,Referral,Blog,Signup,120
+2026-08-01,Referral,Blog,Add to Cart,117
+2026-08-01,Referral,Blog,Bounce,432
+2026-08-01,Referral,Pricing,Purchase,59
+2026-08-01,Referral,Pricing,Signup,79
+2026-08-01,Referral,Pricing,Add to Cart,62
+2026-08-01,Referral,Pricing,Bounce,373
+2026-09-01,Organic Search,Home,Purchase,1430
+2026-09-01,Organic Search,Home,Signup,1976
+2026-09-01,Organic Search,Home,Add to Cart,2293
+2026-09-01,Organic Search,Home,Bounce,7422
+2026-09-01,Organic Search,Product,Purchase,1321
+2026-09-01,Organic Search,Product,Signup,2286
+2026-09-01,Organic Search,Product,Add to Cart,2667
+2026-09-01,Organic Search,Product,Bounce,11872
+2026-09-01,Organic Search,Campaign,Purchase,671
+2026-09-01,Organic Search,Campaign,Signup,1100
+2026-09-01,Organic Search,Campaign,Add to Cart,1362
+2026-09-01,Organic Search,Campaign,Bounce,4519
+2026-09-01,Organic Search,Blog,Purchase,310
+2026-09-01,Organic Search,Blog,Signup,712
+2026-09-01,Organic Search,Blog,Add to Cart,750
+2026-09-01,Organic Search,Blog,Bounce,2350
+2026-09-01,Organic Search,Pricing,Purchase,372
+2026-09-01,Organic Search,Pricing,Signup,375
+2026-09-01,Organic Search,Pricing,Add to Cart,770
+2026-09-01,Organic Search,Pricing,Bounce,2599
+2026-09-01,Paid Search,Home,Purchase,526
+2026-09-01,Paid Search,Home,Signup,617
+2026-09-01,Paid Search,Home,Add to Cart,951
+2026-09-01,Paid Search,Home,Bounce,4771
+2026-09-01,Paid Search,Product,Purchase,776
+2026-09-01,Paid Search,Product,Signup,1028
+2026-09-01,Paid Search,Product,Add to Cart,1614
+2026-09-01,Paid Search,Product,Bounce,3642
+2026-09-01,Paid Search,Campaign,Purchase,320
+2026-09-01,Paid Search,Campaign,Signup,611
+2026-09-01,Paid Search,Campaign,Add to Cart,786
+2026-09-01,Paid Search,Campaign,Bounce,2244
+2026-09-01,Paid Search,Blog,Purchase,241
+2026-09-01,Paid Search,Blog,Signup,240
+2026-09-01,Paid Search,Blog,Add to Cart,417
+2026-09-01,Paid Search,Blog,Bounce,1581
+2026-09-01,Paid Search,Pricing,Purchase,99
+2026-09-01,Paid Search,Pricing,Signup,175
+2026-09-01,Paid Search,Pricing,Add to Cart,467
+2026-09-01,Paid Search,Pricing,Bounce,1307
+2026-09-01,Social,Home,Purchase,478
+2026-09-01,Social,Home,Signup,918
+2026-09-01,Social,Home,Add to Cart,1328
+2026-09-01,Social,Home,Bounce,3788
+2026-09-01,Social,Product,Purchase,500
+2026-09-01,Social,Product,Signup,850
+2026-09-01,Social,Product,Add to Cart,1647
+2026-09-01,Social,Product,Bounce,5438
+2026-09-01,Social,Campaign,Purchase,164
+2026-09-01,Social,Campaign,Signup,500
+2026-09-01,Social,Campaign,Add to Cart,571
+2026-09-01,Social,Campaign,Bounce,1495
+2026-09-01,Social,Blog,Purchase,210
+2026-09-01,Social,Blog,Signup,261
+2026-09-01,Social,Blog,Add to Cart,490
+2026-09-01,Social,Blog,Bounce,1432
+2026-09-01,Social,Pricing,Purchase,129
+2026-09-01,Social,Pricing,Signup,137
+2026-09-01,Social,Pricing,Add to Cart,361
+2026-09-01,Social,Pricing,Bounce,1244
+2026-09-01,Email,Home,Purchase,275
+2026-09-01,Email,Home,Signup,332
+2026-09-01,Email,Home,Add to Cart,604
+2026-09-01,Email,Home,Bounce,1185
+2026-09-01,Email,Product,Purchase,275
+2026-09-01,Email,Product,Signup,407
+2026-09-01,Email,Product,Add to Cart,584
+2026-09-01,Email,Product,Bounce,1658
+2026-09-01,Email,Campaign,Purchase,74
+2026-09-01,Email,Campaign,Signup,189
+2026-09-01,Email,Campaign,Add to Cart,202
+2026-09-01,Email,Campaign,Bounce,632
+2026-09-01,Email,Blog,Purchase,78
+2026-09-01,Email,Blog,Signup,111
+2026-09-01,Email,Blog,Add to Cart,126
+2026-09-01,Email,Blog,Bounce,943
+2026-09-01,Email,Pricing,Purchase,39
+2026-09-01,Email,Pricing,Signup,139
+2026-09-01,Email,Pricing,Add to Cart,127
+2026-09-01,Email,Pricing,Bounce,317
+2026-09-01,Direct,Home,Purchase,376
+2026-09-01,Direct,Home,Signup,702
+2026-09-01,Direct,Home,Add to Cart,578
+2026-09-01,Direct,Home,Bounce,3094
+2026-09-01,Direct,Product,Purchase,281
+2026-09-01,Direct,Product,Signup,683
+2026-09-01,Direct,Product,Add to Cart,1223
+2026-09-01,Direct,Product,Bounce,4452
+2026-09-01,Direct,Campaign,Purchase,148
+2026-09-01,Direct,Campaign,Signup,323
+2026-09-01,Direct,Campaign,Add to Cart,609
+2026-09-01,Direct,Campaign,Bounce,1274
+2026-09-01,Direct,Blog,Purchase,110
+2026-09-01,Direct,Blog,Signup,222
+2026-09-01,Direct,Blog,Add to Cart,464
+2026-09-01,Direct,Blog,Bounce,1048
+2026-09-01,Direct,Pricing,Purchase,120
+2026-09-01,Direct,Pricing,Signup,251
+2026-09-01,Direct,Pricing,Add to Cart,262
+2026-09-01,Direct,Pricing,Bounce,604
+2026-09-01,Referral,Home,Purchase,168
+2026-09-01,Referral,Home,Signup,257
+2026-09-01,Referral,Home,Add to Cart,378
+2026-09-01,Referral,Home,Bounce,1400
+2026-09-01,Referral,Product,Purchase,275
+2026-09-01,Referral,Product,Signup,401
+2026-09-01,Referral,Product,Add to Cart,451
+2026-09-01,Referral,Product,Bounce,1868
+2026-09-01,Referral,Campaign,Purchase,85
+2026-09-01,Referral,Campaign,Signup,112
+2026-09-01,Referral,Campaign,Add to Cart,218
+2026-09-01,Referral,Campaign,Bounce,523
+2026-09-01,Referral,Blog,Purchase,52
+2026-09-01,Referral,Blog,Signup,109
+2026-09-01,Referral,Blog,Add to Cart,152
+2026-09-01,Referral,Blog,Bounce,320
+2026-09-01,Referral,Pricing,Purchase,40
+2026-09-01,Referral,Pricing,Signup,109
+2026-09-01,Referral,Pricing,Add to Cart,103
+2026-09-01,Referral,Pricing,Bounce,305
+2026-10-01,Organic Search,Home,Purchase,1008
+2026-10-01,Organic Search,Home,Signup,2117
+2026-10-01,Organic Search,Home,Add to Cart,2355
+2026-10-01,Organic Search,Home,Bounce,7237
+2026-10-01,Organic Search,Product,Purchase,1297
+2026-10-01,Organic Search,Product,Signup,1749
+2026-10-01,Organic Search,Product,Add to Cart,3142
+2026-10-01,Organic Search,Product,Bounce,8582
+2026-10-01,Organic Search,Campaign,Purchase,608
+2026-10-01,Organic Search,Campaign,Signup,802
+2026-10-01,Organic Search,Campaign,Add to Cart,1305
+2026-10-01,Organic Search,Campaign,Bounce,2964
+2026-10-01,Organic Search,Blog,Purchase,412
+2026-10-01,Organic Search,Blog,Signup,726
+2026-10-01,Organic Search,Blog,Add to Cart,575
+2026-10-01,Organic Search,Blog,Bounce,2196
+2026-10-01,Organic Search,Pricing,Purchase,269
+2026-10-01,Organic Search,Pricing,Signup,590
+2026-10-01,Organic Search,Pricing,Add to Cart,782
+2026-10-01,Organic Search,Pricing,Bounce,2663
+2026-10-01,Paid Search,Home,Purchase,722
+2026-10-01,Paid Search,Home,Signup,1394
+2026-10-01,Paid Search,Home,Add to Cart,987
+2026-10-01,Paid Search,Home,Bounce,3136
+2026-10-01,Paid Search,Product,Purchase,481
+2026-10-01,Paid Search,Product,Signup,1461
+2026-10-01,Paid Search,Product,Add to Cart,1144
+2026-10-01,Paid Search,Product,Bounce,4332
+2026-10-01,Paid Search,Campaign,Purchase,206
+2026-10-01,Paid Search,Campaign,Signup,673
+2026-10-01,Paid Search,Campaign,Add to Cart,501
+2026-10-01,Paid Search,Campaign,Bounce,1715
+2026-10-01,Paid Search,Blog,Purchase,249
+2026-10-01,Paid Search,Blog,Signup,472
+2026-10-01,Paid Search,Blog,Add to Cart,329
+2026-10-01,Paid Search,Blog,Bounce,1851
+2026-10-01,Paid Search,Pricing,Purchase,158
+2026-10-01,Paid Search,Pricing,Signup,282
+2026-10-01,Paid Search,Pricing,Add to Cart,352
+2026-10-01,Paid Search,Pricing,Bounce,1436
+2026-10-01,Social,Home,Purchase,583
+2026-10-01,Social,Home,Signup,1046
+2026-10-01,Social,Home,Add to Cart,903
+2026-10-01,Social,Home,Bounce,2205
+2026-10-01,Social,Product,Purchase,528
+2026-10-01,Social,Product,Signup,588
+2026-10-01,Social,Product,Add to Cart,1351
+2026-10-01,Social,Product,Bounce,3996
+2026-10-01,Social,Campaign,Purchase,277
+2026-10-01,Social,Campaign,Signup,514
+2026-10-01,Social,Campaign,Add to Cart,619
+2026-10-01,Social,Campaign,Bounce,2010
+2026-10-01,Social,Blog,Purchase,160
+2026-10-01,Social,Blog,Signup,383
+2026-10-01,Social,Blog,Add to Cart,464
+2026-10-01,Social,Blog,Bounce,1079
+2026-10-01,Social,Pricing,Purchase,160
+2026-10-01,Social,Pricing,Signup,211
+2026-10-01,Social,Pricing,Add to Cart,285
+2026-10-01,Social,Pricing,Bounce,703
+2026-10-01,Email,Home,Purchase,293
+2026-10-01,Email,Home,Signup,397
+2026-10-01,Email,Home,Add to Cart,623
+2026-10-01,Email,Home,Bounce,2217
+2026-10-01,Email,Product,Purchase,274
+2026-10-01,Email,Product,Signup,506
+2026-10-01,Email,Product,Add to Cart,591
+2026-10-01,Email,Product,Bounce,1604
+2026-10-01,Email,Campaign,Purchase,143
+2026-10-01,Email,Campaign,Signup,271
+2026-10-01,Email,Campaign,Add to Cart,163
+2026-10-01,Email,Campaign,Bounce,545
+2026-10-01,Email,Blog,Purchase,90
+2026-10-01,Email,Blog,Signup,107
+2026-10-01,Email,Blog,Add to Cart,198
+2026-10-01,Email,Blog,Bounce,608
+2026-10-01,Email,Pricing,Purchase,49
+2026-10-01,Email,Pricing,Signup,132
+2026-10-01,Email,Pricing,Add to Cart,148
+2026-10-01,Email,Pricing,Bounce,620
+2026-10-01,Direct,Home,Purchase,306
+2026-10-01,Direct,Home,Signup,642
+2026-10-01,Direct,Home,Add to Cart,999
+2026-10-01,Direct,Home,Bounce,3711
+2026-10-01,Direct,Product,Purchase,446
+2026-10-01,Direct,Product,Signup,620
+2026-10-01,Direct,Product,Add to Cart,968
+2026-10-01,Direct,Product,Bounce,3747
+2026-10-01,Direct,Campaign,Purchase,279
+2026-10-01,Direct,Campaign,Signup,398
+2026-10-01,Direct,Campaign,Add to Cart,582
+2026-10-01,Direct,Campaign,Bounce,1929
+2026-10-01,Direct,Blog,Purchase,153
+2026-10-01,Direct,Blog,Signup,285
+2026-10-01,Direct,Blog,Add to Cart,463
+2026-10-01,Direct,Blog,Bounce,1436
+2026-10-01,Direct,Pricing,Purchase,99
+2026-10-01,Direct,Pricing,Signup,142
+2026-10-01,Direct,Pricing,Add to Cart,288
+2026-10-01,Direct,Pricing,Bounce,677
+2026-10-01,Referral,Home,Purchase,141
+2026-10-01,Referral,Home,Signup,243
+2026-10-01,Referral,Home,Add to Cart,450
+2026-10-01,Referral,Home,Bounce,1458
+2026-10-01,Referral,Product,Purchase,274
+2026-10-01,Referral,Product,Signup,380
+2026-10-01,Referral,Product,Add to Cart,450
+2026-10-01,Referral,Product,Bounce,1991
+2026-10-01,Referral,Campaign,Purchase,61
+2026-10-01,Referral,Campaign,Signup,163
+2026-10-01,Referral,Campaign,Add to Cart,272
+2026-10-01,Referral,Campaign,Bounce,565
+2026-10-01,Referral,Blog,Purchase,50
+2026-10-01,Referral,Blog,Signup,84
+2026-10-01,Referral,Blog,Add to Cart,97
+2026-10-01,Referral,Blog,Bounce,619
+2026-10-01,Referral,Pricing,Purchase,43
+2026-10-01,Referral,Pricing,Signup,102
+2026-10-01,Referral,Pricing,Add to Cart,132
+2026-10-01,Referral,Pricing,Bounce,216
+2026-11-01,Organic Search,Home,Purchase,899
+2026-11-01,Organic Search,Home,Signup,1509
+2026-11-01,Organic Search,Home,Add to Cart,1941
+2026-11-01,Organic Search,Home,Bounce,4970
+2026-11-01,Organic Search,Product,Purchase,997
+2026-11-01,Organic Search,Product,Signup,1893
+2026-11-01,Organic Search,Product,Add to Cart,2686
+2026-11-01,Organic Search,Product,Bounce,9538
+2026-11-01,Organic Search,Campaign,Purchase,738
+2026-11-01,Organic Search,Campaign,Signup,638
+2026-11-01,Organic Search,Campaign,Add to Cart,846
+2026-11-01,Organic Search,Campaign,Bounce,5275
+2026-11-01,Organic Search,Blog,Purchase,353
+2026-11-01,Organic Search,Blog,Signup,767
+2026-11-01,Organic Search,Blog,Add to Cart,808
+2026-11-01,Organic Search,Blog,Bounce,4200
+2026-11-01,Organic Search,Pricing,Purchase,382
+2026-11-01,Organic Search,Pricing,Signup,524
+2026-11-01,Organic Search,Pricing,Add to Cart,430
+2026-11-01,Organic Search,Pricing,Bounce,1908
+2026-11-01,Paid Search,Home,Purchase,687
+2026-11-01,Paid Search,Home,Signup,1088
+2026-11-01,Paid Search,Home,Add to Cart,1095
+2026-11-01,Paid Search,Home,Bounce,4066
+2026-11-01,Paid Search,Product,Purchase,447
+2026-11-01,Paid Search,Product,Signup,1113
+2026-11-01,Paid Search,Product,Add to Cart,1954
+2026-11-01,Paid Search,Product,Bounce,4704
+2026-11-01,Paid Search,Campaign,Purchase,287
+2026-11-01,Paid Search,Campaign,Signup,379
+2026-11-01,Paid Search,Campaign,Add to Cart,777
+2026-11-01,Paid Search,Campaign,Bounce,2068
+2026-11-01,Paid Search,Blog,Purchase,214
+2026-11-01,Paid Search,Blog,Signup,504
+2026-11-01,Paid Search,Blog,Add to Cart,445
+2026-11-01,Paid Search,Blog,Bounce,1173
+2026-11-01,Paid Search,Pricing,Purchase,175
+2026-11-01,Paid Search,Pricing,Signup,328
+2026-11-01,Paid Search,Pricing,Add to Cart,227
+2026-11-01,Paid Search,Pricing,Bounce,1035
+2026-11-01,Social,Home,Purchase,618
+2026-11-01,Social,Home,Signup,833
+2026-11-01,Social,Home,Add to Cart,984
+2026-11-01,Social,Home,Bounce,2496
+2026-11-01,Social,Product,Purchase,458
+2026-11-01,Social,Product,Signup,1032
+2026-11-01,Social,Product,Add to Cart,1653
+2026-11-01,Social,Product,Bounce,4673
+2026-11-01,Social,Campaign,Purchase,324
+2026-11-01,Social,Campaign,Signup,383
+2026-11-01,Social,Campaign,Add to Cart,348
+2026-11-01,Social,Campaign,Bounce,1547
+2026-11-01,Social,Blog,Purchase,168
+2026-11-01,Social,Blog,Signup,213
+2026-11-01,Social,Blog,Add to Cart,283
+2026-11-01,Social,Blog,Bounce,1884
+2026-11-01,Social,Pricing,Purchase,165
+2026-11-01,Social,Pricing,Signup,155
+2026-11-01,Social,Pricing,Add to Cart,188
+2026-11-01,Social,Pricing,Bounce,1309
+2026-11-01,Email,Home,Purchase,173
+2026-11-01,Email,Home,Signup,348
+2026-11-01,Email,Home,Add to Cart,415
+2026-11-01,Email,Home,Bounce,1359
+2026-11-01,Email,Product,Purchase,172
+2026-11-01,Email,Product,Signup,467
+2026-11-01,Email,Product,Add to Cart,757
+2026-11-01,Email,Product,Bounce,1358
+2026-11-01,Email,Campaign,Purchase,117
+2026-11-01,Email,Campaign,Signup,145
+2026-11-01,Email,Campaign,Add to Cart,327
+2026-11-01,Email,Campaign,Bounce,1173
+2026-11-01,Email,Blog,Purchase,122
+2026-11-01,Email,Blog,Signup,169
+2026-11-01,Email,Blog,Add to Cart,151
+2026-11-01,Email,Blog,Bounce,832
+2026-11-01,Email,Pricing,Purchase,41
+2026-11-01,Email,Pricing,Signup,134
+2026-11-01,Email,Pricing,Add to Cart,119
+2026-11-01,Email,Pricing,Bounce,621
+2026-11-01,Direct,Home,Purchase,342
+2026-11-01,Direct,Home,Signup,862
+2026-11-01,Direct,Home,Add to Cart,927
+2026-11-01,Direct,Home,Bounce,2455
+2026-11-01,Direct,Product,Purchase,479
+2026-11-01,Direct,Product,Signup,797
+2026-11-01,Direct,Product,Add to Cart,786
+2026-11-01,Direct,Product,Bounce,3753
+2026-11-01,Direct,Campaign,Purchase,212
+2026-11-01,Direct,Campaign,Signup,419
+2026-11-01,Direct,Campaign,Add to Cart,405
+2026-11-01,Direct,Campaign,Bounce,1693
+2026-11-01,Direct,Blog,Purchase,125
+2026-11-01,Direct,Blog,Signup,294
+2026-11-01,Direct,Blog,Add to Cart,294
+2026-11-01,Direct,Blog,Bounce,1524
+2026-11-01,Direct,Pricing,Purchase,83
+2026-11-01,Direct,Pricing,Signup,160
+2026-11-01,Direct,Pricing,Add to Cart,162
+2026-11-01,Direct,Pricing,Bounce,694
+2026-11-01,Referral,Home,Purchase,183
+2026-11-01,Referral,Home,Signup,242
+2026-11-01,Referral,Home,Add to Cart,277
+2026-11-01,Referral,Home,Bounce,1748
+2026-11-01,Referral,Product,Purchase,175
+2026-11-01,Referral,Product,Signup,279
+2026-11-01,Referral,Product,Add to Cart,427
+2026-11-01,Referral,Product,Bounce,1974
+2026-11-01,Referral,Campaign,Purchase,106
+2026-11-01,Referral,Campaign,Signup,205
+2026-11-01,Referral,Campaign,Add to Cart,206
+2026-11-01,Referral,Campaign,Bounce,576
+2026-11-01,Referral,Blog,Purchase,70
+2026-11-01,Referral,Blog,Signup,80
+2026-11-01,Referral,Blog,Add to Cart,182
+2026-11-01,Referral,Blog,Bounce,676
+2026-11-01,Referral,Pricing,Purchase,62
+2026-11-01,Referral,Pricing,Signup,104
+2026-11-01,Referral,Pricing,Add to Cart,118
+2026-11-01,Referral,Pricing,Bounce,440
+2026-12-01,Organic Search,Home,Purchase,901
+2026-12-01,Organic Search,Home,Signup,1988
+2026-12-01,Organic Search,Home,Add to Cart,1778
+2026-12-01,Organic Search,Home,Bounce,10951
+2026-12-01,Organic Search,Product,Purchase,1275
+2026-12-01,Organic Search,Product,Signup,1637
+2026-12-01,Organic Search,Product,Add to Cart,3941
+2026-12-01,Organic Search,Product,Bounce,10381
+2026-12-01,Organic Search,Campaign,Purchase,416
+2026-12-01,Organic Search,Campaign,Signup,1208
+2026-12-01,Organic Search,Campaign,Add to Cart,1340
+2026-12-01,Organic Search,Campaign,Bounce,4456
+2026-12-01,Organic Search,Blog,Purchase,563
+2026-12-01,Organic Search,Blog,Signup,646
+2026-12-01,Organic Search,Blog,Add to Cart,800
+2026-12-01,Organic Search,Blog,Bounce,3429
+2026-12-01,Organic Search,Pricing,Purchase,220
+2026-12-01,Organic Search,Pricing,Signup,585
+2026-12-01,Organic Search,Pricing,Add to Cart,637
+2026-12-01,Organic Search,Pricing,Bounce,1645
+2026-12-01,Paid Search,Home,Purchase,420
+2026-12-01,Paid Search,Home,Signup,767
+2026-12-01,Paid Search,Home,Add to Cart,1435
+2026-12-01,Paid Search,Home,Bounce,6004
+2026-12-01,Paid Search,Product,Purchase,868
+2026-12-01,Paid Search,Product,Signup,1569
+2026-12-01,Paid Search,Product,Add to Cart,1662
+2026-12-01,Paid Search,Product,Bounce,6528
+2026-12-01,Paid Search,Campaign,Purchase,259
+2026-12-01,Paid Search,Campaign,Signup,470
+2026-12-01,Paid Search,Campaign,Add to Cart,894
+2026-12-01,Paid Search,Campaign,Bounce,1819
+2026-12-01,Paid Search,Blog,Purchase,264
+2026-12-01,Paid Search,Blog,Signup,443
+2026-12-01,Paid Search,Blog,Add to Cart,347
+2026-12-01,Paid Search,Blog,Bounce,1899
+2026-12-01,Paid Search,Pricing,Purchase,198
+2026-12-01,Paid Search,Pricing,Signup,367
+2026-12-01,Paid Search,Pricing,Add to Cart,337
+2026-12-01,Paid Search,Pricing,Bounce,1586
+2026-12-01,Social,Home,Purchase,303
+2026-12-01,Social,Home,Signup,1115
+2026-12-01,Social,Home,Add to Cart,1238
+2026-12-01,Social,Home,Bounce,4504
+2026-12-01,Social,Product,Purchase,537
+2026-12-01,Social,Product,Signup,1050
+2026-12-01,Social,Product,Add to Cart,1591
+2026-12-01,Social,Product,Bounce,3278
+2026-12-01,Social,Campaign,Purchase,179
+2026-12-01,Social,Campaign,Signup,506
+2026-12-01,Social,Campaign,Add to Cart,703
+2026-12-01,Social,Campaign,Bounce,1410
+2026-12-01,Social,Blog,Purchase,199
+2026-12-01,Social,Blog,Signup,338
+2026-12-01,Social,Blog,Add to Cart,367
+2026-12-01,Social,Blog,Bounce,1839
+2026-12-01,Social,Pricing,Purchase,105
+2026-12-01,Social,Pricing,Signup,274
+2026-12-01,Social,Pricing,Add to Cart,268
+2026-12-01,Social,Pricing,Bounce,690
+2026-12-01,Email,Home,Purchase,329
+2026-12-01,Email,Home,Signup,302
+2026-12-01,Email,Home,Add to Cart,368
+2026-12-01,Email,Home,Bounce,1124
+2026-12-01,Email,Product,Purchase,247
+2026-12-01,Email,Product,Signup,305
+2026-12-01,Email,Product,Add to Cart,457
+2026-12-01,Email,Product,Bounce,2847
+2026-12-01,Email,Campaign,Purchase,96
+2026-12-01,Email,Campaign,Signup,246
+2026-12-01,Email,Campaign,Add to Cart,208
+2026-12-01,Email,Campaign,Bounce,550
+2026-12-01,Email,Blog,Purchase,58
+2026-12-01,Email,Blog,Signup,117
+2026-12-01,Email,Blog,Add to Cart,295
+2026-12-01,Email,Blog,Bounce,696
+2026-12-01,Email,Pricing,Purchase,51
+2026-12-01,Email,Pricing,Signup,71
+2026-12-01,Email,Pricing,Add to Cart,160
+2026-12-01,Email,Pricing,Bounce,410
+2026-12-01,Direct,Home,Purchase,313
+2026-12-01,Direct,Home,Signup,699
+2026-12-01,Direct,Home,Add to Cart,1107
+2026-12-01,Direct,Home,Bounce,2756
+2026-12-01,Direct,Product,Purchase,515
+2026-12-01,Direct,Product,Signup,645
+2026-12-01,Direct,Product,Add to Cart,1157
+2026-12-01,Direct,Product,Bounce,2333
+2026-12-01,Direct,Campaign,Purchase,281
+2026-12-01,Direct,Campaign,Signup,494
+2026-12-01,Direct,Campaign,Add to Cart,502
+2026-12-01,Direct,Campaign,Bounce,1545
+2026-12-01,Direct,Blog,Purchase,154
+2026-12-01,Direct,Blog,Signup,353
+2026-12-01,Direct,Blog,Add to Cart,402
+2026-12-01,Direct,Blog,Bounce,1474
+2026-12-01,Direct,Pricing,Purchase,107
+2026-12-01,Direct,Pricing,Signup,180
+2026-12-01,Direct,Pricing,Add to Cart,297
+2026-12-01,Direct,Pricing,Bounce,626
+2026-12-01,Referral,Home,Purchase,157
+2026-12-01,Referral,Home,Signup,250
+2026-12-01,Referral,Home,Add to Cart,310
+2026-12-01,Referral,Home,Bounce,1746
+2026-12-01,Referral,Product,Purchase,178
+2026-12-01,Referral,Product,Signup,438
+2026-12-01,Referral,Product,Add to Cart,302
+2026-12-01,Referral,Product,Bounce,2114
+2026-12-01,Referral,Campaign,Purchase,87
+2026-12-01,Referral,Campaign,Signup,188
+2026-12-01,Referral,Campaign,Add to Cart,138
+2026-12-01,Referral,Campaign,Bounce,732
+2026-12-01,Referral,Blog,Purchase,90
+2026-12-01,Referral,Blog,Signup,104
+2026-12-01,Referral,Blog,Add to Cart,109
+2026-12-01,Referral,Blog,Bounce,490
+2026-12-01,Referral,Pricing,Purchase,58
+2026-12-01,Referral,Pricing,Signup,101
+2026-12-01,Referral,Pricing,Add to Cart,70
+2026-12-01,Referral,Pricing,Bounce,310
+2027-01-01,Organic Search,Home,Purchase,1467
+2027-01-01,Organic Search,Home,Signup,1601
+2027-01-01,Organic Search,Home,Add to Cart,1658
+2027-01-01,Organic Search,Home,Bounce,10696
+2027-01-01,Organic Search,Product,Purchase,1614
+2027-01-01,Organic Search,Product,Signup,2151
+2027-01-01,Organic Search,Product,Add to Cart,3346
+2027-01-01,Organic Search,Product,Bounce,11575
+2027-01-01,Organic Search,Campaign,Purchase,699
+2027-01-01,Organic Search,Campaign,Signup,724
+2027-01-01,Organic Search,Campaign,Add to Cart,1467
+2027-01-01,Organic Search,Campaign,Bounce,5530
+2027-01-01,Organic Search,Blog,Purchase,542
+2027-01-01,Organic Search,Blog,Signup,784
+2027-01-01,Organic Search,Blog,Add to Cart,907
+2027-01-01,Organic Search,Blog,Bounce,4572
+2027-01-01,Organic Search,Pricing,Purchase,409
+2027-01-01,Organic Search,Pricing,Signup,639
+2027-01-01,Organic Search,Pricing,Add to Cart,664
+2027-01-01,Organic Search,Pricing,Bounce,2896
+2027-01-01,Paid Search,Home,Purchase,795
+2027-01-01,Paid Search,Home,Signup,1074
+2027-01-01,Paid Search,Home,Add to Cart,971
+2027-01-01,Paid Search,Home,Bounce,5002
+2027-01-01,Paid Search,Product,Purchase,505
+2027-01-01,Paid Search,Product,Signup,1084
+2027-01-01,Paid Search,Product,Add to Cart,1694
+2027-01-01,Paid Search,Product,Bounce,5362
+2027-01-01,Paid Search,Campaign,Purchase,341
+2027-01-01,Paid Search,Campaign,Signup,672
+2027-01-01,Paid Search,Campaign,Add to Cart,935
+2027-01-01,Paid Search,Campaign,Bounce,1946
+2027-01-01,Paid Search,Blog,Purchase,333
+2027-01-01,Paid Search,Blog,Signup,367
+2027-01-01,Paid Search,Blog,Add to Cart,484
+2027-01-01,Paid Search,Blog,Bounce,2212
+2027-01-01,Paid Search,Pricing,Purchase,225
+2027-01-01,Paid Search,Pricing,Signup,287
+2027-01-01,Paid Search,Pricing,Add to Cart,454
+2027-01-01,Paid Search,Pricing,Bounce,1543
+2027-01-01,Social,Home,Purchase,417
+2027-01-01,Social,Home,Signup,937
+2027-01-01,Social,Home,Add to Cart,1487
+2027-01-01,Social,Home,Bounce,2262
+2027-01-01,Social,Product,Purchase,399
+2027-01-01,Social,Product,Signup,1297
+2027-01-01,Social,Product,Add to Cart,1353
+2027-01-01,Social,Product,Bounce,4008
+2027-01-01,Social,Campaign,Purchase,302
+2027-01-01,Social,Campaign,Signup,409
+2027-01-01,Social,Campaign,Add to Cart,391
+2027-01-01,Social,Campaign,Bounce,1615
+2027-01-01,Social,Blog,Purchase,236
+2027-01-01,Social,Blog,Signup,381
+2027-01-01,Social,Blog,Add to Cart,439
+2027-01-01,Social,Blog,Bounce,894
+2027-01-01,Social,Pricing,Purchase,182
+2027-01-01,Social,Pricing,Signup,151
+2027-01-01,Social,Pricing,Add to Cart,241
+2027-01-01,Social,Pricing,Bounce,1206
+2027-01-01,Email,Home,Purchase,330
+2027-01-01,Email,Home,Signup,492
+2027-01-01,Email,Home,Add to Cart,498
+2027-01-01,Email,Home,Bounce,2198
+2027-01-01,Email,Product,Purchase,324
+2027-01-01,Email,Product,Signup,531
+2027-01-01,Email,Product,Add to Cart,789
+2027-01-01,Email,Product,Bounce,2232
+2027-01-01,Email,Campaign,Purchase,126
+2027-01-01,Email,Campaign,Signup,172
+2027-01-01,Email,Campaign,Add to Cart,336
+2027-01-01,Email,Campaign,Bounce,629
+2027-01-01,Email,Blog,Purchase,66
+2027-01-01,Email,Blog,Signup,189
+2027-01-01,Email,Blog,Add to Cart,140
+2027-01-01,Email,Blog,Bounce,954
+2027-01-01,Email,Pricing,Purchase,49
+2027-01-01,Email,Pricing,Signup,111
+2027-01-01,Email,Pricing,Add to Cart,118
+2027-01-01,Email,Pricing,Bounce,482
+2027-01-01,Direct,Home,Purchase,468
+2027-01-01,Direct,Home,Signup,567
+2027-01-01,Direct,Home,Add to Cart,997
+2027-01-01,Direct,Home,Bounce,4428
+2027-01-01,Direct,Product,Purchase,359
+2027-01-01,Direct,Product,Signup,677
+2027-01-01,Direct,Product,Add to Cart,850
+2027-01-01,Direct,Product,Bounce,2569
+2027-01-01,Direct,Campaign,Purchase,130
+2027-01-01,Direct,Campaign,Signup,512
+2027-01-01,Direct,Campaign,Add to Cart,660
+2027-01-01,Direct,Campaign,Bounce,1014
+2027-01-01,Direct,Blog,Purchase,217
+2027-01-01,Direct,Blog,Signup,318
+2027-01-01,Direct,Blog,Add to Cart,295
+2027-01-01,Direct,Blog,Bounce,1678
+2027-01-01,Direct,Pricing,Purchase,79
+2027-01-01,Direct,Pricing,Signup,222
+2027-01-01,Direct,Pricing,Add to Cart,292
+2027-01-01,Direct,Pricing,Bounce,993
+2027-01-01,Referral,Home,Purchase,144
+2027-01-01,Referral,Home,Signup,231
+2027-01-01,Referral,Home,Add to Cart,456
+2027-01-01,Referral,Home,Bounce,1149
+2027-01-01,Referral,Product,Purchase,232
+2027-01-01,Referral,Product,Signup,446
+2027-01-01,Referral,Product,Add to Cart,301
+2027-01-01,Referral,Product,Bounce,1896
+2027-01-01,Referral,Campaign,Purchase,126
+2027-01-01,Referral,Campaign,Signup,148
+2027-01-01,Referral,Campaign,Add to Cart,218
+2027-01-01,Referral,Campaign,Bounce,594
+2027-01-01,Referral,Blog,Purchase,95
+2027-01-01,Referral,Blog,Signup,99
+2027-01-01,Referral,Blog,Add to Cart,112
+2027-01-01,Referral,Blog,Bounce,552
+2027-01-01,Referral,Pricing,Purchase,46
+2027-01-01,Referral,Pricing,Signup,90
+2027-01-01,Referral,Pricing,Add to Cart,84
+2027-01-01,Referral,Pricing,Bounce,493
+2027-02-01,Organic Search,Home,Purchase,1151
+2027-02-01,Organic Search,Home,Signup,1787
+2027-02-01,Organic Search,Home,Add to Cart,3020
+2027-02-01,Organic Search,Home,Bounce,5302
+2027-02-01,Organic Search,Product,Purchase,1748
+2027-02-01,Organic Search,Product,Signup,2900
+2027-02-01,Organic Search,Product,Add to Cart,2369
+2027-02-01,Organic Search,Product,Bounce,9440
+2027-02-01,Organic Search,Campaign,Purchase,353
+2027-02-01,Organic Search,Campaign,Signup,1210
+2027-02-01,Organic Search,Campaign,Add to Cart,1738
+2027-02-01,Organic Search,Campaign,Bounce,4526
+2027-02-01,Organic Search,Blog,Purchase,619
+2027-02-01,Organic Search,Blog,Signup,767
+2027-02-01,Organic Search,Blog,Add to Cart,1305
+2027-02-01,Organic Search,Blog,Bounce,4287
+2027-02-01,Organic Search,Pricing,Purchase,400
+2027-02-01,Organic Search,Pricing,Signup,506
+2027-02-01,Organic Search,Pricing,Add to Cart,677
+2027-02-01,Organic Search,Pricing,Bounce,1407
+2027-02-01,Paid Search,Home,Purchase,847
+2027-02-01,Paid Search,Home,Signup,730
+2027-02-01,Paid Search,Home,Add to Cart,1491
+2027-02-01,Paid Search,Home,Bounce,5054
+2027-02-01,Paid Search,Product,Purchase,537
+2027-02-01,Paid Search,Product,Signup,1119
+2027-02-01,Paid Search,Product,Add to Cart,1372
+2027-02-01,Paid Search,Product,Bounce,3308
+2027-02-01,Paid Search,Campaign,Purchase,286
+2027-02-01,Paid Search,Campaign,Signup,493
+2027-02-01,Paid Search,Campaign,Add to Cart,822
+2027-02-01,Paid Search,Campaign,Bounce,2707
+2027-02-01,Paid Search,Blog,Purchase,338
+2027-02-01,Paid Search,Blog,Signup,565
+2027-02-01,Paid Search,Blog,Add to Cart,451
+2027-02-01,Paid Search,Blog,Bounce,2033
+2027-02-01,Paid Search,Pricing,Purchase,191
+2027-02-01,Paid Search,Pricing,Signup,357
+2027-02-01,Paid Search,Pricing,Add to Cart,266
+2027-02-01,Paid Search,Pricing,Bounce,1078
+2027-02-01,Social,Home,Purchase,543
+2027-02-01,Social,Home,Signup,742
+2027-02-01,Social,Home,Add to Cart,1493
+2027-02-01,Social,Home,Bounce,3480
+2027-02-01,Social,Product,Purchase,677
+2027-02-01,Social,Product,Signup,665
+2027-02-01,Social,Product,Add to Cart,1723
+2027-02-01,Social,Product,Bounce,6007
+2027-02-01,Social,Campaign,Purchase,341
+2027-02-01,Social,Campaign,Signup,380
+2027-02-01,Social,Campaign,Add to Cart,709
+2027-02-01,Social,Campaign,Bounce,2590
+2027-02-01,Social,Blog,Purchase,136
+2027-02-01,Social,Blog,Signup,229
+2027-02-01,Social,Blog,Add to Cart,507
+2027-02-01,Social,Blog,Bounce,2078
+2027-02-01,Social,Pricing,Purchase,82
+2027-02-01,Social,Pricing,Signup,295
+2027-02-01,Social,Pricing,Add to Cart,337
+2027-02-01,Social,Pricing,Bounce,976
+2027-02-01,Email,Home,Purchase,177
+2027-02-01,Email,Home,Signup,438
+2027-02-01,Email,Home,Add to Cart,559
+2027-02-01,Email,Home,Bounce,1421
+2027-02-01,Email,Product,Purchase,383
+2027-02-01,Email,Product,Signup,606
+2027-02-01,Email,Product,Add to Cart,479
+2027-02-01,Email,Product,Bounce,2391
+2027-02-01,Email,Campaign,Purchase,134
+2027-02-01,Email,Campaign,Signup,294
+2027-02-01,Email,Campaign,Add to Cart,388
+2027-02-01,Email,Campaign,Bounce,1225
+2027-02-01,Email,Blog,Purchase,64
+2027-02-01,Email,Blog,Signup,163
+2027-02-01,Email,Blog,Add to Cart,162
+2027-02-01,Email,Blog,Bounce,897
+2027-02-01,Email,Pricing,Purchase,44
+2027-02-01,Email,Pricing,Signup,146
+2027-02-01,Email,Pricing,Add to Cart,163
+2027-02-01,Email,Pricing,Bounce,554
+2027-02-01,Direct,Home,Purchase,591
+2027-02-01,Direct,Home,Signup,988
+2027-02-01,Direct,Home,Add to Cart,1162
+2027-02-01,Direct,Home,Bounce,3603
+2027-02-01,Direct,Product,Purchase,527
+2027-02-01,Direct,Product,Signup,902
+2027-02-01,Direct,Product,Add to Cart,712
+2027-02-01,Direct,Product,Bounce,2886
+2027-02-01,Direct,Campaign,Purchase,250
+2027-02-01,Direct,Campaign,Signup,355
+2027-02-01,Direct,Campaign,Add to Cart,471
+2027-02-01,Direct,Campaign,Bounce,2086
+2027-02-01,Direct,Blog,Purchase,158
+2027-02-01,Direct,Blog,Signup,360
+2027-02-01,Direct,Blog,Add to Cart,487
+2027-02-01,Direct,Blog,Bounce,1654
+2027-02-01,Direct,Pricing,Purchase,91
+2027-02-01,Direct,Pricing,Signup,220
+2027-02-01,Direct,Pricing,Add to Cart,254
+2027-02-01,Direct,Pricing,Bounce,932
+2027-02-01,Referral,Home,Purchase,124
+2027-02-01,Referral,Home,Signup,245
+2027-02-01,Referral,Home,Add to Cart,334
+2027-02-01,Referral,Home,Bounce,1719
+2027-02-01,Referral,Product,Purchase,267
+2027-02-01,Referral,Product,Signup,345
+2027-02-01,Referral,Product,Add to Cart,531
+2027-02-01,Referral,Product,Bounce,1556
+2027-02-01,Referral,Campaign,Purchase,96
+2027-02-01,Referral,Campaign,Signup,132
+2027-02-01,Referral,Campaign,Add to Cart,183
+2027-02-01,Referral,Campaign,Bounce,957
+2027-02-01,Referral,Blog,Purchase,97
+2027-02-01,Referral,Blog,Signup,91
+2027-02-01,Referral,Blog,Add to Cart,116
+2027-02-01,Referral,Blog,Bounce,724
+2027-02-01,Referral,Pricing,Purchase,47
+2027-02-01,Referral,Pricing,Signup,96
+2027-02-01,Referral,Pricing,Add to Cart,121
+2027-02-01,Referral,Pricing,Bounce,404
+2027-03-01,Organic Search,Home,Purchase,1507
+2027-03-01,Organic Search,Home,Signup,1439
+2027-03-01,Organic Search,Home,Add to Cart,3300
+2027-03-01,Organic Search,Home,Bounce,6897
+2027-03-01,Organic Search,Product,Purchase,877
+2027-03-01,Organic Search,Product,Signup,1946
+2027-03-01,Organic Search,Product,Add to Cart,3023
+2027-03-01,Organic Search,Product,Bounce,12369
+2027-03-01,Organic Search,Campaign,Purchase,605
+2027-03-01,Organic Search,Campaign,Signup,1370
+2027-03-01,Organic Search,Campaign,Add to Cart,962
+2027-03-01,Organic Search,Campaign,Bounce,3855
+2027-03-01,Organic Search,Blog,Purchase,482
+2027-03-01,Organic Search,Blog,Signup,854
+2027-03-01,Organic Search,Blog,Add to Cart,1185
+2027-03-01,Organic Search,Blog,Bounce,3431
+2027-03-01,Organic Search,Pricing,Purchase,206
+2027-03-01,Organic Search,Pricing,Signup,651
+2027-03-01,Organic Search,Pricing,Add to Cart,843
+2027-03-01,Organic Search,Pricing,Bounce,1495
+2027-03-01,Paid Search,Home,Purchase,790
+2027-03-01,Paid Search,Home,Signup,669
+2027-03-01,Paid Search,Home,Add to Cart,1632
+2027-03-01,Paid Search,Home,Bounce,5207
+2027-03-01,Paid Search,Product,Purchase,618
+2027-03-01,Paid Search,Product,Signup,867
+2027-03-01,Paid Search,Product,Add to Cart,1338
+2027-03-01,Paid Search,Product,Bounce,6086
+2027-03-01,Paid Search,Campaign,Purchase,324
+2027-03-01,Paid Search,Campaign,Signup,692
+2027-03-01,Paid Search,Campaign,Add to Cart,524
+2027-03-01,Paid Search,Campaign,Bounce,2599
+2027-03-01,Paid Search,Blog,Purchase,213
+2027-03-01,Paid Search,Blog,Signup,280
+2027-03-01,Paid Search,Blog,Add to Cart,426
+2027-03-01,Paid Search,Blog,Bounce,1306
+2027-03-01,Paid Search,Pricing,Purchase,122
+2027-03-01,Paid Search,Pricing,Signup,185
+2027-03-01,Paid Search,Pricing,Add to Cart,523
+2027-03-01,Paid Search,Pricing,Bounce,1122
+2027-03-01,Social,Home,Purchase,610
+2027-03-01,Social,Home,Signup,830
+2027-03-01,Social,Home,Add to Cart,1148
+2027-03-01,Social,Home,Bounce,3040
+2027-03-01,Social,Product,Purchase,800
+2027-03-01,Social,Product,Signup,794
+2027-03-01,Social,Product,Add to Cart,1816
+2027-03-01,Social,Product,Bounce,5417
+2027-03-01,Social,Campaign,Purchase,326
+2027-03-01,Social,Campaign,Signup,300
+2027-03-01,Social,Campaign,Add to Cart,790
+2027-03-01,Social,Campaign,Bounce,2129
+2027-03-01,Social,Blog,Purchase,215
+2027-03-01,Social,Blog,Signup,373
+2027-03-01,Social,Blog,Add to Cart,435
+2027-03-01,Social,Blog,Bounce,2068
+2027-03-01,Social,Pricing,Purchase,186
+2027-03-01,Social,Pricing,Signup,321
+2027-03-01,Social,Pricing,Add to Cart,216
+2027-03-01,Social,Pricing,Bounce,1035
+2027-03-01,Email,Home,Purchase,293
+2027-03-01,Email,Home,Signup,330
+2027-03-01,Email,Home,Add to Cart,747
+2027-03-01,Email,Home,Bounce,2279
+2027-03-01,Email,Product,Purchase,205
+2027-03-01,Email,Product,Signup,432
+2027-03-01,Email,Product,Add to Cart,759
+2027-03-01,Email,Product,Bounce,2888
+2027-03-01,Email,Campaign,Purchase,176
+2027-03-01,Email,Campaign,Signup,181
+2027-03-01,Email,Campaign,Add to Cart,361
+2027-03-01,Email,Campaign,Bounce,1013
+2027-03-01,Email,Blog,Purchase,90
+2027-03-01,Email,Blog,Signup,140
+2027-03-01,Email,Blog,Add to Cart,155
+2027-03-01,Email,Blog,Bounce,476
+2027-03-01,Email,Pricing,Purchase,63
+2027-03-01,Email,Pricing,Signup,82
+2027-03-01,Email,Pricing,Add to Cart,115
+2027-03-01,Email,Pricing,Bounce,433
+2027-03-01,Direct,Home,Purchase,313
+2027-03-01,Direct,Home,Signup,589
+2027-03-01,Direct,Home,Add to Cart,801
+2027-03-01,Direct,Home,Bounce,4582
+2027-03-01,Direct,Product,Purchase,485
+2027-03-01,Direct,Product,Signup,988
+2027-03-01,Direct,Product,Add to Cart,1199
+2027-03-01,Direct,Product,Bounce,5297
+2027-03-01,Direct,Campaign,Purchase,279
+2027-03-01,Direct,Campaign,Signup,519
+2027-03-01,Direct,Campaign,Add to Cart,646
+2027-03-01,Direct,Campaign,Bounce,1976
+2027-03-01,Direct,Blog,Purchase,230
+2027-03-01,Direct,Blog,Signup,268
+2027-03-01,Direct,Blog,Add to Cart,432
+2027-03-01,Direct,Blog,Bounce,1148
+2027-03-01,Direct,Pricing,Purchase,158
+2027-03-01,Direct,Pricing,Signup,168
+2027-03-01,Direct,Pricing,Add to Cart,371
+2027-03-01,Direct,Pricing,Bounce,698
+2027-03-01,Referral,Home,Purchase,165
+2027-03-01,Referral,Home,Signup,396
+2027-03-01,Referral,Home,Add to Cart,451
+2027-03-01,Referral,Home,Bounce,1097
+2027-03-01,Referral,Product,Purchase,155
+2027-03-01,Referral,Product,Signup,503
+2027-03-01,Referral,Product,Add to Cart,381
+2027-03-01,Referral,Product,Bounce,1673
+2027-03-01,Referral,Campaign,Purchase,120
+2027-03-01,Referral,Campaign,Signup,164
+2027-03-01,Referral,Campaign,Add to Cart,209
+2027-03-01,Referral,Campaign,Bounce,520
+2027-03-01,Referral,Blog,Purchase,102
+2027-03-01,Referral,Blog,Signup,143
+2027-03-01,Referral,Blog,Add to Cart,193
+2027-03-01,Referral,Blog,Bounce,520
+2027-03-01,Referral,Pricing,Purchase,59
+2027-03-01,Referral,Pricing,Signup,79
+2027-03-01,Referral,Pricing,Add to Cart,84
+2027-03-01,Referral,Pricing,Bounce,335
+2027-04-01,Organic Search,Home,Purchase,1399
+2027-04-01,Organic Search,Home,Signup,2615
+2027-04-01,Organic Search,Home,Add to Cart,2633
+2027-04-01,Organic Search,Home,Bounce,9790
+2027-04-01,Organic Search,Product,Purchase,1819
+2027-04-01,Organic Search,Product,Signup,2647
+2027-04-01,Organic Search,Product,Add to Cart,4195
+2027-04-01,Organic Search,Product,Bounce,8125
+2027-04-01,Organic Search,Campaign,Purchase,751
+2027-04-01,Organic Search,Campaign,Signup,1216
+2027-04-01,Organic Search,Campaign,Add to Cart,1375
+2027-04-01,Organic Search,Campaign,Bounce,4662
+2027-04-01,Organic Search,Blog,Purchase,339
+2027-04-01,Organic Search,Blog,Signup,497
+2027-04-01,Organic Search,Blog,Add to Cart,651
+2027-04-01,Organic Search,Blog,Bounce,4558
+2027-04-01,Organic Search,Pricing,Purchase,283
+2027-04-01,Organic Search,Pricing,Signup,584
+2027-04-01,Organic Search,Pricing,Add to Cart,662
+2027-04-01,Organic Search,Pricing,Bounce,3016
+2027-04-01,Paid Search,Home,Purchase,765
+2027-04-01,Paid Search,Home,Signup,1012
+2027-04-01,Paid Search,Home,Add to Cart,1607
+2027-04-01,Paid Search,Home,Bounce,3720
+2027-04-01,Paid Search,Product,Purchase,1016
+2027-04-01,Paid Search,Product,Signup,955
+2027-04-01,Paid Search,Product,Add to Cart,2244
+2027-04-01,Paid Search,Product,Bounce,5789
+2027-04-01,Paid Search,Campaign,Purchase,230
+2027-04-01,Paid Search,Campaign,Signup,780
+2027-04-01,Paid Search,Campaign,Add to Cart,549
+2027-04-01,Paid Search,Campaign,Bounce,2755
+2027-04-01,Paid Search,Blog,Purchase,207
+2027-04-01,Paid Search,Blog,Signup,318
+2027-04-01,Paid Search,Blog,Add to Cart,713
+2027-04-01,Paid Search,Blog,Bounce,2531
+2027-04-01,Paid Search,Pricing,Purchase,225
+2027-04-01,Paid Search,Pricing,Signup,341
+2027-04-01,Paid Search,Pricing,Add to Cart,429
+2027-04-01,Paid Search,Pricing,Bounce,933
+2027-04-01,Social,Home,Purchase,719
+2027-04-01,Social,Home,Signup,776
+2027-04-01,Social,Home,Add to Cart,1285
+2027-04-01,Social,Home,Bounce,2393
+2027-04-01,Social,Product,Purchase,512
+2027-04-01,Social,Product,Signup,1069
+2027-04-01,Social,Product,Add to Cart,1322
+2027-04-01,Social,Product,Bounce,4189
+2027-04-01,Social,Campaign,Purchase,233
+2027-04-01,Social,Campaign,Signup,276
+2027-04-01,Social,Campaign,Add to Cart,646
+2027-04-01,Social,Campaign,Bounce,1704
+2027-04-01,Social,Blog,Purchase,142
+2027-04-01,Social,Blog,Signup,322
+2027-04-01,Social,Blog,Add to Cart,525
+2027-04-01,Social,Blog,Bounce,1844
+2027-04-01,Social,Pricing,Purchase,127
+2027-04-01,Social,Pricing,Signup,166
+2027-04-01,Social,Pricing,Add to Cart,339
+2027-04-01,Social,Pricing,Bounce,1111
+2027-04-01,Email,Home,Purchase,253
+2027-04-01,Email,Home,Signup,619
+2027-04-01,Email,Home,Add to Cart,516
+2027-04-01,Email,Home,Bounce,1964
+2027-04-01,Email,Product,Purchase,187
+2027-04-01,Email,Product,Signup,370
+2027-04-01,Email,Product,Add to Cart,510
+2027-04-01,Email,Product,Bounce,1686
+2027-04-01,Email,Campaign,Purchase,95
+2027-04-01,Email,Campaign,Signup,154
+2027-04-01,Email,Campaign,Add to Cart,386
+2027-04-01,Email,Campaign,Bounce,1031
+2027-04-01,Email,Blog,Purchase,102
+2027-04-01,Email,Blog,Signup,188
+2027-04-01,Email,Blog,Add to Cart,191
+2027-04-01,Email,Blog,Bounce,997
+2027-04-01,Email,Pricing,Purchase,81
+2027-04-01,Email,Pricing,Signup,113
+2027-04-01,Email,Pricing,Add to Cart,95
+2027-04-01,Email,Pricing,Bounce,308
+2027-04-01,Direct,Home,Purchase,282
+2027-04-01,Direct,Home,Signup,930
+2027-04-01,Direct,Home,Add to Cart,632
+2027-04-01,Direct,Home,Bounce,3239
+2027-04-01,Direct,Product,Purchase,532
+2027-04-01,Direct,Product,Signup,823
+2027-04-01,Direct,Product,Add to Cart,990
+2027-04-01,Direct,Product,Bounce,5324
+2027-04-01,Direct,Campaign,Purchase,306
+2027-04-01,Direct,Campaign,Signup,474
+2027-04-01,Direct,Campaign,Add to Cart,521
+2027-04-01,Direct,Campaign,Bounce,2298
+2027-04-01,Direct,Blog,Purchase,209
+2027-04-01,Direct,Blog,Signup,247
+2027-04-01,Direct,Blog,Add to Cart,288
+2027-04-01,Direct,Blog,Bounce,967
+2027-04-01,Direct,Pricing,Purchase,81
+2027-04-01,Direct,Pricing,Signup,191
+2027-04-01,Direct,Pricing,Add to Cart,293
+2027-04-01,Direct,Pricing,Bounce,690
+2027-04-01,Referral,Home,Purchase,128
+2027-04-01,Referral,Home,Signup,293
+2027-04-01,Referral,Home,Add to Cart,419
+2027-04-01,Referral,Home,Bounce,1886
+2027-04-01,Referral,Product,Purchase,295
+2027-04-01,Referral,Product,Signup,495
+2027-04-01,Referral,Product,Add to Cart,409
+2027-04-01,Referral,Product,Bounce,2124
+2027-04-01,Referral,Campaign,Purchase,79
+2027-04-01,Referral,Campaign,Signup,180
+2027-04-01,Referral,Campaign,Add to Cart,223
+2027-04-01,Referral,Campaign,Bounce,568
+2027-04-01,Referral,Blog,Purchase,79
+2027-04-01,Referral,Blog,Signup,109
+2027-04-01,Referral,Blog,Add to Cart,214
+2027-04-01,Referral,Blog,Bounce,456
+2027-04-01,Referral,Pricing,Purchase,63
+2027-04-01,Referral,Pricing,Signup,67
+2027-04-01,Referral,Pricing,Add to Cart,70
+2027-04-01,Referral,Pricing,Bounce,366
+2027-05-01,Organic Search,Home,Purchase,1535
+2027-05-01,Organic Search,Home,Signup,2280
+2027-05-01,Organic Search,Home,Add to Cart,2122
+2027-05-01,Organic Search,Home,Bounce,8861
+2027-05-01,Organic Search,Product,Purchase,1186
+2027-05-01,Organic Search,Product,Signup,2713
+2027-05-01,Organic Search,Product,Add to Cart,2564
+2027-05-01,Organic Search,Product,Bounce,7556
+2027-05-01,Organic Search,Campaign,Purchase,822
+2027-05-01,Organic Search,Campaign,Signup,649
+2027-05-01,Organic Search,Campaign,Add to Cart,937
+2027-05-01,Organic Search,Campaign,Bounce,3772
+2027-05-01,Organic Search,Blog,Purchase,407
+2027-05-01,Organic Search,Blog,Signup,858
+2027-05-01,Organic Search,Blog,Add to Cart,1054
+2027-05-01,Organic Search,Blog,Bounce,2554
+2027-05-01,Organic Search,Pricing,Purchase,396
+2027-05-01,Organic Search,Pricing,Signup,640
+2027-05-01,Organic Search,Pricing,Add to Cart,526
+2027-05-01,Organic Search,Pricing,Bounce,1729
+2027-05-01,Paid Search,Home,Purchase,450
+2027-05-01,Paid Search,Home,Signup,1153
+2027-05-01,Paid Search,Home,Add to Cart,1630
+2027-05-01,Paid Search,Home,Bounce,5762
+2027-05-01,Paid Search,Product,Purchase,602
+2027-05-01,Paid Search,Product,Signup,1724
+2027-05-01,Paid Search,Product,Add to Cart,2266
+2027-05-01,Paid Search,Product,Bounce,5593
+2027-05-01,Paid Search,Campaign,Purchase,227
+2027-05-01,Paid Search,Campaign,Signup,422
+2027-05-01,Paid Search,Campaign,Add to Cart,864
+2027-05-01,Paid Search,Campaign,Bounce,1600
+2027-05-01,Paid Search,Blog,Purchase,287
+2027-05-01,Paid Search,Blog,Signup,536
+2027-05-01,Paid Search,Blog,Add to Cart,362
+2027-05-01,Paid Search,Blog,Bounce,1406
+2027-05-01,Paid Search,Pricing,Purchase,138
+2027-05-01,Paid Search,Pricing,Signup,289
+2027-05-01,Paid Search,Pricing,Add to Cart,501
+2027-05-01,Paid Search,Pricing,Bounce,1619
+2027-05-01,Social,Home,Purchase,476
+2027-05-01,Social,Home,Signup,557
+2027-05-01,Social,Home,Add to Cart,1214
+2027-05-01,Social,Home,Bounce,2964
+2027-05-01,Social,Product,Purchase,507
+2027-05-01,Social,Product,Signup,1435
+2027-05-01,Social,Product,Add to Cart,1139
+2027-05-01,Social,Product,Bounce,4188
+2027-05-01,Social,Campaign,Purchase,297
+2027-05-01,Social,Campaign,Signup,615
+2027-05-01,Social,Campaign,Add to Cart,381
+2027-05-01,Social,Campaign,Bounce,2101
+2027-05-01,Social,Blog,Purchase,236
+2027-05-01,Social,Blog,Signup,256
+2027-05-01,Social,Blog,Add to Cart,320
+2027-05-01,Social,Blog,Bounce,1359
+2027-05-01,Social,Pricing,Purchase,121
+2027-05-01,Social,Pricing,Signup,282
+2027-05-01,Social,Pricing,Add to Cart,431
+2027-05-01,Social,Pricing,Bounce,1181
+2027-05-01,Email,Home,Purchase,246
+2027-05-01,Email,Home,Signup,639
+2027-05-01,Email,Home,Add to Cart,792
+2027-05-01,Email,Home,Bounce,1866
+2027-05-01,Email,Product,Purchase,297
+2027-05-01,Email,Product,Signup,541
+2027-05-01,Email,Product,Add to Cart,469
+2027-05-01,Email,Product,Bounce,2550
+2027-05-01,Email,Campaign,Purchase,152
+2027-05-01,Email,Campaign,Signup,224
+2027-05-01,Email,Campaign,Add to Cart,313
+2027-05-01,Email,Campaign,Bounce,1300
+2027-05-01,Email,Blog,Purchase,114
+2027-05-01,Email,Blog,Signup,210
+2027-05-01,Email,Blog,Add to Cart,307
+2027-05-01,Email,Blog,Bounce,930
+2027-05-01,Email,Pricing,Purchase,67
+2027-05-01,Email,Pricing,Signup,166
+2027-05-01,Email,Pricing,Add to Cart,212
+2027-05-01,Email,Pricing,Bounce,347
+2027-05-01,Direct,Home,Purchase,640
+2027-05-01,Direct,Home,Signup,586
+2027-05-01,Direct,Home,Add to Cart,1341
+2027-05-01,Direct,Home,Bounce,3820
+2027-05-01,Direct,Product,Purchase,653
+2027-05-01,Direct,Product,Signup,818
+2027-05-01,Direct,Product,Add to Cart,995
+2027-05-01,Direct,Product,Bounce,2965
+2027-05-01,Direct,Campaign,Purchase,159
+2027-05-01,Direct,Campaign,Signup,276
+2027-05-01,Direct,Campaign,Add to Cart,378
+2027-05-01,Direct,Campaign,Bounce,2154
+2027-05-01,Direct,Blog,Purchase,188
+2027-05-01,Direct,Blog,Signup,412
+2027-05-01,Direct,Blog,Add to Cart,571
+2027-05-01,Direct,Blog,Bounce,1306
+2027-05-01,Direct,Pricing,Purchase,90
+2027-05-01,Direct,Pricing,Signup,281
+2027-05-01,Direct,Pricing,Add to Cart,189
+2027-05-01,Direct,Pricing,Bounce,925
+2027-05-01,Referral,Home,Purchase,250
+2027-05-01,Referral,Home,Signup,240
+2027-05-01,Referral,Home,Add to Cart,359
+2027-05-01,Referral,Home,Bounce,1648
+2027-05-01,Referral,Product,Purchase,155
+2027-05-01,Referral,Product,Signup,517
+2027-05-01,Referral,Product,Add to Cart,616
+2027-05-01,Referral,Product,Bounce,1790
+2027-05-01,Referral,Campaign,Purchase,119
+2027-05-01,Referral,Campaign,Signup,122
+2027-05-01,Referral,Campaign,Add to Cart,281
+2027-05-01,Referral,Campaign,Bounce,757
+2027-05-01,Referral,Blog,Purchase,71
+2027-05-01,Referral,Blog,Signup,171
+2027-05-01,Referral,Blog,Add to Cart,170
+2027-05-01,Referral,Blog,Bounce,373
+2027-05-01,Referral,Pricing,Purchase,60
+2027-05-01,Referral,Pricing,Signup,57
+2027-05-01,Referral,Pricing,Add to Cart,123
+2027-05-01,Referral,Pricing,Bounce,303
+2027-06-01,Organic Search,Home,Purchase,1110
+2027-06-01,Organic Search,Home,Signup,1957
+2027-06-01,Organic Search,Home,Add to Cart,3116
+2027-06-01,Organic Search,Home,Bounce,9953
+2027-06-01,Organic Search,Product,Purchase,1229
+2027-06-01,Organic Search,Product,Signup,1911
+2027-06-01,Organic Search,Product,Add to Cart,3836
+2027-06-01,Organic Search,Product,Bounce,6821
+2027-06-01,Organic Search,Campaign,Purchase,637
+2027-06-01,Organic Search,Campaign,Signup,1236
+2027-06-01,Organic Search,Campaign,Add to Cart,1483
+2027-06-01,Organic Search,Campaign,Bounce,2784
+2027-06-01,Organic Search,Blog,Purchase,318
+2027-06-01,Organic Search,Blog,Signup,932
+2027-06-01,Organic Search,Blog,Add to Cart,1322
+2027-06-01,Organic Search,Blog,Bounce,3969
+2027-06-01,Organic Search,Pricing,Purchase,442
+2027-06-01,Organic Search,Pricing,Signup,647
+2027-06-01,Organic Search,Pricing,Add to Cart,674
+2027-06-01,Organic Search,Pricing,Bounce,3265
+2027-06-01,Paid Search,Home,Purchase,524
+2027-06-01,Paid Search,Home,Signup,800
+2027-06-01,Paid Search,Home,Add to Cart,1363
+2027-06-01,Paid Search,Home,Bounce,3099
+2027-06-01,Paid Search,Product,Purchase,816
+2027-06-01,Paid Search,Product,Signup,1392
+2027-06-01,Paid Search,Product,Add to Cart,1309
+2027-06-01,Paid Search,Product,Bounce,6325
+2027-06-01,Paid Search,Campaign,Purchase,323
+2027-06-01,Paid Search,Campaign,Signup,673
+2027-06-01,Paid Search,Campaign,Add to Cart,920
+2027-06-01,Paid Search,Campaign,Bounce,3086
+2027-06-01,Paid Search,Blog,Purchase,304
+2027-06-01,Paid Search,Blog,Signup,315
+2027-06-01,Paid Search,Blog,Add to Cart,633
+2027-06-01,Paid Search,Blog,Bounce,2258
+2027-06-01,Paid Search,Pricing,Purchase,133
+2027-06-01,Paid Search,Pricing,Signup,278
+2027-06-01,Paid Search,Pricing,Add to Cart,405
+2027-06-01,Paid Search,Pricing,Bounce,1085
+2027-06-01,Social,Home,Purchase,353
+2027-06-01,Social,Home,Signup,770
+2027-06-01,Social,Home,Add to Cart,1113
+2027-06-01,Social,Home,Bounce,4856
+2027-06-01,Social,Product,Purchase,860
+2027-06-01,Social,Product,Signup,1384
+2027-06-01,Social,Product,Add to Cart,1832
+2027-06-01,Social,Product,Bounce,6445
+2027-06-01,Social,Campaign,Purchase,268
+2027-06-01,Social,Campaign,Signup,509
+2027-06-01,Social,Campaign,Add to Cart,372
+2027-06-01,Social,Campaign,Bounce,2344
+2027-06-01,Social,Blog,Purchase,269
+2027-06-01,Social,Blog,Signup,325
+2027-06-01,Social,Blog,Add to Cart,520
+2027-06-01,Social,Blog,Bounce,1079
+2027-06-01,Social,Pricing,Purchase,191
+2027-06-01,Social,Pricing,Signup,233
+2027-06-01,Social,Pricing,Add to Cart,308
+2027-06-01,Social,Pricing,Bounce,826
+2027-06-01,Email,Home,Purchase,344
+2027-06-01,Email,Home,Signup,633
+2027-06-01,Email,Home,Add to Cart,555
+2027-06-01,Email,Home,Bounce,2029
+2027-06-01,Email,Product,Purchase,257
+2027-06-01,Email,Product,Signup,630
+2027-06-01,Email,Product,Add to Cart,764
+2027-06-01,Email,Product,Bounce,2968
+2027-06-01,Email,Campaign,Purchase,81
+2027-06-01,Email,Campaign,Signup,233
+2027-06-01,Email,Campaign,Add to Cart,411
+2027-06-01,Email,Campaign,Bounce,617
+2027-06-01,Email,Blog,Purchase,116
+2027-06-01,Email,Blog,Signup,167
+2027-06-01,Email,Blog,Add to Cart,165
+2027-06-01,Email,Blog,Bounce,669
+2027-06-01,Email,Pricing,Purchase,97
+2027-06-01,Email,Pricing,Signup,95
+2027-06-01,Email,Pricing,Add to Cart,156
+2027-06-01,Email,Pricing,Bounce,687
+2027-06-01,Direct,Home,Purchase,319
+2027-06-01,Direct,Home,Signup,502
+2027-06-01,Direct,Home,Add to Cart,1132
+2027-06-01,Direct,Home,Bounce,3831
+2027-06-01,Direct,Product,Purchase,341
+2027-06-01,Direct,Product,Signup,1205
+2027-06-01,Direct,Product,Add to Cart,1481
+2027-06-01,Direct,Product,Bounce,4379
+2027-06-01,Direct,Campaign,Purchase,184
+2027-06-01,Direct,Campaign,Signup,544
+2027-06-01,Direct,Campaign,Add to Cart,406
+2027-06-01,Direct,Campaign,Bounce,2439
+2027-06-01,Direct,Blog,Purchase,193
+2027-06-01,Direct,Blog,Signup,431
+2027-06-01,Direct,Blog,Add to Cart,433
+2027-06-01,Direct,Blog,Bounce,1512
+2027-06-01,Direct,Pricing,Purchase,167
+2027-06-01,Direct,Pricing,Signup,206
+2027-06-01,Direct,Pricing,Add to Cart,237
+2027-06-01,Direct,Pricing,Bounce,1277
+2027-06-01,Referral,Home,Purchase,278
+2027-06-01,Referral,Home,Signup,244
+2027-06-01,Referral,Home,Add to Cart,576
+2027-06-01,Referral,Home,Bounce,1806
+2027-06-01,Referral,Product,Purchase,178
+2027-06-01,Referral,Product,Signup,320
+2027-06-01,Referral,Product,Add to Cart,338
+2027-06-01,Referral,Product,Bounce,2213
+2027-06-01,Referral,Campaign,Purchase,66
+2027-06-01,Referral,Campaign,Signup,221
+2027-06-01,Referral,Campaign,Add to Cart,277
+2027-06-01,Referral,Campaign,Bounce,1038
+2027-06-01,Referral,Blog,Purchase,54
+2027-06-01,Referral,Blog,Signup,174
+2027-06-01,Referral,Blog,Add to Cart,119
+2027-06-01,Referral,Blog,Bounce,411
+2027-06-01,Referral,Pricing,Purchase,67
+2027-06-01,Referral,Pricing,Signup,66
+2027-06-01,Referral,Pricing,Add to Cart,142
+2027-06-01,Referral,Pricing,Bounce,553

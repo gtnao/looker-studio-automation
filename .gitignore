@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Built from dataset/csv by dataset/generate.py.
+dataset/*.xlsx

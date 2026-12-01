@@ -1,0 +1,25 @@
+Fiscal Year,Step Order,Step,Kind,Amount
+FY2025,1,Product revenue,increase,5460000.0
+FY2025,2,Service revenue,increase,1400000.0
+FY2025,3,Cost of goods,decrease,-3052000.0
+FY2025,4,Salaries,decrease,-1475000.0
+FY2025,5,Marketing,decrease,-794000.0
+FY2025,6,Rent and utilities,decrease,-341000.0
+FY2025,7,Other income,increase,162000.0
+FY2025,8,Taxes,decrease,-344000.0
+FY2026,1,Product revenue,increase,5368000.0
+FY2026,2,Service revenue,increase,1351000.0
+FY2026,3,Cost of goods,decrease,-2719000.0
+FY2026,4,Salaries,decrease,-1894000.0
+FY2026,5,Marketing,decrease,-839000.0
+FY2026,6,Rent and utilities,decrease,-260000.0
+FY2026,7,Other income,increase,173000.0
+FY2026,8,Taxes,decrease,-403000.0
+FY2027,1,Product revenue,increase,5115000.0
+FY2027,2,Service revenue,increase,1329000.0
+FY2027,3,Cost of goods,decrease,-3150000.0
+FY2027,4,Salaries,decrease,-1616000.0
+FY2027,5,Marketing,decrease,-763000.0
+FY2027,6,Rent and utilities,decrease,-324000.0
+FY2027,7,Other income,increase,134000.0
+FY2027,8,Taxes,decrease,-425000.0

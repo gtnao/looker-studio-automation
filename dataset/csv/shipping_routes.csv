@@ -1,0 +1,65 @@
+Route,Mode,Carrier,Origin City,Origin Country,Origin Lat Long,Destination City,Destination Country,Destination Lat Long,Shipments,Weight Kg,Distance Km,Transit Days
+Tokyo → Nagoya,Road,Kestrel,Tokyo,Japan,"35.6762,139.6503",Nagoya,Japan,"35.1815,136.9066",217,46690,255,1
+Tokyo → Seoul,Air,Northwind,Tokyo,Japan,"35.6762,139.6503",Seoul,South Korea,"37.5665,126.978",677,2485,1149,1
+Tokyo → Singapore,Sea,Northwind,Tokyo,Japan,"35.6762,139.6503",Singapore,Singapore,"1.3521,103.8198",526,38060,5311,8
+Tokyo → Bengaluru,Air,Northwind,Tokyo,Japan,"35.6762,139.6503",Bengaluru,India,"12.9716,77.5946",259,50243,6658,2
+Tokyo → Manchester,Sea,Pelican,Tokyo,Japan,"35.6762,139.6503",Manchester,United Kingdom,"53.4808,-2.2426",136,43947,9444,14
+Tokyo → Munich,Air,Northwind,Tokyo,Japan,"35.6762,139.6503",Munich,Germany,"48.1351,11.582",655,54864,9369,2
+Tokyo → Lyon,Sea,Kestrel,Tokyo,Japan,"35.6762,139.6503",Lyon,France,"45.764,4.8357",727,6139,9890,15
+Tokyo → Johannesburg,Air,Pelican,Tokyo,Japan,"35.6762,139.6503",Johannesburg,South Africa,"-26.2041,28.0473",847,9815,13535,3
+Tokyo → New York,Air,Northwind,Tokyo,Japan,"35.6762,139.6503",New York,United States,"40.7128,-74.006",738,13204,10852,2
+Tokyo → Chicago,Sea,Pelican,Tokyo,Japan,"35.6762,139.6503",Chicago,United States,"41.8781,-87.6298",618,58234,10141,15
+Tokyo → Seattle,Sea,Kestrel,Tokyo,Japan,"35.6762,139.6503",Seattle,United States,"47.6062,-122.3321",182,50588,7700,12
+Tokyo → Toronto,Sea,Pelican,Tokyo,Japan,"35.6762,139.6503",Toronto,Canada,"43.6532,-79.3832",385,42699,10352,15
+Tokyo → Vancouver,Air,Northwind,Tokyo,Japan,"35.6762,139.6503",Vancouver,Canada,"49.2827,-123.1207",173,23813,7556,2
+Tokyo → Mexico City,Air,Pelican,Tokyo,Japan,"35.6762,139.6503",Mexico City,Mexico,"19.4326,-99.1332",738,36212,11310,2
+Singapore → Seoul,Sea,Kestrel,Singapore,Singapore,"1.3521,103.8198",Seoul,South Korea,"37.5665,126.978",693,26469,4672,7
+Singapore → Bengaluru,Air,Kestrel,Singapore,Singapore,"1.3521,103.8198",Bengaluru,India,"12.9716,77.5946",804,11030,3164,1
+Singapore → London,Sea,Kestrel,Singapore,Singapore,"1.3521,103.8198",London,United Kingdom,"51.5074,-0.1278",602,29047,10848,16
+Singapore → Manchester,Air,Northwind,Singapore,Singapore,"1.3521,103.8198",Manchester,United Kingdom,"53.4808,-2.2426",597,29732,10939,2
+Singapore → Lyon,Air,Kestrel,Singapore,Singapore,"1.3521,103.8198",Lyon,France,"45.764,4.8357",699,7481,10595,2
+Singapore → Johannesburg,Sea,Kestrel,Singapore,Singapore,"1.3521,103.8198",Johannesburg,South Africa,"-26.2041,28.0473",847,33590,8659,13
+Singapore → New York,Air,Pelican,Singapore,Singapore,"1.3521,103.8198",New York,United States,"40.7128,-74.006",84,12930,15332,3
+Singapore → Seattle,Sea,Northwind,Singapore,Singapore,"1.3521,103.8198",Seattle,United States,"47.6062,-122.3321",353,24489,12978,19
+Singapore → Vancouver,Air,Kestrel,Singapore,Singapore,"1.3521,103.8198",Vancouver,Canada,"49.2827,-123.1207",652,2670,12821,3
+Singapore → Mexico City,Air,Kestrel,Singapore,Singapore,"1.3521,103.8198",Mexico City,Mexico,"19.4326,-99.1332",365,28748,16607,3
+London → Tokyo,Sea,Northwind,London,United Kingdom,"51.5074,-0.1278",Tokyo,Japan,"35.6762,139.6503",829,10626,9559,14
+London → Fukuoka,Air,Pelican,London,United Kingdom,"51.5074,-0.1278",Fukuoka,Japan,"33.5902,130.4017",470,34217,9394,2
+London → Sapporo,Sea,Pelican,London,United Kingdom,"51.5074,-0.1278",Sapporo,Japan,"43.0618,141.3545",423,54007,8863,13
+London → Melbourne,Air,Pelican,London,United Kingdom,"51.5074,-0.1278",Melbourne,Australia,"-37.8136,144.9631",392,54846,16904,3
+London → Munich,Air,Pelican,London,United Kingdom,"51.5074,-0.1278",Munich,Germany,"48.1351,11.582",254,21740,919,1
+London → Paris,Air,Kestrel,London,United Kingdom,"51.5074,-0.1278",Paris,France,"48.8566,2.3522",316,40684,344,1
+London → Los Angeles,Sea,Kestrel,London,United Kingdom,"51.5074,-0.1278",Los Angeles,United States,"34.0522,-118.2437",667,19926,8756,13
+London → Seattle,Sea,Pelican,London,United Kingdom,"51.5074,-0.1278",Seattle,United States,"47.6062,-122.3321",329,41467,7700,11
+London → Toronto,Sea,Northwind,London,United Kingdom,"51.5074,-0.1278",Toronto,Canada,"43.6532,-79.3832",687,55924,5712,9
+London → Mexico City,Sea,Pelican,London,United Kingdom,"51.5074,-0.1278",Mexico City,Mexico,"19.4326,-99.1332",887,20946,8929,13
+New York → Osaka,Sea,Pelican,New York,United States,"40.7128,-74.006",Osaka,Japan,"34.6937,135.5023",639,38847,11103,16
+New York → Sapporo,Air,Northwind,New York,United States,"40.7128,-74.006",Sapporo,Japan,"43.0618,141.3545",187,4997,10048,2
+New York → Seoul,Sea,Northwind,New York,United States,"40.7128,-74.006",Seoul,South Korea,"37.5665,126.978",818,8170,11053,16
+New York → Singapore,Sea,Northwind,New York,United States,"40.7128,-74.006",Singapore,Singapore,"1.3521,103.8198",300,53205,15332,22
+New York → Mumbai,Sea,Northwind,New York,United States,"40.7128,-74.006",Mumbai,India,"19.076,72.8777",667,27487,12538,18
+New York → London,Sea,Kestrel,New York,United States,"40.7128,-74.006",London,United Kingdom,"51.5074,-0.1278",259,53798,5570,8
+New York → Manchester,Air,Northwind,New York,United States,"40.7128,-74.006",Manchester,United Kingdom,"53.4808,-2.2426",528,51668,5370,1
+New York → Johannesburg,Sea,Kestrel,New York,United States,"40.7128,-74.006",Johannesburg,South Africa,"-26.2041,28.0473",825,9465,12840,19
+New York → Toronto,Sea,Pelican,New York,United States,"40.7128,-74.006",Toronto,Canada,"43.6532,-79.3832",114,8779,550,1
+New York → Vancouver,Air,Northwind,New York,United States,"40.7128,-74.006",Vancouver,Canada,"49.2827,-123.1207",829,3036,3904,1
+New York → Mexico City,Air,Kestrel,New York,United States,"40.7128,-74.006",Mexico City,Mexico,"19.4326,-99.1332",689,53230,3359,1
+New York → Rio de Janeiro,Air,Pelican,New York,United States,"40.7128,-74.006",Rio de Janeiro,Brazil,"-22.9068,-43.1729",57,39804,7759,2
+São Paulo → Tokyo,Air,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Tokyo,Japan,"35.6762,139.6503",781,23928,18537,4
+São Paulo → Osaka,Air,Pelican,São Paulo,Brazil,"-23.5505,-46.6333",Osaka,Japan,"34.6937,135.5023",136,47776,18759,4
+São Paulo → Nagoya,Sea,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Nagoya,Japan,"35.1815,136.9066",180,17206,18677,27
+São Paulo → Fukuoka,Air,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Fukuoka,Japan,"33.5902,130.4017",765,51762,18862,4
+São Paulo → Seoul,Air,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Seoul,South Korea,"37.5665,126.978",200,22582,18342,4
+São Paulo → Singapore,Air,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Singapore,Singapore,"1.3521,103.8198",78,36928,15987,3
+São Paulo → Mumbai,Air,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Mumbai,India,"19.076,72.8777",592,42416,13774,3
+São Paulo → Sydney,Sea,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Sydney,Australia,"-33.8688,151.2093",596,47572,13357,20
+São Paulo → Melbourne,Air,Pelican,São Paulo,Brazil,"-23.5505,-46.6333",Melbourne,Australia,"-37.8136,144.9631",155,15271,13085,3
+São Paulo → Munich,Air,Pelican,São Paulo,Brazil,"-23.5505,-46.6333",Munich,Germany,"48.1351,11.582",479,38875,9850,2
+São Paulo → Paris,Sea,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Paris,France,"48.8566,2.3522",853,29111,9402,14
+São Paulo → Lyon,Sea,Pelican,São Paulo,Brazil,"-23.5505,-46.6333",Lyon,France,"45.764,4.8357",597,47032,9292,14
+São Paulo → Johannesburg,Sea,Pelican,São Paulo,Brazil,"-23.5505,-46.6333",Johannesburg,South Africa,"-26.2041,28.0473",884,51596,7429,11
+São Paulo → New York,Sea,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",New York,United States,"40.7128,-74.006",716,31686,7686,11
+São Paulo → Los Angeles,Sea,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Los Angeles,United States,"34.0522,-118.2437",670,33699,9906,15
+São Paulo → Chicago,Sea,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Chicago,United States,"41.8781,-87.6298",602,35005,8408,13
+São Paulo → Toronto,Sea,Kestrel,São Paulo,Brazil,"-23.5505,-46.6333",Toronto,Canada,"43.6532,-79.3832",318,26326,8186,12
+São Paulo → Mexico City,Sea,Northwind,São Paulo,Brazil,"-23.5505,-46.6333",Mexico City,Mexico,"19.4326,-99.1332",404,46305,7432,11
