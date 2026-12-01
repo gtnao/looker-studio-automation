@@ -2,24 +2,32 @@ import type { AreaOptions } from "@/domain/chart/area";
 import type { BarOptions } from "@/domain/chart/bar";
 import type { BulletOptions } from "@/domain/chart/bullet";
 import type { ComboOptions } from "@/domain/chart/combo";
+import type { FunnelOptions } from "@/domain/chart/funnel";
 import type { GaugeOptions } from "@/domain/chart/gauge";
+import type { HistogramOptions } from "@/domain/chart/histogram";
 import type { ChartFamily } from "@/domain/chart/kind";
 import type { PieOptions } from "@/domain/chart/pie";
 import type { ScatterOptions } from "@/domain/chart/scatter";
 import type { ScorecardOptions } from "@/domain/chart/scorecard";
 import type { TableOptions } from "@/domain/chart/table";
 import type { TimeSeriesOptions } from "@/domain/chart/time-series";
+import type { TreemapOptions } from "@/domain/chart/treemap";
+import type { WaterfallOptions } from "@/domain/chart/waterfall";
 import { areaBindings } from "./area";
 import { barBindings } from "./bar";
 import type { Bindings } from "./binding";
 import { bulletBindings } from "./bullet";
 import { comboBindings } from "./combo";
+import { funnelBindings } from "./funnel";
 import { gaugeBindings } from "./gauge";
+import { histogramBindings } from "./histogram";
 import { pieBindings } from "./pie";
 import { scatterBindings } from "./scatter";
 import { scorecardBindings } from "./scorecard";
 import { tableBindings } from "./table";
 import { timeSeriesBindings } from "./time-series";
+import { treemapBindings } from "./treemap";
+import { waterfallBindings } from "./waterfall";
 
 type OptionsOf = {
   table: TableOptions;
@@ -32,6 +40,10 @@ type OptionsOf = {
   scatter: ScatterOptions;
   bullet: BulletOptions;
   gauge: GaugeOptions;
+  funnel: FunnelOptions;
+  waterfall: WaterfallOptions;
+  histogram: HistogramOptions;
+  treemap: TreemapOptions;
 };
 
 export const optionBindings: {
@@ -47,4 +59,8 @@ export const optionBindings: {
   scatter: scatterBindings,
   bullet: bulletBindings,
   gauge: gaugeBindings,
+  funnel: funnelBindings,
+  waterfall: waterfallBindings,
+  histogram: histogramBindings,
+  treemap: treemapBindings,
 };

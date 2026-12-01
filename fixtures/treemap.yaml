@@ -1,0 +1,89 @@
+# Every option a treemap takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: sales_tree
+        type: treemap
+        rect: { x: 50, y: 50, width: 600, height: 450 }
+        dataSource: lsa_orders
+        dimensions: [Category, Subcategory, Product]
+        metric: Sales
+        colorMetric: Profit
+        optionalMetrics: [Cost]
+        dateRangeDimension: Order Datetime
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Subcategory
+          levels: 3
+          optionalMetrics: true
+          rows:
+            from: bottom
+            count: 30
+            groupOthers: false
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Sales by category
+          showBranchHeader: false
+          showScale: false
+          cornerRadius: 8
+          coloring:
+            maxColor: "#0f9d58"
+            midColor: "#fff3e0"
+            minColor: "#e64a19"
+          labels:
+            text: dimension_and_value
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#434343"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # Colored by its dimension, in one color, with the box that gathers the
+      # rest.
+      - id: city_tree
+        type: treemap
+        rect: { x: 700, y: 50, width: 450, height: 450 }
+        dataSource: lsa_orders
+        dimensions: [Country, City]
+        metric: Quantity
+        colorDimension: Country
+        setup:
+          metricSliders: true
+          colorBy: dimension
+          multiTone: true
+          rows:
+            count: 10
+        style:
+          branchHeaderColor: "#1a73e8"
+          coloring:
+            othersColor: "#999999"
+          labels:
+            text: dimension_and_percent
+          legend:
+            position: bottom
+            alignment: center
+            maxLines: 2
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#434343"
+
+      - id: single_color_tree
+        type: treemap
+        rect: { x: 50, y: 550, width: 400, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Segment]
+        metric: Sales
+        secondaryLabelMetric: Quantity
+        setup:
+          rows:
+            showAll: true
+        style:
+          coloring:
+            mode: single
+            color: "#1a73e8"
+          labels:
+            text: none

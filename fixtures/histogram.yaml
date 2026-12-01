@@ -1,0 +1,71 @@
+# Every option a histogram takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: customer_ages
+        type: histogram
+        rect: { x: 50, y: 50, width: 600, height: 400 }
+        dataSource: lsa_orders
+        dimension: Customer Age
+        breakdownDimension: Segment
+        dateRangeDimension: Order Datetime
+        setup:
+          sortDirection: descending
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Customer ages
+          barWidth: 90
+          missingData: dash
+          dataLabels:
+            show: true
+            compactNumbers: false
+            decimalPrecision: "0"
+            fontFamily: Roboto
+            fontSize: 9
+            fontColor: "#434343"
+            bold: true
+            italic: true
+            position: top
+            backgroundColor: "#ffffff"
+          barBorderColor: "#ffffff"
+          axes:
+            lineColor: "#666666"
+            reverseX: true
+          yAxis:
+            showTitle: true
+            showLine: true
+          xAxis:
+            showTitle: true
+            binLabels: hyphen
+          grid:
+            background: "#fafafa"
+            showXLines: true
+            yLineStyle: dashed
+          legend:
+            position: bottom
+            alignment: center
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # A count of bins, which a histogram takes while it has no breakdown
+      # dimension. Here also: drawn sideways, with no axes and no legend.
+      - id: ratings
+        type: histogram
+        rect: { x: 700, y: 50, width: 450, height: 400 }
+        dataSource: lsa_orders
+        dimension: Rating
+        setup:
+          automaticBins: false
+          binCount: 5
+        style:
+          orientation: horizontal
+          barColor: "#0f9d58"
+          axes:
+            show: false
+            reverseY: true
+          legend:
+            show: false

@@ -133,6 +133,8 @@ export const fieldProperties = [
   { property: "metricX", slot: "metricX" },
   { property: "metricY", slot: "metricY" },
   { property: "metricSize", slot: "metricSize" },
+  { property: "colorMetric", slot: "colorMetric" },
+  { property: "secondaryLabelMetric", slot: "secondaryLabelMetric" },
   { property: "sparklineDimension", slot: "sparklineDimension" },
   { property: "dateRangeDimension", slot: "dateRangeDimension" },
 ] as const;
@@ -141,6 +143,7 @@ export const gatedFieldProperties = [
   { property: "drillDownDimensions", slot: "dimension" },
   { property: "optionalMetrics", slot: "optionalMetric" },
   { property: "comparisonMetric", slot: "comparisonMetric" },
+  { property: "colorDimension", slot: "colorDimension" },
 ] as const;
 
 export const sortProperties = [

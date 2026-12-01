@@ -1,0 +1,78 @@
+# Every option a waterfall chart takes, each set to something other than what
+# the editor gives a new chart.
+pages:
+  - components:
+      - id: profit_and_loss
+        type: waterfall
+        rect: { x: 50, y: 50, width: 650, height: 450 }
+        dataSource: lsa_pnl_steps
+        dimension: Step
+        drillDownDimensions: [Step, Kind]
+        metric: Amount
+        optionalMetrics: [Step Order]
+        sort: { field: Step Order, direction: descending }
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Step
+          optionalMetrics: true
+          totals: at_end
+          startingValue: 1000000
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Profit and loss
+          barCount: 6
+          dataLabels:
+            show: true
+            compactNumbers: false
+            decimalPrecision: "0"
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#434343"
+            contrast: high
+            bold: true
+            italic: true
+            position: outside
+            backgroundColor: "#ffffff"
+          increase:
+            fill: "#1a73e8"
+            stroke: "#434343"
+            strokeWeight: 1
+          decrease:
+            fill: "#e64a19"
+            stroke: "#434343"
+            strokeWeight: 2
+          axes:
+            lineColor: "#666666"
+          yAxis:
+            showTitle: true
+            labels:
+              fontSize: 10
+            showLine: true
+          xAxis:
+            showTitle: true
+            labelRotation: 45
+            showLine: false
+          grid:
+            background: "#fafafa"
+            showXLines: true
+            xLineStyle: dotted
+            yLineStyle: dashed
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      - id: sideways
+        type: waterfall
+        rect: { x: 750, y: 50, width: 400, height: 450 }
+        dataSource: lsa_pnl_steps
+        dimension: Step
+        metric: Amount
+        setup:
+          metricSliders: true
+        style:
+          orientation: horizontal
+          axes:
+            show: false

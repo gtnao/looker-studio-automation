@@ -187,3 +187,48 @@ export const scatterTrendlineTypes = [
   "exponential",
   "polynomial",
 ] as const;
+
+export const funnelShapes = ["smooth", "stepped", "inverted"] as const;
+
+export const funnelLabelFormats = [
+  "number",
+  "percent",
+  "number_and_percent",
+] as const;
+
+// What a funnel's percentages are shares of.
+export const funnelPercentBases = ["largest", "previous"] as const;
+
+export const funnelLabelPositions = ["outside", "auto"] as const;
+
+export const waterfallTotals = ["none", "at_end"] as const;
+
+export const insideOutside = ["outside", "inside"] as const;
+
+export const histogramMissingData = [
+  "exclude",
+  "no_data",
+  "dash",
+  "null",
+  "blank",
+] as const;
+
+export const binLabelFormats = [
+  "interval",
+  "integers",
+  "hyphen",
+  "relational",
+] as const;
+
+export const treemapLevels = [1, 2, 3, 4, 5] as const;
+
+export const treemapColorSources = ["metric", "dimension"] as const;
+
+export const treemapColorings = ["single", "gradient"] as const;
+
+export const treemapLabels = [
+  "none",
+  "dimension",
+  "dimension_and_value",
+  "dimension_and_percent",
+] as const;

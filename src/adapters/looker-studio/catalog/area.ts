@@ -1,9 +1,5 @@
 import type { AreaOptions } from "@/domain/chart/area";
-import {
-  type areaColorings,
-  type rowEnds,
-  seriesCounts,
-} from "@/domain/chart/choices";
+import { type areaColorings, seriesCounts } from "@/domain/chart/choices";
 import {
   colorControl,
   fieldSelectControl,
@@ -27,6 +23,7 @@ import {
 import {
   backgroundBindings,
   chartHeaderBindings,
+  rowEndControl,
   titleBindings,
 } from "./style";
 
@@ -43,13 +40,7 @@ export const areaBindings: Bindings<AreaOptions> = {
     optionalMetrics: setup("metricSelectorToggle", switchControl()),
     metricSliders: setup("metricSliderToggle", switchControl()),
     series: {
-      from: setup(
-        "breakdownTopOrBottom",
-        radioControl<(typeof rowEnds)[number]>({
-          top: "false",
-          bottom: "true",
-        }),
-      ),
+      from: setup("breakdownTopOrBottom", rowEndControl()),
       showAll: setup("breakdownMaxRows", pressControl()),
       count: setup("breakdownRowsToDisplay", numberSelectControl(seriesCounts)),
       groupOthers: setup("includeBreakdownOthers", switchControl()),

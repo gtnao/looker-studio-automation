@@ -1,13 +1,8 @@
 import type { BarOptions } from "@/domain/chart/bar";
-import {
-  type barColorings,
-  type rowEnds,
-  seriesCounts,
-} from "@/domain/chart/choices";
+import { type barColorings, seriesCounts } from "@/domain/chart/choices";
 import {
   colorControl,
   fieldSelectControl,
-  iconChoiceControl,
   numberControl,
   numberSelectControl,
   pressControl,
@@ -27,6 +22,8 @@ import {
 import {
   backgroundBindings,
   chartHeaderBindings,
+  orientationControl,
+  rowEndControl,
   titleBindings,
 } from "./style";
 
@@ -56,14 +53,7 @@ export const barBindings: Bindings<BarOptions> = {
   },
   style: {
     title: titleBindings,
-    // The editor's icons are named the other way round from what they select.
-    orientation: style(
-      "orientation",
-      iconChoiceControl({
-        vertical: "orientation_horizontal",
-        horizontal: "orientation_vertical",
-      }),
-    ),
+    orientation: style("orientation", orientationControl()),
     barWidth: style("groupBarWidth", numberControl()),
     stacked: style("showStack", switchControl()),
     percentStacked: style("show100Stack", switchControl()),
@@ -92,10 +82,3 @@ export const barBindings: Bindings<BarOptions> = {
     chartHeader: chartHeaderBindings,
   },
 };
-
-function rowEndControl() {
-  return radioControl<(typeof rowEnds)[number]>({
-    top: "false",
-    bottom: "true",
-  });
-}

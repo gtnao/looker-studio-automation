@@ -2,7 +2,6 @@ import type {
   axisSides,
   dataLabelPositions,
   dataLabelTypes,
-  rowEnds,
 } from "@/domain/chart/choices";
 import type { ComboOptions } from "@/domain/chart/combo";
 import {
@@ -28,6 +27,7 @@ import {
 import {
   backgroundBindings,
   chartHeaderBindings,
+  rowEndControl,
   titleBindings,
 } from "./style";
 
@@ -38,13 +38,7 @@ export const comboBindings: Bindings<ComboOptions> = {
     optionalMetrics: setup("metricSelectorToggle", switchControl()),
     metricSliders: setup("metricSliderToggle", switchControl()),
     points: {
-      from: setup(
-        "topOrBottom",
-        radioControl<(typeof rowEnds)[number]>({
-          top: "false",
-          bottom: "true",
-        }),
-      ),
+      from: setup("topOrBottom", rowEndControl()),
       showAll: setup("maxRows", pressControl()),
       count: setup("rowsToDisplay", numberControl()),
       groupOthers: setup("includeTotalOthers", switchControl()),

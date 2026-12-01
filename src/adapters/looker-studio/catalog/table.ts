@@ -9,7 +9,6 @@ import {
   colorControl,
   customSelectControl,
   fieldSelectControl,
-  iconChoiceControl,
   numberControl,
   numberSelectControl,
   radioControl,
@@ -27,6 +26,7 @@ import {
   decimalPrecisionControl,
   fontSizeControl,
   missingDataControl,
+  orientationControl,
   titleBindings,
 } from "./style";
 
@@ -57,14 +57,7 @@ export const tableBindings: Bindings<TableOptions> = {
   },
   style: {
     title: titleBindings,
-    // The editor's icons are named the other way round from what they select.
-    orientation: style(
-      "orientation",
-      iconChoiceControl({
-        vertical: "orientation_horizontal",
-        horizontal: "orientation_vertical",
-      }),
-    ),
+    orientation: style("orientation", orientationControl()),
     header: {
       show: style("showHeader", switchControl()),
       fontFamily: style("headerFont", headerFontFamilyControl()),

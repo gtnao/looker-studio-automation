@@ -10,8 +10,11 @@ export async function chooseDataSource(name: string): Promise<void> {
   }
   await pickInSelector(cell, name);
   await confirmAddingToReport();
+  // The name changes at once, and the chart's fields a moment later, when the
+  // editor has loaded the data source: until then the field shows a spinner,
+  // and the field picker still lists the old data source's fields.
   await waitFor(`the data source to become ${name}`, () => {
-    return currentName(cell) === name;
+    return currentName(cell) === name && !isLoading(cell);
   });
 }
 
@@ -57,6 +60,10 @@ async function confirmAddingToReport(): Promise<void> {
     }
     await sleep(100);
   }
+}
+
+function isLoading(cell: HTMLElement): boolean {
+  return elements(cell, "mat-spinner").some(isVisible);
 }
 
 function currentName(cell: HTMLElement): string | null {

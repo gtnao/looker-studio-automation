@@ -9,7 +9,10 @@ import {
   fontSizes,
   type missingDataDisplays,
   opacities,
+  type orientations,
+  type rowEnds,
   type textAlignments,
+  type textContrasts,
   type titlePositions,
 } from "@/domain/chart/choices";
 import type {
@@ -24,6 +27,7 @@ import {
   numberControl,
   numberSelectControl,
   pressControl,
+  radioControl,
   selectControl,
   switchControl,
   textControl,
@@ -89,6 +93,30 @@ export function decimalPrecisionControl() {
     6: "6",
     7: "7",
     8: "8",
+  });
+}
+
+export function textContrastControl() {
+  return selectControl<(typeof textContrasts)[number]>({
+    none: "なし",
+    low: "低",
+    medium: "中",
+    high: "高",
+  });
+}
+
+// The editor's icons are named the other way round from what they select.
+export function orientationControl() {
+  return iconChoiceControl<(typeof orientations)[number]>({
+    vertical: "orientation_horizontal",
+    horizontal: "orientation_vertical",
+  });
+}
+
+export function rowEndControl() {
+  return radioControl<(typeof rowEnds)[number]>({
+    top: "false",
+    bottom: "true",
   });
 }
 

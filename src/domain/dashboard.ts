@@ -3,7 +3,9 @@ import { areaSchema } from "./chart/area";
 import { barSchema } from "./chart/bar";
 import { bulletSchema } from "./chart/bullet";
 import { comboSchema } from "./chart/combo";
+import { funnelSchema } from "./chart/funnel";
 import { gaugeSchema } from "./chart/gauge";
+import { histogramSchema } from "./chart/histogram";
 import { pieSchema } from "./chart/pie";
 import { scatterSchema } from "./chart/scatter";
 import {
@@ -12,6 +14,8 @@ import {
 } from "./chart/scorecard";
 import { tableSchema } from "./chart/table";
 import { timeSeriesSchema } from "./chart/time-series";
+import { treemapSchema } from "./chart/treemap";
+import { waterfallSchema } from "./chart/waterfall";
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
 
@@ -31,6 +35,10 @@ export const componentSchema = z.discriminatedUnion("type", [
   scatterSchema,
   bulletSchema,
   gaugeSchema,
+  funnelSchema,
+  waterfallSchema,
+  histogramSchema,
+  treemapSchema,
 ]);
 
 const pageSchema = z.strictObject({

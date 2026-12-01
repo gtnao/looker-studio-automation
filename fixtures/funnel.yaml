@@ -1,0 +1,65 @@
+# Every option a funnel chart takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: purchase_funnel
+        type: funnel_smooth
+        rect: { x: 50, y: 50, width: 500, height: 400 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        dateRangeDimension: Month
+        sort: { field: Stage Order, direction: ascending }
+        setup:
+          interactions:
+            crossFilter: false
+        style:
+          title:
+            show: true
+            text: Purchase funnel
+          shape: stepped
+          dataLabels:
+            showDimension: false
+            format: number_and_percent
+            percentOf: previous
+            fontFamily: Roboto
+            fontSize: 12
+            fontColor: "#ffffff"
+            bold: true
+            italic: true
+            position: outside
+            backgroundColor: "#434343"
+          coloring:
+            by: single
+            color: "#1a73e8"
+            barBorderColor: "#ffffff"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # Heights in proportion, which an inverted funnel offers, and no labels.
+      - id: channel_funnel
+        type: funnel_inverted
+        rect: { x: 600, y: 50, width: 500, height: 400 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
+          relativeHeights: true
+          dataLabels:
+            show: false
+          coloring:
+            by: position
+
+      - id: labelled_funnel
+        type: funnel_stepped
+        rect: { x: 50, y: 500, width: 500, height: 350 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
+          shape: smooth
+          dataLabels:
+            showMetric: false

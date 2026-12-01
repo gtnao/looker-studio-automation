@@ -33,4 +33,10 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   bullet: "ブレットグラフ",
   gauge: "ゲージ",
   gauge_with_range: "範囲付きのゲージ",
+  funnel_smooth: "ファネルグラフの平滑バー",
+  funnel_stepped: "ファネルグラフ（階段状バー）",
+  funnel_inverted: "ファネルグラフ（逆三角形）",
+  waterfall: "ウォーターフォール",
+  histogram: "ヒストグラム",
+  treemap: "ツリーマップ",
 };

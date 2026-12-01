@@ -26,6 +26,10 @@ export const chartFamilies = {
   scatter: ["scatter", "bubble"],
   bullet: ["bullet"],
   gauge: ["gauge", "gauge_with_range"],
+  funnel: ["funnel_smooth", "funnel_stepped", "funnel_inverted"],
+  waterfall: ["waterfall"],
+  histogram: ["histogram"],
+  treemap: ["treemap"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

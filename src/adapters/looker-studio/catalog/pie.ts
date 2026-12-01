@@ -1,7 +1,6 @@
 import {
   type barColorings,
   fontSizes,
-  type rowEnds,
   seriesCounts,
   type sliceLabels,
   type textContrasts,
@@ -24,6 +23,7 @@ import {
   backgroundBindings,
   chartHeaderBindings,
   fontFamilyControl,
+  rowEndControl,
   titleBindings,
 } from "./style";
 
@@ -34,13 +34,7 @@ export const pieBindings: Bindings<PieOptions> = {
     optionalMetrics: setup("metricSelectorToggle", switchControl()),
     metricSliders: setup("metricSliderToggle", switchControl()),
     slices: {
-      from: setup(
-        "topOrBottom",
-        radioControl<(typeof rowEnds)[number]>({
-          top: "false",
-          bottom: "true",
-        }),
-      ),
+      from: setup("topOrBottom", rowEndControl()),
       showAll: setup("maxRows", pressControl()),
       count: setup("rowsToDisplay", numberSelectControl(seriesCounts)),
       groupOthers: setup("includeTotalOthers", switchControl()),

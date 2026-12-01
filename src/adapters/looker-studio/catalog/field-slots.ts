@@ -58,6 +58,18 @@ export const fieldSlotCells: Record<
     optionalMetric: "actionMetricSelectorList",
     dateRangeDimension: "dateRangeDimension",
   },
+  funnel: cartesianFields,
+  waterfall: cartesianFields,
+  histogram: cartesianFields,
+  treemap: {
+    dimension: "actionConceptList",
+    metric: "treeMetric",
+    colorMetric: "colorByMetric",
+    colorDimension: "colorByDimension",
+    secondaryLabelMetric: "secondaryLabelMetric",
+    optionalMetric: "actionMetricSelectorList",
+    dateRangeDimension: "dateRangeDimension",
+  },
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -87,4 +99,8 @@ export const sortLayouts: Record<
   scatter: { primary: singleSort },
   bullet: {},
   gauge: {},
+  funnel: { primary: singleSort },
+  waterfall: { primary: singleSort },
+  histogram: {},
+  treemap: {},
 };
