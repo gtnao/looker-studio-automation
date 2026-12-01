@@ -6,16 +6,33 @@ import { cellNow, findCell } from "./panel";
 import { waitFor } from "./wait";
 
 // Makes the selected chart sort by exactly these, in this order. The setup
-// tab must be open. The editor numbers its sorts from 1, and offers the next
-// one through a field of its own that holds nothing but an add button.
-export async function setSorts(sorts: Sort[]): Promise<void> {
+// tab must be open.
+export async function setSorts(
+  layout: "numbered" | "single",
+  sorts: Sort[],
+): Promise<void> {
+  if (layout === "numbered") {
+    await setNumberedSorts(sorts);
+    return;
+  }
+  const [sort] = sorts;
+  if (sort == null || sorts.length > 1) {
+    throw new Error("This chart sorts by exactly one field");
+  }
+  await setFieldList(singleCells.field, [sort.field]);
+  await setDirection(singleCells.direction, 1, sort.direction);
+}
+
+// The editor numbers these sorts from 1, and offers the next one through a
+// field of its own that holds nothing but an add button.
+async function setNumberedSorts(sorts: Sort[]): Promise<void> {
   for (const [index, sort] of sorts.entries()) {
     const position = index + 1;
     if (cellNow(fieldCell(position)) == null) {
       await addField(await findCell(addCell(position)), sort.field);
     }
     await setFieldList(fieldCell(position), [sort.field]);
-    await setDirection(position, sort.direction);
+    await setDirection(directionCell(position), position, sort.direction);
   }
   for (let position = sortCount(); position > sorts.length; position--) {
     await removeLastField(await findCell(fieldCell(position)));
@@ -26,18 +43,16 @@ export async function setSorts(sorts: Sort[]): Promise<void> {
 }
 
 async function setDirection(
+  cellKey: string,
   position: number,
   direction: Sort["direction"],
 ): Promise<void> {
   const settled = () => {
-    const cell = cellNow(directionCell(position));
+    const cell = cellNow(cellKey);
     return cell != null && directionControl.read(cell) === direction;
   };
   if (!settled()) {
-    await directionControl.set(
-      await findCell(directionCell(position)),
-      direction,
-    );
+    await directionControl.set(await findCell(cellKey), direction);
   }
   await waitFor(`sort ${position} to be ${direction}`, settled);
 }
@@ -61,6 +76,8 @@ function directionCell(position: number): string {
 function addCell(position: number): string {
   return `addSort${position}`;
 }
+
+const singleCells = { field: "sortConcept", direction: "sortDir" };
 
 const directionControl = radioControl<(typeof sortDirections)[number]>({
   descending: "1",

@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  dimensionScorecardSchema,
+  metricScorecardSchema,
+} from "./chart/scorecard";
 import { tableSchema } from "./chart/table";
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
@@ -7,7 +11,11 @@ export type Page = z.infer<typeof pageSchema>;
 
 export type Component = z.infer<typeof componentSchema>;
 
-const componentSchema = z.discriminatedUnion("type", [tableSchema]);
+export const componentSchema = z.discriminatedUnion("type", [
+  tableSchema,
+  metricScorecardSchema,
+  dimensionScorecardSchema,
+]);
 
 const pageSchema = z.strictObject({
   components: z.array(componentSchema),

@@ -1,10 +1,11 @@
+import { familyOf } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
 import { componentRect, drawChart, selectComponent } from "./canvas";
 import { type Binding, bindingAt } from "./catalog/binding";
 import { chartMenuLabels } from "./catalog/chart-menu";
-import { fieldSlotCells } from "./catalog/field-slots";
+import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
 import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
 import { chooseDataSource } from "./data-source";
@@ -38,18 +39,25 @@ export function createLookerStudioEditor(): Editor {
     setFields: ({ component, slot, fields }) =>
       attempt(async () => {
         await focus(component, "setup");
-        await setFieldList(fieldSlotCells[component.chart][slot], fields);
+        const cell = fieldSlotCells[familyOf(component.chart)][slot];
+        if (cell == null) {
+          throw new Error(`A ${component.chart} has no ${slot} fields`);
+        }
+        await setFieldList(cell, fields);
         return {};
       }),
     setSort: ({ component, sorts }) =>
       attempt(async () => {
         await focus(component, "setup");
-        await setSorts(sorts);
+        await setSorts(sortLayouts[familyOf(component.chart)], sorts);
         return {};
       }),
     setOption: ({ component, path, value }) =>
       attempt(async () => {
-        const binding = bindingAt(optionBindings[component.chart], path);
+        const binding = bindingAt(
+          optionBindings[familyOf(component.chart)],
+          path,
+        );
         await focus(component, binding.tab);
         await applyBinding(binding, path, value);
         return {};
@@ -97,13 +105,13 @@ async function applyBinding(
   // the field as it is now, not from the element that was clicked.
   const settled = () => {
     const current = cellNow(cell);
-    return current != null && control.read(current) === value;
+    return current != null && reads(control, current, value);
   };
   for (let attempt = 1; ; attempt++) {
-    if (!settled()) {
-      await control.set(await findCell(cell), value);
-    }
     try {
+      if (!settled()) {
+        await control.set(await findCell(cell), value);
+      }
       await waitFor(`${path.join(".")} to read ${value}`, settled, settleWait);
       return;
     } catch (error) {
@@ -113,6 +121,19 @@ async function applyBinding(
         throw error;
       }
     }
+  }
+}
+
+// A field caught halfway through a redraw has no control to read yet.
+function reads(
+  control: Binding<OptionValue>["control"],
+  cell: HTMLElement,
+  value: OptionValue,
+): boolean {
+  try {
+    return control.read(cell) === value;
+  } catch {
+    return false;
   }
 }
 

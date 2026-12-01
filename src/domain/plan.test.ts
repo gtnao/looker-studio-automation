@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dashboardSchema } from "./dashboard";
-import { planDashboard } from "./plan";
+import { componentSchema, dashboardSchema } from "./dashboard";
+import { fieldProperties, gatedFieldProperties, planDashboard } from "./plan";
 
 describe("planDashboard", () => {
   it("binds the data source before the fields that come from it", () => {
@@ -91,5 +91,31 @@ describe("planDashboard", () => {
         value: "#ff0000",
       },
     ]);
+  });
+});
+
+describe("fieldProperties", () => {
+  // A property the plan does not know would be validated and then dropped.
+  it.each(
+    componentSchema.options.flatMap((schema) =>
+      Object.keys(schema.shape).map((property) => [
+        schema.shape.type.options.join("/"),
+        property,
+      ]),
+    ),
+  )("%s: the plan reads %s", (_kinds, property) => {
+    const planned = [
+      "id",
+      "type",
+      "rect",
+      "dataSource",
+      "sort",
+      "setup",
+      "style",
+      ...fieldProperties.map((field) => field.property),
+      ...gatedFieldProperties.map((field) => field.property),
+    ];
+
+    expect(planned).toContain(property);
   });
 });

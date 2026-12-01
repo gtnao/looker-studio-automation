@@ -107,3 +107,17 @@ export const titlePositions = ["top", "bottom"] as const;
 export const textAlignments = ["left", "center", "right"] as const;
 
 export const sortDirections = ["descending", "ascending"] as const;
+
+export const comparisonTypes = ["period", "value", "metric", "none"] as const;
+
+export const progressVisuals = ["bar", "circle", "none"] as const;
+
+export const scorecardFontSizes = [
+  8, 9, 10, 12, 14, 18, 24, 28, 30, 36, 48, 60, 72, 96,
+] as const;
+
+export const scorecardPaddings = [
+  0, 4, 5, 8, 10, 16, 24, 32, 36, 48, 72, 96,
+] as const;
+
+export const scorecardLineHeights = [...scorecardPaddings, 128] as const;

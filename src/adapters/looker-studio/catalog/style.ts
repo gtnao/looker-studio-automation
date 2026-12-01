@@ -4,8 +4,10 @@ import {
   type borderStyles,
   borderWeights,
   type chartHeaderVisibilities,
+  type decimalPrecisions,
   fontFamilies,
   fontSizes,
+  type missingDataDisplays,
   opacities,
   type textAlignments,
   type titlePositions,
@@ -64,6 +66,39 @@ export function alignmentControl() {
     center: "format_align_center",
     right: "format_align_right",
     auto: "text_analysis",
+  });
+}
+
+export function textAlignmentControl() {
+  return iconChoiceControl<(typeof textAlignments)[number]>({
+    left: "format_align_left",
+    center: "format_align_center",
+    right: "format_align_right",
+  });
+}
+
+export function decimalPrecisionControl() {
+  return selectControl<(typeof decimalPrecisions)[number]>({
+    auto: "auto",
+    0: "0",
+    1: "1",
+    2: "2",
+    3: "3",
+    4: "4",
+    5: "5",
+    6: "6",
+    7: "7",
+    8: "8",
+  });
+}
+
+export function missingDataControl() {
+  return selectControl<(typeof missingDataDisplays)[number]>({
+    no_data: "「データなし」と表示する",
+    zero: "「0」と表示する",
+    dash: "「-」と表示する",
+    null: "「null」と表示する",
+    blank: "「 」（空白）を表示",
   });
 }
 

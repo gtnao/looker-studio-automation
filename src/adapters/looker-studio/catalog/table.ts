@@ -1,8 +1,6 @@
 import {
-  type decimalPrecisions,
   fontFamilies,
   type metricColumnTypes,
-  type missingDataDisplays,
   rowsPerPageChoices,
   type tooltipPositions,
 } from "@/domain/chart/choices";
@@ -26,7 +24,9 @@ import {
   borderStyleControl,
   borderWeightControl,
   chartHeaderBindings,
+  decimalPrecisionControl,
   fontSizeControl,
+  missingDataControl,
   titleBindings,
 } from "./style";
 
@@ -103,16 +103,7 @@ export const tableBindings: Bindings<TableOptions> = {
           bottom_right: "右下",
         }),
       ),
-      missingData: style(
-        "missingDataDisplayType",
-        selectControl<(typeof missingDataDisplays)[number]>({
-          no_data: "「データなし」と表示する",
-          zero: "「0」と表示する",
-          dash: "「-」と表示する",
-          null: "「null」と表示する",
-          blank: "「 」（空白）を表示",
-        }),
-      ),
+      missingData: style("missingDataDisplayType", missingDataControl()),
     },
     footer: {
       borderColor: style("footerBorderColor", colorControl()),
@@ -136,18 +127,7 @@ export const tableBindings: Bindings<TableOptions> = {
       compactNumbers: style(`compactNumbers${position}`, switchControl()),
       decimalPrecision: style(
         `decimalPrecision${position}`,
-        selectControl<(typeof decimalPrecisions)[number]>({
-          auto: "auto",
-          0: "0",
-          1: "1",
-          2: "2",
-          3: "3",
-          4: "4",
-          5: "5",
-          6: "6",
-          7: "7",
-          8: "8",
-        }),
+        decimalPrecisionControl(),
       ),
       color: style(`colColor${position}`, colorControl()),
       showNumber: style(`colShowNumber${position}`, switchControl()),

@@ -25,11 +25,10 @@ export type Step =
   | { kind: "setSort"; sorts: Sort[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
-export type FieldSlot =
-  | "dimension"
-  | "metric"
-  | "optionalMetric"
-  | "dateRangeDimension";
+export type FieldSlot = (
+  | (typeof fieldProperties)[number]
+  | (typeof gatedFieldProperties)[number]
+)["slot"];
 
 export function planDashboard(dashboard: Dashboard): Plan {
   return {
@@ -49,28 +48,44 @@ function planComponent(component: Component): ComponentPlan {
       // The data source comes first: the fields a chart offers are the fields
       // of its data source.
       { kind: "bindDataSource", dataSource: component.dataSource },
-      ...fieldSteps("dimension", component.dimensions),
-      ...fieldSteps("metric", component.metrics),
-      ...fieldSteps(
-        "dateRangeDimension",
-        component.dateRangeDimension == null
-          ? undefined
-          : [component.dateRangeDimension],
-      ),
+      ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
       // Sorting follows the fields: a chart sorts by what it shows.
-      ...(component.sort == null
-        ? []
-        : [{ kind: "setSort" as const, sorts: component.sort }]),
-      ...optionSteps(["setup"], component.setup),
-      // The list of optional metrics appears once the option is on.
-      ...fieldSteps("optionalMetric", component.optionalMetrics),
+      ...sortSteps(component),
+      ...optionSteps(["setup"], "setup" in component ? component.setup : null),
+      // These fields appear once the option that calls for them is on.
+      ...gatedFieldProperties.flatMap((property) =>
+        fieldSteps(component, property),
+      ),
       ...optionSteps(["style"], component.style),
     ],
   };
 }
 
-function fieldSteps(slot: FieldSlot, fields: string[] | undefined): Step[] {
-  return fields == null ? [] : [{ kind: "setFields", slot, fields }];
+function fieldSteps(
+  component: Component,
+  { property, slot }: { property: string; slot: FieldSlot },
+): Step[] {
+  const fields = (component as Record<string, unknown>)[property];
+  if (fields == null) {
+    return [];
+  }
+  return [
+    {
+      kind: "setFields",
+      slot,
+      fields: (Array.isArray(fields) ? fields : [fields]) as string[],
+    },
+  ];
+}
+
+function sortSteps(component: Component): Step[] {
+  if (!("sort" in component) || component.sort == null) {
+    return [];
+  }
+  const sorts = Array.isArray(component.sort)
+    ? component.sort
+    : [component.sort];
+  return [{ kind: "setSort", sorts }];
 }
 
 // One step for each option the definition sets, in the order the schema
@@ -96,3 +111,20 @@ function optionSteps(path: OptionPath, node: unknown): ReportStep[] {
   }
   throw new Error(`An option cannot be ${typeof node}`);
 }
+
+// The properties of a definition that hold fields, in the order their steps
+// run, and the slot of the chart each fills. A property holds one field or a
+// list of them.
+export const fieldProperties = [
+  { property: "dimensions", slot: "dimension" },
+  { property: "dimension", slot: "dimension" },
+  { property: "metrics", slot: "metric" },
+  { property: "metric", slot: "metric" },
+  { property: "sparklineDimension", slot: "sparklineDimension" },
+  { property: "dateRangeDimension", slot: "dateRangeDimension" },
+] as const;
+
+export const gatedFieldProperties = [
+  { property: "optionalMetrics", slot: "optionalMetric" },
+  { property: "comparisonMetric", slot: "comparisonMetric" },
+] as const;

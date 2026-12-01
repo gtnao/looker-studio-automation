@@ -51,6 +51,21 @@ export function numberSelectControl<Value extends number>(
   });
 }
 
+// A dropdown of numbers that also offers to leave the choice to the editor.
+export function numberOrAutoSelectControl<Value extends number>(
+  values: readonly Value[],
+  labelOf: (value: Value) => string,
+  autoLabel: string,
+): Control<"auto" | Value> {
+  const label = (value: "auto" | Value) =>
+    value === "auto" ? autoLabel : labelOf(value);
+  const all: readonly ("auto" | Value)[] = ["auto", ...values];
+  return customSelectControl({
+    parse: (shown) => all.find((value) => label(value) === shown),
+    matches: (value, shown) => label(value) === shown,
+  });
+}
+
 // A dropdown whose options are values of the data (field names).
 export function fieldSelectControl(): Control<string> {
   return customSelectControl({

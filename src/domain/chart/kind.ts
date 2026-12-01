@@ -1,3 +1,22 @@
-export const chartKinds = ["table"] as const;
+// The kinds of chart the editor's menu offers, grouped into families. The
+// kinds of a family are one chart to the editor, started from different
+// options, so they share their fields and their options.
+export const chartFamilies = {
+  table: ["table", "table_with_bars", "table_with_heatmap"],
+  scorecard: ["scorecard", "compact_scorecard", "scorecard_with_dimension"],
+} as const;
 
-export type ChartKind = (typeof chartKinds)[number];
+export type ChartFamily = keyof typeof chartFamilies;
+
+export type ChartKind = (typeof chartFamilies)[ChartFamily][number];
+
+export function familyOf(kind: ChartKind): ChartFamily {
+  const families = Object.keys(chartFamilies) as ChartFamily[];
+  const family = families.find((candidate) =>
+    (chartFamilies[candidate] as readonly ChartKind[]).includes(kind),
+  );
+  if (family == null) {
+    throw new Error(`Chart kind ${kind} belongs to no family`);
+  }
+  return family;
+}

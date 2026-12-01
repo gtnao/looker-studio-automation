@@ -1,0 +1,90 @@
+# Every option a scorecard takes, each set to something other than what the
+# editor gives a new scorecard.
+pages:
+  - components:
+      - id: revenue
+        type: scorecard
+        rect: { x: 50, y: 50, width: 350, height: 200 }
+        dataSource: lsa_web_traffic
+        metric: Revenue
+        optionalMetrics: [Sessions, Conversions]
+        sparklineDimension: Date
+        setup:
+          optionalMetrics: true
+          comparison:
+            type: value
+            value: 5000000
+            showProgress: true
+            progressStart: 1000
+        style:
+          title:
+            show: true
+            text: Revenue
+            fontFamily: Lato
+            fontSize: 16
+            fontColor: "#666666"
+            bold: true
+            alignment: right
+          compactNumbers: true
+          decimalPrecision: "2"
+          missingData: zero
+          labels:
+            fontSize: 36
+            fontColor: "#0f9d58"
+            secondaryFontColor: "#b71c1c"
+            hideFieldName: true
+            metricAlignment: center
+            textAlignment: right
+            comparisonAlignment: center
+          padding:
+            lineHeight: 48
+            left: 24
+            right: 32
+            top: 16
+          progressVisual: circle
+          background:
+            color: "#f3f3f3"
+            borderColor: "#999999"
+            borderRadius: 12
+            borderWeight: 2
+            borderStyle: dashed
+            shadow: true
+          chartHeader:
+            visibility: hidden
+            fontColor: "#1a73e8"
+
+      # Compared against another metric, which a comparison by value has no
+      # field for.
+      - id: new_users
+        type: compact_scorecard
+        rect: { x: 450, y: 50, width: 350, height: 200 }
+        dataSource: lsa_web_traffic
+        metric: Users
+        comparisonMetric: New Users
+        dateRangeDimension: Date
+        setup:
+          comparison:
+            type: metric
+        style:
+          compactNumbers: false
+          labels:
+            fontSize: auto
+          padding:
+            lineHeight: auto
+
+      - id: top_channel
+        type: scorecard_with_dimension
+        rect: { x: 850, y: 50, width: 300, height: 200 }
+        dataSource: lsa_web_traffic
+        dimension: Channel
+        sort: { field: Sessions, direction: ascending }
+        style:
+          decimalPrecision: "0"
+          missingData: dash
+          labels:
+            fontSize: 24
+            fontColor: "#e64a19"
+            hideFieldName: true
+            metricAlignment: right
+          padding:
+            top: 24

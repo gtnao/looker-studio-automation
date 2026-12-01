@@ -3,4 +3,9 @@ import type { ChartKind } from "@/domain/chart/kind";
 // The label each kind of chart carries in the editor's add chart menu.
 export const chartMenuLabels: Record<ChartKind, string> = {
   table: "表",
+  table_with_bars: "棒付きデータ表",
+  table_with_heatmap: "ヒートマップ付きデータ表",
+  scorecard: "スコアカード",
+  compact_scorecard: "数字が短縮表示されたスコアカード",
+  scorecard_with_dimension: "ディメンション付きスコアカード",
 };

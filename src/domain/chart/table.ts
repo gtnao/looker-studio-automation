@@ -11,6 +11,7 @@ import {
   rowsPerPageChoices,
   tooltipPositions,
 } from "./choices";
+import { chartFamilies } from "./kind";
 import { choice, options } from "./options";
 import { sortSchema } from "./sort";
 import {
@@ -105,7 +106,7 @@ const styleSchema = options({
 });
 
 export const tableSchema = componentBaseSchema.extend({
-  type: z.literal("table"),
+  type: z.enum(chartFamilies.table),
   dataSource: z.string().min(1),
   dimensions: z.array(z.string().min(1)).min(1),
   metrics: z.array(z.string().min(1)).min(1),
