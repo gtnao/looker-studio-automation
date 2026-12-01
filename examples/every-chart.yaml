@@ -1,0 +1,1598 @@
+# Every kind of chart the editor offers, once each: forty-nine charts on one
+# page, over the dataset under dataset/, in one look.
+#
+# The look: every chart is a white card with a thin grey border, round corners
+# and a soft shadow, under a bold dark title set in Roboto. Blue (#1a73e8) is
+# the data, amber (#f9ab00) the second series and the accents, green and red
+# are good and bad. Axes and grid lines are light grey and dotted, axis text
+# is small and grey, plots sit on a faint grey ground, and legends run along
+# the bottom.
+#
+# The page is longer and wider than a new report's, so the canvas is sized
+# first.
+canvas: { width: 1550, height: 7350 }
+
+pages:
+  - components:
+      # ── Headline numbers ──────────────────────────────────────────────
+      - id: revenue
+        type: scorecard
+        rect: { x: 50, y: 50, width: 450, height: 150 }
+        dataSource: lsa_web_traffic
+        metric: Revenue
+        sparklineDimension: Date
+        setup:
+          comparison: { type: value, value: 5000000, showProgress: true }
+        style:
+          title:
+            {
+              show: true,
+              text: "Revenue",
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#5f6368",
+              bold: true,
+              alignment: left,
+            }
+          compactNumbers: true
+          decimalPrecision: "1"
+          missingData: dash
+          labels: &kpi_labels
+            fontSize: 28
+            fontColor: "#1a73e8"
+            secondaryFontColor: "#5f6368"
+            hideFieldName: true
+            metricAlignment: left
+            textAlignment: left
+            comparisonAlignment: left
+          padding:
+            &kpi_padding { lineHeight: auto, left: 16, right: 16, top: 4 }
+          progressVisual: bar
+          background: &card
+            color: "#ffffff"
+            opacity: 100
+            borderColor: "#dadce0"
+            borderRadius: 12
+            borderWeight: 1
+            borderStyle: solid
+            shadow: true
+          chartHeader: &header { visibility: on_hover, fontColor: "#9aa0a6" }
+
+      - id: sessions
+        type: compact_scorecard
+        rect: { x: 550, y: 50, width: 450, height: 150 }
+        dataSource: lsa_web_traffic
+        metric: Sessions
+        sparklineDimension: Date
+        style:
+          title:
+            {
+              show: true,
+              text: "Sessions",
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#5f6368",
+              bold: true,
+              alignment: left,
+            }
+          decimalPrecision: "1"
+          missingData: dash
+          labels: *kpi_labels
+          padding: *kpi_padding
+          background: *card
+          chartHeader: *header
+
+      - id: top_channel
+        type: scorecard_with_dimension
+        rect: { x: 1050, y: 50, width: 450, height: 150 }
+        dataSource: lsa_web_traffic
+        dimension: Channel
+        sort: { field: Revenue, direction: descending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Top channel by revenue",
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#5f6368",
+              bold: true,
+              alignment: left,
+            }
+          missingData: dash
+          labels:
+            fontSize: 28
+            fontColor: "#f9ab00"
+            hideFieldName: true
+            metricAlignment: left
+          padding: *kpi_padding
+          background: *card
+          chartHeader: *header
+
+      # ── Traffic over time ─────────────────────────────────────────────
+      - id: traffic_trend
+        type: time_series
+        rect: { x: 50, y: 250, width: 950, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Sessions, Revenue]
+        setup:
+          interactions: { zoom: true }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sessions and revenue",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#1a73e8"
+              lineWeight: 3
+              gradient: false
+              trendline:
+                { type: linear, weight: 1, style: dashed, color: "#174ea6" }
+            - type: bars
+              color: "#f9ab00"
+          missingData: interpolate
+          axes: &axes { show: true, lineColor: "#dadce0" }
+          yAxis: &y_axis
+            showTitle: false
+            labels:
+              &axis_text {
+                fontFamily: Roboto,
+                fontSize: 10,
+                fontColor: "#5f6368",
+              }
+            showLine: false
+          xAxis: &x_axis
+            showTitle: false
+            labels: *axis_text
+            showLine: true
+          grid: &grid
+            background: "#f8f9fa"
+            showXLines: false
+            showYLines: true
+            yLineStyle: dotted
+            yLineColor: "#dadce0"
+          legend: &legend
+            show: true
+            position: bottom
+            alignment: center
+            maxLines: 2
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#5f6368"
+          zoomBy: scroll
+          background: *card
+          chartHeader: *header
+
+      - id: revenue_spark
+        type: sparkline
+        rect: { x: 1050, y: 250, width: 450, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Revenue]
+        style:
+          title:
+            {
+              show: true,
+              text: "Revenue at a glance",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#f9ab00"
+              lineWeight: 2
+              gradient: false
+          missingData: interpolate
+          smooth: true
+          background: *card
+          chartHeader: *header
+
+      # ── Lines ─────────────────────────────────────────────────────────
+      - id: sales_by_channel
+        type: smoothed_time_series
+        rect: { x: 50, y: 650, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Order Date
+        breakdownDimension: Channel
+        metrics: [Sales]
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by channel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          missingData: break
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sales_by_segment
+        type: line
+        rect: { x: 550, y: 650, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Category
+        breakdownDimension: Segment
+        metrics: [Sales]
+        sort: { field: Category, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by category and segment",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sales_and_cost
+        type: smoothed_line
+        rect: { x: 1050, y: 650, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Subcategory
+        metrics: [Sales, Cost]
+        sort: { field: Sales, direction: descending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales and cost by subcategory",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#1a73e8"
+              lineWeight: 3
+              showPoints: true
+            - color: "#f9ab00"
+              lineWeight: 2
+              lineStyle: dashed
+          axes: *axes
+          yAxis: *y_axis
+          xAxis:
+            {
+              showTitle: false,
+              labels: *axis_text,
+              labelRotation: 45,
+              showLine: true,
+            }
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      # ── Columns ───────────────────────────────────────────────────────
+      - id: sales_by_category
+        type: column
+        rect: { x: 50, y: 1050, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+        sort: { field: Sales, direction: descending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by category",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 60
+          dataLabels: &bar_labels
+            show: true
+            compactNumbers: true
+            decimalPrecision: "1"
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#202124"
+            bold: true
+          coloring: { color: "#1a73e8" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      - id: sales_by_category_channel
+        type: stacked_column
+        rect: { x: 550, y: 1050, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Category
+        breakdownDimension: Channel
+        metrics: [Sales]
+        sort: { field: Sales, direction: descending }
+        secondarySort: { field: Channel, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by category and channel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 60
+          dataLabels:
+            show: true
+            type: stack_total
+            compactNumbers: true
+            decimalPrecision: "1"
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#202124"
+            bold: true
+          coloring: { by: position, barBorderColor: "#ffffff" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: quantity_share_by_region
+        type: percent_stacked_column
+        rect: { x: 1050, y: 1050, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Region
+        breakdownDimension: Segment
+        metrics: [Quantity]
+        style:
+          title:
+            {
+              show: true,
+              text: "Share of quantity by region",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 60
+          dataLabels:
+            {
+              show: true,
+              format: percent,
+              fontFamily: Roboto,
+              fontSize: 10,
+              fontColor: "#ffffff",
+              bold: true,
+            }
+          coloring: { by: position, barBorderColor: "#ffffff" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      # ── Bars ──────────────────────────────────────────────────────────
+      - id: profit_by_subcategory
+        type: bar
+        rect: { x: 50, y: 1450, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Subcategory
+        metrics: [Profit]
+        sort: { field: Profit, direction: descending }
+        setup:
+          bars: { count: 10, groupOthers: false }
+        style:
+          title:
+            {
+              show: true,
+              text: "Profit by subcategory",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 70
+          dataLabels: *bar_labels
+          coloring: { color: "#188038" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: { background: "#f8f9fa", showYLines: false }
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      - id: sales_by_city
+        type: stacked_bar
+        rect: { x: 550, y: 1450, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: City
+        breakdownDimension: Category
+        metrics: [Sales]
+        sort: { field: Sales, direction: descending }
+        setup:
+          bars: { count: 8 }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by city and category",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 70
+          coloring:
+            { by: position, barBorderColor: "#ffffff", othersColor: "#dadce0" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sales_share_by_channel
+        type: percent_stacked_bar
+        rect: { x: 1050, y: 1450, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Channel
+        breakdownDimension: Segment
+        metrics: [Sales]
+        style:
+          title:
+            {
+              show: true,
+              text: "Share of sales by channel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 70
+          dataLabels:
+            {
+              show: true,
+              format: percent,
+              fontFamily: Roboto,
+              fontSize: 10,
+              fontColor: "#ffffff",
+              bold: true,
+            }
+          coloring: { by: position, barBorderColor: "#ffffff" }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      # ── Areas ─────────────────────────────────────────────────────────
+      - id: sessions_by_channel
+        type: stacked_area
+        rect: { x: 50, y: 1850, width: 450, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        breakdownDimension: Channel
+        metrics: [Sessions]
+        sort: { field: Channel, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sessions by channel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          coloring: { by: position }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sessions_share_by_device
+        type: percent_stacked_area
+        rect: { x: 550, y: 1850, width: 450, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        breakdownDimension: Device
+        metrics: [Sessions]
+        style:
+          title:
+            {
+              show: true,
+              text: "Share of sessions by device",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          coloring: { by: position }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: users
+        type: area
+        rect: { x: 1050, y: 1850, width: 450, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Users]
+        style:
+          title:
+            {
+              show: true,
+              text: "Users",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      # ── Combined and spread ───────────────────────────────────────────
+      - id: sales_and_profit
+        type: combo
+        rect: { x: 50, y: 2250, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales, Profit]
+        sort: { field: Sales, direction: descending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales and profit",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - type: bars
+              color: "#1a73e8"
+              axis: left
+            - type: line
+              color: "#f9ab00"
+              lineWeight: 3
+              showPoints: true
+              axis: right
+          barWidth: 50
+          axes: *axes
+          yAxis: *y_axis
+          rightYAxis: { showTitle: false, labels: *axis_text, showLine: false }
+          xAxis: *x_axis
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sales_cost_profit_by_city
+        type: stacked_combo
+        rect: { x: 550, y: 2250, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: City
+        metrics: [Sales, Cost, Profit]
+        sort: { field: Sales, direction: descending }
+        setup:
+          points: { count: 8, groupOthers: false }
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales, cost and profit by city",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#1a73e8"
+            - color: "#aecbfa"
+            - color: "#f9ab00"
+          axes: *axes
+          yAxis: *y_axis
+          xAxis:
+            {
+              showTitle: false,
+              labels: *axis_text,
+              labelRotation: 45,
+              showLine: true,
+            }
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: customer_ages
+        type: histogram
+        rect: { x: 1050, y: 2250, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Customer Age
+        style:
+          title:
+            {
+              show: true,
+              text: "Customer ages",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barWidth: 90
+          barColor: "#1a73e8"
+          barBorderColor: "#ffffff"
+          axes: *axes
+          yAxis: *y_axis
+          xAxis:
+            {
+              showTitle: false,
+              labels: *axis_text,
+              binLabels: hyphen,
+              showLine: true,
+            }
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      # ── Shares ────────────────────────────────────────────────────────
+      - id: sales_by_segment_pie
+        type: pie
+        rect: { x: 50, y: 2650, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Segment
+        metric: Sales
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by segment",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          slicePadding: 0.02
+          sliceCornerRadius: 4
+          coloring: { by: position }
+          labels:
+            &slice_labels {
+              text: percent,
+              fontFamily: Roboto,
+              fontSize: 11,
+              fontColor: "#ffffff",
+            }
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sessions_by_channel_donut
+        type: donut
+        rect: { x: 550, y: 2650, width: 450, height: 350 }
+        dataSource: lsa_web_traffic
+        dimension: Channel
+        metric: Sessions
+        style:
+          title:
+            {
+              show: true,
+              text: "Sessions by channel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          slicePadding: 0.02
+          sliceCornerRadius: 4
+          hole: 0.6
+          coloring: { by: position }
+          labels: *slice_labels
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: sales_tree
+        type: treemap
+        rect: { x: 1050, y: 2650, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimensions: [Category, Subcategory]
+        metric: Sales
+        colorMetric: Profit
+        style:
+          title:
+            {
+              show: true,
+              text: "Where sales and profit come from",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          branchHeaderColor: "#e8f0fe"
+          showScale: false
+          cornerRadius: 4
+          coloring:
+            { maxColor: "#1a73e8", midColor: "#aecbfa", minColor: "#fce8e6" }
+          labels:
+            {
+              text: dimension_and_value,
+              fontFamily: Roboto,
+              fontSize: 11,
+              fontColor: "#202124",
+            }
+          background: *card
+          chartHeader: *header
+
+      # ── Tables ────────────────────────────────────────────────────────
+      - id: top_products
+        type: table
+        rect: { x: 50, y: 3050, width: 700, height: 400 }
+        dataSource: lsa_orders
+        dimensions: [Product, Category]
+        metrics: [Sales, Profit]
+        sort:
+          - { field: Sales, direction: descending }
+        setup:
+          rows: { perPage: 10, showTotals: true }
+        style:
+          title:
+            {
+              show: true,
+              text: "Top products",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header:
+            &table_header {
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#174ea6",
+              wrapText: true,
+            }
+          labels: { fontSize: 12, fontColor: "#202124", totalsLabel: Total }
+          colors:
+            &table_colors {
+              headerBackground: "#e8f0fe",
+              cellBorder: "#dadce0",
+              oddRow: "#ffffff",
+              evenRow: "#f8f9fa",
+            }
+          body: &table_body { showRowNumbers: false, missingData: dash }
+          footer:
+            &table_footer {
+              borderColor: "#dadce0",
+              borderWeight: 1,
+              compactPagination: true,
+            }
+          dimensionColumns:
+            - { alignment: left }
+            - { alignment: left }
+          metricColumns:
+            - { alignment: right, compactNumbers: true, decimalPrecision: "1" }
+            - { alignment: right, compactNumbers: true, decimalPrecision: "1" }
+          background: *card
+          chartHeader: *header
+
+      - id: subcategories
+        type: table_with_bars
+        rect: { x: 800, y: 3050, width: 700, height: 400 }
+        dataSource: lsa_orders
+        dimensions: [Subcategory]
+        metrics: [Sales, Quantity]
+        sort:
+          - { field: Sales, direction: descending }
+        setup:
+          rows: { perPage: 10 }
+        style:
+          title:
+            {
+              show: true,
+              text: "Subcategories by sales and quantity",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header: *table_header
+          labels: { fontSize: 12, fontColor: "#202124" }
+          colors: *table_colors
+          body: *table_body
+          footer: *table_footer
+          metricColumns:
+            - { color: "#1a73e8", showNumber: true }
+            - { color: "#f9ab00", showNumber: true }
+          background: *card
+          chartHeader: *header
+
+      # ── Tables that compare ───────────────────────────────────────────
+      - id: cities
+        type: table_with_heatmap
+        rect: { x: 50, y: 3500, width: 700, height: 400 }
+        dataSource: lsa_orders
+        dimensions: [City]
+        metrics: [Sales, Profit]
+        sort:
+          - { field: Profit, direction: descending }
+        setup:
+          rows: { perPage: 10 }
+        style:
+          title:
+            {
+              show: true,
+              text: "Cities by sales and profit",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header: *table_header
+          labels: { fontSize: 12, fontColor: "#202124" }
+          colors: { headerBackground: "#e8f0fe", cellBorder: "#dadce0" }
+          body: *table_body
+          footer: *table_footer
+          metricColumns:
+            - { color: "#1a73e8", compactNumbers: true }
+            - { color: "#188038", compactNumbers: true }
+          background: *card
+          chartHeader: *header
+
+      - id: category_by_region
+        type: pivot_table
+        rect: { x: 800, y: 3500, width: 700, height: 400 }
+        dataSource: lsa_orders
+        rowDimensions: [Category]
+        columnDimensions: [Region]
+        metrics: [Sales]
+        setup:
+          rowTotals: true
+          columnTotals: true
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by category and region",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header:
+            &pivot_header {
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#174ea6",
+            }
+          colors:
+            {
+              headerBackground: "#e8f0fe",
+              cellBorder: "#dadce0",
+              oddRow: "#ffffff",
+              evenRow: "#f8f9fa",
+            }
+          labels:
+            &pivot_labels {
+              fontFamily: Roboto,
+              fontSize: 12,
+              fontColor: "#202124",
+              grandTotalLabel: Total,
+            }
+          missingData: dash
+          metricColumns:
+            - { compactNumbers: true, decimalPrecision: "1" }
+          background: *card
+          chartHeader: *header
+
+      # ── Pivots ────────────────────────────────────────────────────────
+      - id: channel_by_segment
+        type: pivot_table_with_bars
+        rect: { x: 50, y: 3950, width: 700, height: 400 }
+        dataSource: lsa_orders
+        rowDimensions: [Channel]
+        columnDimensions: [Segment]
+        metrics: [Quantity]
+        style:
+          title:
+            {
+              show: true,
+              text: "Quantity by channel and segment",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header: *pivot_header
+          colors: { headerBackground: "#e8f0fe", cellBorder: "#dadce0" }
+          labels: *pivot_labels
+          missingData: dash
+          metricColumns:
+            - { color: "#f9ab00", showNumber: true }
+          background: *card
+          chartHeader: *header
+
+      - id: subcategory_by_region
+        type: pivot_table_with_heatmap
+        rect: { x: 800, y: 3950, width: 700, height: 400 }
+        dataSource: lsa_orders
+        rowDimensions: [Category, Subcategory]
+        columnDimensions: [Region]
+        metrics: [Sales]
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by subcategory and region",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          header: *pivot_header
+          colors: { headerBackground: "#e8f0fe", cellBorder: "#dadce0" }
+          labels: *pivot_labels
+          missingData: dash
+          metricColumns:
+            - { color: "#1a73e8", compactNumbers: true }
+          background: *card
+          chartHeader: *header
+
+      # ── Relations and steps ───────────────────────────────────────────
+      - id: cities_scatter
+        type: scatter
+        rect: { x: 50, y: 4400, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: City
+        metricX: Quantity
+        metricY: Sales
+        style:
+          title:
+            {
+              show: true,
+              text: "Cities by quantity and sales",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          bubbleOpacity: 80
+          colorBy: none
+          bubbleColor: "#1a73e8"
+          trendline: linear
+          axes: *axes
+          yAxis: { showTitle: true, labels: *axis_text, showLine: false }
+          xAxis: { showTitle: true, labels: *axis_text, showLine: true }
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      - id: products_bubble
+        type: bubble
+        rect: { x: 550, y: 4400, width: 450, height: 350 }
+        dataSource: lsa_orders
+        dimension: Product
+        metricX: Sales
+        metricY: Profit
+        metricSize: Quantity
+        setup:
+          bubbles: { count: 60 }
+        style:
+          title:
+            {
+              show: true,
+              text: "Products by sales and profit",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          bubbleOpacity: 70
+          colorBy: Category
+          axes: *axes
+          yAxis: { showTitle: true, labels: *axis_text, showLine: false }
+          xAxis: { showTitle: true, labels: *axis_text, showLine: true }
+          grid: *grid
+          legend: *legend
+          background: *card
+          chartHeader: *header
+
+      - id: profit_and_loss
+        type: waterfall
+        rect: { x: 1050, y: 4400, width: 450, height: 350 }
+        dataSource: lsa_pnl_steps
+        dimension: Step
+        metric: Amount
+        sort: { field: Step Order, direction: ascending }
+        setup:
+          totals: at_end
+        style:
+          title:
+            {
+              show: true,
+              text: "Profit and loss",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          dataLabels:
+            show: true
+            compactNumbers: true
+            decimalPrecision: "1"
+            fontFamily: Roboto
+            fontSize: 9
+            fontColor: "#202124"
+            position: outside
+          increase: { fill: "#188038", stroke: "#ffffff", strokeWeight: 1 }
+          decrease: { fill: "#d93025", stroke: "#ffffff", strokeWeight: 1 }
+          axes: *axes
+          yAxis: *y_axis
+          xAxis:
+            {
+              showTitle: false,
+              labels: *axis_text,
+              labelRotation: 45,
+              showLine: true,
+            }
+          grid: *grid
+          background: *card
+          chartHeader: *header
+
+      # ── Ranges and targets ────────────────────────────────────────────
+      - id: score_spread
+        type: boxplot
+        rect: { x: 50, y: 4800, width: 450, height: 350 }
+        dataSource: lsa_score_stats
+        dimension: Quarter
+        metrics: [Min, Q1, Median, Q3, Max]
+        style:
+          title:
+            {
+              show: true,
+              text: "Spread of scores by quarter",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#1a73e8"
+              fillColor: "#e8f0fe"
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      - id: prices
+        type: candlestick
+        rect: { x: 550, y: 4800, width: 450, height: 350 }
+        dataSource: lsa_stock_prices
+        dimension: Date
+        metrics: [Low, Open, Close, High]
+        style:
+          title:
+            {
+              show: true,
+              text: "Share prices",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          series:
+            - color: "#174ea6"
+          axes: *axes
+          yAxis: *y_axis
+          xAxis: *x_axis
+          grid: *grid
+          legend: { show: false }
+          background: *card
+          chartHeader: *header
+
+      - id: revenue_bullet
+        type: bullet
+        rect: { x: 1050, y: 4800, width: 450, height: 350 }
+        dataSource: lsa_kpi_targets
+        metric: Revenue
+        setup:
+          ranges: { first: 20000000, second: 30000000, third: 40000000 }
+          showTarget: true
+          target: 35000000
+        style:
+          title:
+            {
+              show: true,
+              text: "Revenue against target",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barColor: "#1a73e8"
+          rangeColor: "#5f6368"
+          axis:
+            {
+              show: true,
+              fontColor: "#5f6368",
+              fontFamily: Roboto,
+              compactNumbers: true,
+              decimalPrecision: "0",
+            }
+          background: *card
+          chartHeader: *header
+
+      # ── Gauges and funnel ─────────────────────────────────────────────
+      - id: revenue_gauge
+        type: gauge
+        rect: { x: 50, y: 5200, width: 450, height: 350 }
+        dataSource: lsa_kpi_targets
+        metric: Revenue
+        ranges: [20000000, 30000000, 40000000]
+        setup:
+          showTarget: true
+          target: 35000000
+        style:
+          title:
+            {
+              show: true,
+              text: "Revenue against target",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          compactNumbers: true
+          decimalPrecision: "1"
+          barColor: "#1a73e8"
+          rangeColor: "#dadce0"
+          labels: { fontColor: "#202124", fontSize: 24, showMetricName: false }
+          background: *card
+          chartHeader: *header
+
+      - id: nps_gauge
+        type: gauge_with_range
+        rect: { x: 550, y: 5200, width: 450, height: 350 }
+        dataSource: lsa_kpi_targets
+        metric: NPS
+        ranges: [1000, 2000, 3000, 4000]
+        style:
+          title:
+            {
+              show: true,
+              text: "Net promoter score",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          barColor: "#f9ab00"
+          rangeColor: "#dadce0"
+          labels: { fontColor: "#202124", fontSize: 24, showMetricName: false }
+          background: *card
+          chartHeader: *header
+
+      - id: purchase_funnel
+        type: funnel_smooth
+        rect: { x: 1050, y: 5200, width: 450, height: 350 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Purchase funnel",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          dataLabels: &funnel_labels
+            format: number_and_percent
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#202124"
+            bold: true
+          coloring: { by: single, color: "#1a73e8", barBorderColor: "#ffffff" }
+          background: *card
+          chartHeader: *header
+
+      # ── Funnels and flows ─────────────────────────────────────────────
+      - id: purchase_funnel_stepped
+        type: funnel_stepped
+        rect: { x: 50, y: 5600, width: 450, height: 350 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Purchase funnel, stepped",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          dataLabels: *funnel_labels
+          coloring: { by: position, barBorderColor: "#ffffff" }
+          background: *card
+          chartHeader: *header
+
+      - id: purchase_funnel_inverted
+        type: funnel_inverted
+        rect: { x: 550, y: 5600, width: 450, height: 350 }
+        dataSource: lsa_funnel
+        dimension: Stage
+        metric: Users
+        sort: { field: Stage Order, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Purchase funnel, step to step",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          relativeHeights: true
+          dataLabels:
+            format: percent
+            percentOf: previous
+            fontFamily: Roboto
+            fontSize: 11
+            fontColor: "#202124"
+            bold: true
+          coloring: { by: position, barBorderColor: "#ffffff" }
+          background: *card
+          chartHeader: *header
+
+      - id: visitor_flows
+        type: sankey
+        rect: { x: 1050, y: 5600, width: 450, height: 350 }
+        dataSource: lsa_user_flows
+        dimensions: [Source, Outcome]
+        weightMetric: Users
+        style:
+          title:
+            {
+              show: true,
+              text: "Where visitors come from and end up",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          coloring: { by: position }
+          labels:
+            {
+              fontFamily: Roboto,
+              fontSize: 11,
+              fontColor: "#202124",
+              bold: true,
+            }
+          linkColor: gradient
+          nodeThickness: 15
+          nodePadding: 20
+          background: *card
+          chartHeader: *header
+
+      # ── Plans and places ──────────────────────────────────────────────
+      - id: project_plan
+        type: timeline
+        rect: { x: 50, y: 6000, width: 700, height: 400 }
+        dataSource: lsa_project_tasks
+        rowLabel: Project
+        barLabel: Phase
+        startTime: Start Date
+        endTime: End Date
+        tooltip: Owner
+        sort: { field: Start Date, direction: ascending }
+        style:
+          title:
+            {
+              show: true,
+              text: "Project plan",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          coloring: { by: position }
+          bars: { labelFontFamily: Roboto, labelFontSize: 10, cornerRadius: 4 }
+          groupByRowLabel: true
+          rowLabels:
+            {
+              fontFamily: Roboto,
+              fontSize: 11,
+              fontColor: "#202124",
+              bold: true,
+            }
+          chartBackground: "#f8f9fa"
+          alternateRowColors: false
+          axes: { lineColor: "#dadce0" }
+          xAxisLabels: *axis_text
+          grid:
+            { xLineStyle: dotted, xLineColor: "#dadce0", yLineColor: "#dadce0" }
+          background: *card
+          chartHeader: *header
+
+      - id: sales_by_country_geo
+        type: geo_chart
+        rect: { x: 800, y: 6000, width: 700, height: 400 }
+        dataSource: lsa_orders
+        dimension: Country
+        metric: Sales
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by country",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          colors: { max: "#1a73e8", min: "#e8f0fe", noData: "#f1f3f4" }
+          fontFamily: Roboto
+          showLegend: true
+          background: *card
+          chartHeader: *header
+
+      # ── Maps ──────────────────────────────────────────────────────────
+      - id: sales_bubbles
+        type: bubble_map
+        rect: { x: 50, y: 6450, width: 450, height: 400 }
+        dataSource: lsa_orders
+        location: City
+        tooltip: Country
+        sizeMetric: Sales
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by city",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          bubbles: { maxSize: 0.6, opacity: 70, borderWeight: 1 }
+          colors: { max: "#1a73e8" }
+          controls:
+            &map_controls {
+              zoom: true,
+              streetView: false,
+              fullScreen: false,
+              mapType: false,
+            }
+          legends:
+            size: &map_legend
+              position: bottom
+              alignment: center
+              fontFamily: Roboto
+              fontSize: 10
+              fontColor: "#5f6368"
+              showTitle: false
+              compactNumbers: true
+          background: *card
+          chartHeader: *header
+
+      - id: sales_areas
+        type: filled_map
+        rect: { x: 550, y: 6450, width: 450, height: 400 }
+        dataSource: lsa_orders
+        location: Country
+        colorMetric: Sales
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales by country",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          areas: { opacity: 80, borderWeight: 1, borderColor: "#ffffff" }
+          colors: { max: "#1a73e8", min: "#e8f0fe", noData: "#f1f3f4" }
+          controls: *map_controls
+          legends:
+            color: *map_legend
+          background: *card
+          chartHeader: *header
+
+      - id: order_heat
+        type: heatmap_map
+        rect: { x: 1050, y: 6450, width: 450, height: 400 }
+        dataSource: lsa_orders
+        location: Lat Long
+        sizeMetric: Quantity
+        style:
+          title:
+            {
+              show: true,
+              text: "Where orders come from",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          heatmap:
+            {
+              radius: 0.7,
+              maxColor: "#d93025",
+              midColor: "#f9ab00",
+              minColor: "#1a73e8",
+            }
+          controls: *map_controls
+          legends:
+            weight: *map_legend
+          background: *card
+          chartHeader: *header
+
+      # ── Maps with lines and layers ────────────────────────────────────
+      # A line map draws a field that holds lines or shapes, which a data source
+      # built on a spreadsheet does not have: with this dataset the chart takes its
+      # options and has nothing to draw.
+      - id: order_lines
+        type: line_map
+        rect: { x: 50, y: 6900, width: 450, height: 400 }
+        dataSource: lsa_orders
+        location: Lat Long
+        style:
+          title:
+            {
+              show: true,
+              text: "Lines",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          controls: *map_controls
+          background: *card
+          chartHeader: *header
+
+      - id: routes
+        type: connection_map
+        rect: { x: 550, y: 6900, width: 450, height: 400 }
+        dataSource: lsa_shipping_routes
+        connectWith: [Origin Lat Long, Destination Lat Long]
+        colorMetric: Shipments
+        style:
+          title:
+            {
+              show: true,
+              text: "Shipping routes",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          connections: { weight: 0.5, geodesic: true }
+          colors: { max: "#1a73e8", min: "#aecbfa" }
+          controls: *map_controls
+          background: *card
+          chartHeader: *header
+
+      - id: sales_and_quantity
+        type: composite_map
+        rect: { x: 1050, y: 6900, width: 450, height: 400 }
+        dataSource: lsa_orders
+        location: Country
+        colorMetric: Sales
+        additionalMetric: Quantity
+        style:
+          title:
+            {
+              show: true,
+              text: "Sales and quantity by country",
+              fontFamily: Roboto,
+              fontSize: 14,
+              fontColor: "#202124",
+              bold: true,
+              alignment: left,
+            }
+          mapStyle: silver
+          colors: { max: "#1a73e8", min: "#e8f0fe" }
+          additionalLayer: { opacity: 70, color: "#f9ab00" }
+          controls: *map_controls
+          background: *card
+          chartHeader: *header

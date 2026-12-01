@@ -1,4 +1,8 @@
-import { familyOf } from "@/domain/chart/kind";
+import {
+  type ChartFamily,
+  type ChartKind,
+  familyOf,
+} from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
@@ -30,17 +34,25 @@ import { sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
   const requests = watchRequests();
-  // A step starts once the editor has finished with the step before it, and
-  // answers once the editor has saved what the step changed: a change made
-  // while the last one is still being saved can be saved out of order, and
-  // leave the chart in a state the editor then refuses.
+  // For a chart whose changes the editor is slow to save, a step starts once
+  // the editor has finished with the step before it, and answers once the
+  // editor has saved what the step changed: a change made while the last one
+  // is still being saved can leave the chart in a state the editor refuses.
+  // Other charts take their steps without the wait, which doubles the time a
+  // plan takes. A save the editor reports as refused fails the step either
+  // way.
   const attempt = async <Value extends object>(
+    chart: ChartKind | null,
     action: () => Promise<Value>,
   ): Promise<EditorResult<Value>> => {
-    await requests.idle();
-    requests.takeFailures();
+    const waits = chart != null && slowToSave.includes(familyOf(chart));
+    if (waits) {
+      await requests.idle();
+    }
     const result = await tryTo(action);
-    await requests.idle();
+    if (waits) {
+      await requests.idle();
+    }
     const failures = requests.takeFailures();
     if (result.ok && failures.length > 0) {
       return {
@@ -52,20 +64,20 @@ export function createLookerStudioEditor(): Editor {
   };
   return {
     addChart: ({ chart, rect }) =>
-      attempt(async () => {
+      attempt(chart, async () => {
         await dismissOverlays();
         const id = await drawChart({ menuLabel: chartMenuLabels[chart], rect });
         expectRect(id, rect);
         return { component: { id, chart } };
       }),
     bindDataSource: ({ component, dataSource }) =>
-      attempt(async () => {
+      attempt(component.chart, async () => {
         await focus(component, "setup");
         await chooseDataSource(dataSource);
         return {};
       }),
     setFields: ({ component, slot, fields }) =>
-      attempt(async () => {
+      attempt(component.chart, async () => {
         await focus(component, "setup");
         const cells = fieldSlotCells[familyOf(component.chart)][slot];
         if (cells == null) {
@@ -77,7 +89,7 @@ export function createLookerStudioEditor(): Editor {
         return {};
       }),
     setSort: ({ component, target, sorts }) =>
-      attempt(async () => {
+      attempt(component.chart, async () => {
         const layout = sortLayouts[familyOf(component.chart)][target];
         if (layout == null) {
           throw new Error(`A ${component.chart} has no ${target} sort`);
@@ -87,7 +99,7 @@ export function createLookerStudioEditor(): Editor {
         return {};
       }),
     setRanges: ({ component, ranges }) =>
-      attempt(async () => {
+      attempt(component.chart, async () => {
         await focus(component, "setup");
         await setRangeList(ranges);
         return {};
@@ -104,7 +116,7 @@ export function createLookerStudioEditor(): Editor {
         return {};
       }),
     setOption: ({ component, path, value }) =>
-      attempt(async () => {
+      attempt(component.chart, async () => {
         const binding = bindingAt(
           optionBindings[familyOf(component.chart)],
           path,
@@ -114,7 +126,7 @@ export function createLookerStudioEditor(): Editor {
         return {};
       }),
     setReportOption: ({ path, value }) =>
-      attempt(async () => {
+      attempt(null, async () => {
         const binding = bindingAt(reportBindings, path);
         await dismissOverlays();
         await showReportPanel();
@@ -216,3 +228,7 @@ const attempts = 3;
 const settleWait = 3000;
 
 const drawWait = 1500;
+
+// The families whose charts the editor checks on its server at every change,
+// and saves slowly enough for the next change to overtake the save.
+const slowToSave: ChartFamily[] = ["pivot_table"];

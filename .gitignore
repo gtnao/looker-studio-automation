@@ -8,3 +8,6 @@ node_modules/
 
 # Built from dataset/csv by dataset/generate.py.
 dataset/*.xlsx
+
+# The script the README's example command writes.
+/dashboard.js
