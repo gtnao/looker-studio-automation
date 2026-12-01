@@ -1,8 +1,102 @@
+# Every option a table takes, each set to something other than what the editor
+# gives a new table, so a run that passes shows each one was really changed.
 pages:
   - components:
       - id: sales_by_category
         type: table
-        rect: { x: 50, y: 50, width: 500, height: 300 }
+        rect: { x: 50, y: 50, width: 700, height: 400 }
         dataSource: lsa_orders
         dimensions: [Category, Channel]
         metrics: [Sales, Profit]
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Channel
+          optionalMetrics: true
+          rows:
+            mode: top_n
+            topN: 25
+            groupOthers: true
+            showTotals: true
+            totalsIgnoreCanvasFilters: true
+          interactions:
+            crossFilter: false
+            openLinksInNewTab: false
+        style:
+          title:
+            show: true
+            text: Sales by category
+            fontFamily: Roboto
+            fontSize: 20
+            fontColor: "#1a73e8"
+          header:
+            fontFamily: Georgia
+            fontSize: 16
+            fontColor: "#b71c1c"
+            wrapText: true
+            showFieldDescriptions: true
+          labels:
+            fontSize: 14
+            fontColor: "#434343"
+            totalsLabel: Total
+          colors:
+            headerBackground: "#fff3e0"
+            cellBorder: "#999999"
+            oddRow: "#ffffff"
+            evenRow: "#f3f3f3"
+          body:
+            showRowNumbers: false
+            autoHeight: false
+            wrapText: true
+            pinnedColumns: 1
+            tooltipPosition: top_right
+            missingData: dash
+          footer:
+            borderColor: "#666666"
+            borderWeight: 2
+            borderStyle: dashed
+          dimensionColumns:
+            - alignment: center
+            - alignment: right
+          metricColumns:
+            - type: bar
+              color: "#0f9d58"
+              showNumber: true
+              showTarget: true
+              showAxis: true
+            - type: heatmap
+              alignment: left
+              compactNumbers: true
+              decimalPrecision: "1"
+              color: "#e64a19"
+          background:
+            color: "#fafafa"
+            opacity: 90
+            borderColor: "#1a73e8"
+            borderRadius: 8
+            borderWeight: 1
+            borderStyle: dotted
+            shadow: true
+          chartHeader:
+            visibility: always
+            fontColor: "#000000"
+
+      # The options the table above cannot hold at once with the ones it has.
+      - id: orders_by_segment
+        type: table
+        rect: { x: 50, y: 500, width: 700, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Segment]
+        metrics: [Quantity]
+        setup:
+          metricSliders: true
+          rows:
+            mode: pagination
+            perPage: 25
+        style:
+          orientation: horizontal
+          header:
+            show: false
+          body:
+            horizontalScrolling: true
+          footer:
+            compactPagination: true

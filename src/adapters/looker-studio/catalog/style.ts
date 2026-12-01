@@ -1,0 +1,98 @@
+import type { z } from "zod";
+import {
+  type alignments,
+  type borderStyles,
+  borderWeights,
+  type chartHeaderVisibilities,
+  fontFamilies,
+  fontSizes,
+  opacities,
+} from "@/domain/chart/choices";
+import type {
+  backgroundSchema,
+  chartHeaderSchema,
+  titleSchema,
+} from "@/domain/chart/style";
+import {
+  colorControl,
+  iconChoiceControl,
+  numberControl,
+  numberSelectControl,
+  selectControl,
+  switchControl,
+  textControl,
+} from "../controls";
+import { type Bindings, style } from "./binding";
+
+// Controls and bindings of the style blocks that many kinds of chart share.
+
+export function fontFamilyControl() {
+  return selectControl(
+    Object.fromEntries(fontFamilies.map((font) => [font, font])) as Record<
+      (typeof fontFamilies)[number],
+      string
+    >,
+  );
+}
+
+export function fontSizeControl() {
+  return numberSelectControl(fontSizes, (size) => `${size}px`);
+}
+
+export function borderWeightControl() {
+  return numberSelectControl(borderWeights, (weight) =>
+    weight === 0 ? "なし" : String(weight),
+  );
+}
+
+export function borderStyleControl() {
+  return selectControl<(typeof borderStyles)[number]>({
+    solid: "実線",
+    dashed: "破線",
+    dotted: "点線",
+    double: "二重線",
+  });
+}
+
+export function alignmentControl() {
+  return iconChoiceControl<(typeof alignments)[number]>({
+    left: "format_align_left",
+    center: "format_align_center",
+    right: "format_align_right",
+    auto: "text_analysis",
+  });
+}
+
+export const titleBindings: Bindings<z.infer<typeof titleSchema>> = {
+  show: style("chartTitleShowTitle", switchControl()),
+  text: style("chartTitleText", textControl()),
+  fontFamily: style("chartTitleFontFamily", fontFamilyControl()),
+  fontSize: style("chartTitleFontSize", fontSizeControl()),
+  fontColor: style("chartTitleColor", colorControl()),
+};
+
+export const backgroundBindings: Bindings<z.infer<typeof backgroundSchema>> = {
+  color: style("background", colorControl()),
+  opacity: style(
+    "opacity",
+    numberSelectControl(opacities, (opacity) => `${opacity}%`),
+  ),
+  borderColor: style("borderColor", colorControl()),
+  borderRadius: style("borderRadius", numberControl()),
+  borderWeight: style("borderWeight", borderWeightControl()),
+  borderStyle: style("borderStyle", borderStyleControl()),
+  shadow: style("boxShadow", switchControl()),
+};
+
+export const chartHeaderBindings: Bindings<z.infer<typeof chartHeaderSchema>> =
+  {
+    visibility: style(
+      "componentHeaderPosition",
+      selectControl<(typeof chartHeaderVisibilities)[number]>({
+        hidden: "表示しない",
+        always: "常に表示",
+        on_hover: "カーソルを合わせて表示",
+      }),
+    ),
+    fontColor: style("componentHeaderColor", colorControl()),
+  };

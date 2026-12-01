@@ -10,10 +10,20 @@ export function openOverlays(): HTMLElement[] {
 // would then act on that instead of the panel.
 export async function dismissOverlays(): Promise<void> {
   for (let attempt = 0; attempt < 3 && openOverlays().length > 0; attempt++) {
+    // The color picker keeps the keyboard and does not close on Escape: its
+    // first button cancels it.
+    document.querySelector<HTMLElement>("custom-color-picker button")?.click();
     pressEscape();
     await sleep(300);
   }
 }
 
-const overlaySelector =
-  ".cdk-overlay-pane, .mat-mdc-menu-panel, ng2-selector-dialog";
+const overlaySelector = [
+  ".mat-mdc-menu-panel",
+  "mat-option",
+  "ng2-selector-dialog",
+  "datasource-selector-dialog",
+  "color-dialog",
+  "custom-color-picker",
+  "md-dialog",
+].join(", ");

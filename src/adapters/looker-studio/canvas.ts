@@ -1,6 +1,6 @@
+import { gridSize } from "@/domain/grid";
 import type { Rect } from "@/domain/rect";
 import { dispatchMouse, elements, isVisible } from "./dom";
-import { openOverlays } from "./overlay";
 import { sleep, waitFor } from "./wait";
 
 // Draws a new chart on the canvas and answers the id the editor gave it. The
@@ -54,9 +54,10 @@ async function pickChartKind(menuLabel: string): Promise<void> {
   );
   addChart.click();
   const item = await waitFor(`chart kind ${menuLabel} in the menu`, () =>
-    openOverlays()
-      .flatMap((overlay) => elements(overlay, "[aria-label]"))
-      .find((element) => element.getAttribute("aria-label") === menuLabel),
+    elements(document, "preset-preview").find(
+      (element) =>
+        isVisible(element) && element.getAttribute("aria-label") === menuLabel,
+    ),
   );
   item.click();
 }
@@ -73,6 +74,7 @@ async function dragRect(rect: Rect): Promise<void> {
   if (canvas == null) {
     throw new Error("The report has no canvas");
   }
+  bringIntoView(canvas, rect);
   const box = canvas.getBoundingClientRect();
   // The canvas's style holds its width in the report's own pixels and its box
   // the width on screen, so their ratio is the zoom.
@@ -81,13 +83,13 @@ async function dragRect(rect: Rect): Promise<void> {
     x: box.x + x * zoom,
     y: box.y + y * zoom,
   });
-  // The start is rounded down to a whole pixel and the size up to the grid.
-  // Half a pixel in, and half a cell short, both land on the rect asked for
-  // whatever the zoom does to the fractions.
-  const start = toScreen(rect.x + 0.5, rect.y + 0.5);
+  // The editor snaps both corners to its grid (domain/layout.ts), so the drag
+  // only has to come nearer to the rect's corners than to any other grid
+  // point: it starts and ends a quarter of a cell inside them.
+  const start = toScreen(rect.x + inset, rect.y + inset);
   const end = toScreen(
-    rect.x + rect.width - halfCell,
-    rect.y + rect.height - halfCell,
+    rect.x + rect.width - inset,
+    rect.y + rect.height - inset,
   );
 
   dispatchMouse(region, "mousedown", start);
@@ -100,6 +102,27 @@ async function dragRect(rect: Rect): Promise<void> {
     await sleep(50);
   }
   dispatchMouse(region, "mouseup", end);
+}
+
+// A drag that leaves the part of the report on screen does not end where it
+// was aimed, so the report is scrolled until the rect is on screen.
+function bringIntoView(canvas: HTMLElement, rect: Rect): void {
+  const scroller = canvas.closest<HTMLElement>(scrollerSelector);
+  if (scroller == null) {
+    return;
+  }
+  const box = canvas.getBoundingClientRect();
+  const zoom = box.width / Number.parseFloat(canvas.style.width);
+  // Where the canvas starts in what the scroller scrolls.
+  const canvasTop =
+    box.top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  const top = canvasTop + rect.y * zoom;
+  const bottom = top + rect.height * zoom;
+  if (top < scroller.scrollTop) {
+    scroller.scrollTop = top;
+  } else if (bottom > scroller.scrollTop + scroller.clientHeight) {
+    scroller.scrollTop = bottom - scroller.clientHeight;
+  }
 }
 
 function componentIds(): string[] {
@@ -125,10 +148,10 @@ function isSelected(id: string): boolean {
 const addChartSelector = 'button[aria-label="グラフを追加"]';
 const drawingRegionSelector = ".add-by-drawing-region";
 const canvasSelector = ".reportArea";
+const scrollerSelector = ".mainBlock";
 const frameSelector = ".lego-component-repeat";
 const componentSelector = ".lego-component";
 const componentIdPattern = /\bcd-[a-z0-9]+\b/;
 
-// Half of the grid the editor snaps a size up to (domain/rect.ts).
-const halfCell = 25;
+const inset = gridSize / 4;
 const dragSteps = 6;

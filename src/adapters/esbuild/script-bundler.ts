@@ -21,7 +21,9 @@ export function createEsbuildScriptBundler(config: Config): ScriptBundler {
         // The editor's page is served as UTF-8, and the labels it is searched
         // for are easier to read in the output unescaped.
         charset: "utf8",
-        footer: { js: `${runtimeGlobal}.run(${JSON.stringify(plan)});` },
+        // `void`, so a console the script is pasted into prints nothing for
+        // the call, and a tool that evaluates it does not wait out the run.
+        footer: { js: `void ${runtimeGlobal}.run(${JSON.stringify(plan)});` },
       });
       const output = result.outputFiles[0];
       if (output == null) {

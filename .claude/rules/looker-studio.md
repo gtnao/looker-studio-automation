@@ -34,6 +34,10 @@ Looker Studio のエディタの DOM を操作して `Editor`(`src/ports/editor.
 
 - `catalog/` は、アプリの言葉(グラフの種類、フィールドの枠、設定の名前)から、エディタの言葉(メニューのラベル、欄のキー)への対応表。型を `Record<ChartKind, ...>` のように全域にして、定義に足したものの対応が無ければコンパイルが止まるようにする。
 
+## バンドル
+
+- ここのコードはエディタのページで動くスクリプトに入る。zod のスキーマを持つモジュール(`src/domain/chart/table.ts` など)からは型だけを import する(`import type`)。値として import すると、zod ごとスクリプトに入る。値で要る一覧は、スキーマを持たないモジュール(`src/domain/chart/choices.ts`)に置く。
+
 ## 実機での確かめ
 
 - 変更は、実機のエディタに流して確かめる。`pnpm dev build fixtures/<名前>.yaml -o <出力>` で作ったスクリプトをエディタのページで実行し、`lookerStudioAutomationReport` がすべて `ok` で、グラフの見た目も定義どおりであること。

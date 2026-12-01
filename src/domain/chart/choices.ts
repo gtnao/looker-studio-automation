@@ -1,0 +1,103 @@
+// The values the editor offers for the options that take one of a list. Kept
+// apart from the schemas: the script that runs in the editor reads these
+// lists, and must not carry the schema library with them.
+
+export const fontFamilies = [
+  "Arial",
+  "Boogaloo",
+  "Bubblegum Sans",
+  "Calibri",
+  "Cambria",
+  "Chewy",
+  "Comic Sans MS",
+  "Coming Soon",
+  "Cormorant Unicase",
+  "Corsiva",
+  "Courier New",
+  "Droid",
+  "Droid Sans",
+  "Eater",
+  "Georgia",
+  "Google Sans Flex",
+  "Great Vibes",
+  "Impact",
+  "Indie Flower",
+  "Lato",
+  "Lora",
+  "Montserrat",
+  "Oleo Script",
+  "Open Sans",
+  "Orbitron",
+  "Oswald",
+  "Permanent Marker",
+  "Quicksand",
+  "Raleway",
+  "Reenie Beanie",
+  "Roboto",
+  "Roboto Condensed",
+  "Syncopate",
+  "Tahoma",
+  "Times New Roman",
+  "Trebuchet",
+  "Ubuntu",
+  "Ubuntu Mono",
+  "Verdana",
+] as const;
+
+export const fontSizes = [
+  8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 30, 32, 36, 40, 44, 48, 60, 72, 84,
+  96,
+] as const;
+
+export const borderWeights = [0, 1, 2, 3, 4, 5] as const;
+
+export const borderStyles = ["solid", "dashed", "dotted", "double"] as const;
+
+export const opacities = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const;
+
+export const alignments = ["left", "center", "right", "auto"] as const;
+
+export const chartHeaderVisibilities = [
+  "hidden",
+  "always",
+  "on_hover",
+] as const;
+
+export const rowsPerPageChoices = [
+  1, 5, 10, 20, 25, 50, 100, 250, 500, 1000, 2500, 5000, 7500, 10000, 25000,
+  50000,
+] as const;
+
+export const tooltipPositions = [
+  "left",
+  "right",
+  "top",
+  "bottom",
+  "top_left",
+  "top_right",
+  "bottom_left",
+  "bottom_right",
+] as const;
+
+export const missingDataDisplays = [
+  "no_data",
+  "zero",
+  "dash",
+  "null",
+  "blank",
+] as const;
+
+export const metricColumnTypes = ["number", "heatmap", "bar"] as const;
+
+export const decimalPrecisions = [
+  "auto",
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+] as const;

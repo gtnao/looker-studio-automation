@@ -4,6 +4,7 @@ import { createFakeEditor } from "@/tests/fake-editor";
 import { applyPlan } from "./apply";
 
 const plan: Plan = {
+  report: [{ kind: "setOption", path: ["layout", "gridSize"], value: 50 }],
   pages: [
     {
       components: [
@@ -28,6 +29,12 @@ describe("applyPlan", () => {
     const result = await applyPlan({ deps: { editor }, input: { plan } });
 
     expect(result.report).toEqual({
+      report: [
+        {
+          step: { kind: "setOption", path: ["layout", "gridSize"], value: 50 },
+          outcome: { ok: true },
+        },
+      ],
       components: [
         {
           id: "sales",
@@ -60,6 +67,7 @@ describe("applyPlan", () => {
       result.report.components[0]?.steps.map((step) => step.outcome),
     ).toEqual([{ ok: false, message: "bindDataSource refused" }, { ok: true }]);
     expect(calls.map((call) => call.method)).toEqual([
+      "setReportOption",
       "addChart",
       "bindDataSource",
       "setFields",
@@ -71,15 +79,16 @@ describe("applyPlan", () => {
 
     const result = await applyPlan({ deps: { editor }, input: { plan } });
 
-    expect(result.report).toEqual({
-      components: [
-        {
-          id: "sales",
-          placed: { ok: false, message: "addChart refused" },
-          steps: [],
-        },
-      ],
-    });
-    expect(calls.map((call) => call.method)).toEqual(["addChart"]);
+    expect(result.report.components).toEqual([
+      {
+        id: "sales",
+        placed: { ok: false, message: "addChart refused" },
+        steps: [],
+      },
+    ]);
+    expect(calls.map((call) => call.method)).toEqual([
+      "setReportOption",
+      "addChart",
+    ]);
   });
 });

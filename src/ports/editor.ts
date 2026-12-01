@@ -1,10 +1,15 @@
 import type { ChartKind } from "@/domain/chart/kind";
+import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { FieldSlot } from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
 // The report editor, as the steps of a plan see it. A method answers ok only
 // after it has read the editor back and found the state it was asked for.
 export interface Editor {
+  setReportOption(args: {
+    path: OptionPath;
+    value: OptionValue;
+  }): Promise<EditorResult>;
   addChart(args: {
     chart: ChartKind;
     rect: Rect;
@@ -17,6 +22,11 @@ export interface Editor {
     component: ComponentHandle;
     slot: FieldSlot;
     fields: string[];
+  }): Promise<EditorResult>;
+  setOption(args: {
+    component: ComponentHandle;
+    path: OptionPath;
+    value: OptionValue;
   }): Promise<EditorResult>;
 }
 

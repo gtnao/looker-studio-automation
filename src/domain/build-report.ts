@@ -1,6 +1,9 @@
 import type { Step } from "./plan";
 
-export type BuildReport = { components: ComponentReport[] };
+export type BuildReport = {
+  report: StepReport[];
+  components: ComponentReport[];
+};
 
 export type ComponentReport = {
   id: string;
@@ -15,9 +18,11 @@ export type Outcome = { ok: true } | { ok: false; message: string };
 export function failureCount(report: BuildReport): number {
   return report.components.reduce(
     (count, component) =>
-      count +
-      (component.placed.ok ? 0 : 1) +
-      component.steps.filter((step) => !step.outcome.ok).length,
-    0,
+      count + (component.placed.ok ? 0 : 1) + failed(component.steps),
+    failed(report.report),
   );
+}
+
+function failed(steps: StepReport[]): number {
+  return steps.filter((step) => !step.outcome.ok).length;
 }

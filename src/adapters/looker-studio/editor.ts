@@ -1,12 +1,23 @@
+import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
 import { componentRect, drawChart, selectComponent } from "./canvas";
+import { type Binding, bindingAt } from "./catalog/binding";
 import { chartMenuLabels } from "./catalog/chart-menu";
 import { fieldSlotCells } from "./catalog/field-slots";
+import { optionBindings } from "./catalog/options";
+import { reportBindings } from "./catalog/report";
 import { chooseDataSource } from "./data-source";
 import { setFieldList } from "./fields";
 import { dismissOverlays } from "./overlay";
-import { openTab, type PanelTab } from "./panel";
+import {
+  cellNow,
+  findCell,
+  openTab,
+  type PanelTab,
+  showReportPanel,
+} from "./panel";
+import { waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
   return {
@@ -27,6 +38,22 @@ export function createLookerStudioEditor(): Editor {
       attempt(async () => {
         await focus(component, "setup");
         await setFieldList(fieldSlotCells[component.chart][slot], fields);
+        return {};
+      }),
+    setOption: ({ component, path, value }) =>
+      attempt(async () => {
+        const binding = bindingAt(optionBindings[component.chart], path);
+        await focus(component, binding.tab);
+        await applyBinding(binding, path, value);
+        return {};
+      }),
+    setReportOption: ({ path, value }) =>
+      attempt(async () => {
+        const binding = bindingAt(reportBindings, path);
+        await dismissOverlays();
+        await showReportPanel();
+        await openTab(binding.tab);
+        await applyBinding(binding, path, value);
         return {};
       }),
   };
@@ -54,6 +81,34 @@ async function focus(component: ComponentHandle, tab: PanelTab): Promise<void> {
   await openTab(tab);
 }
 
+async function applyBinding(
+  { cell, control }: Binding<OptionValue>,
+  path: OptionPath,
+  value: OptionValue,
+): Promise<void> {
+  // The editor redraws a field after it changes, so the value is read from
+  // the field as it is now, not from the element that was clicked.
+  const settled = () => {
+    const current = cellNow(cell);
+    return current != null && control.read(current) === value;
+  };
+  for (let attempt = 1; ; attempt++) {
+    if (!settled()) {
+      await control.set(await findCell(cell), value);
+    }
+    try {
+      await waitFor(`${path.join(".")} to read ${value}`, settled, settleWait);
+      return;
+    } catch (error) {
+      // A field can be redrawn under the click when the option before it
+      // changed what it offers, and the click is then lost.
+      if (attempt === attempts) {
+        throw error;
+      }
+    }
+  }
+}
+
 function expectRect(id: string, rect: Rect): void {
   const actual = componentRect(id);
   if (
@@ -67,3 +122,6 @@ function expectRect(id: string, rect: Rect): void {
     );
   }
 }
+
+const attempts = 3;
+const settleWait = 3000;

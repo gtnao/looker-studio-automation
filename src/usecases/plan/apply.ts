@@ -15,13 +15,18 @@ type Args = {
 type Result = UsecaseResult<never, { report: BuildReport }>;
 
 export async function applyPlan({ deps, input }: Args): Promise<Result> {
+  const report: StepReport[] = [];
+  for (const step of input.plan.report) {
+    const outcome = await deps.editor.setReportOption(step);
+    report.push({ step, outcome });
+  }
   const components: ComponentReport[] = [];
   for (const page of input.plan.pages) {
     for (const component of page.components) {
       components.push(await applyComponent(deps.editor, component));
     }
   }
-  return { ok: true, report: { components } };
+  return { ok: true, report: { report, components } };
 }
 
 async function applyComponent(
@@ -55,6 +60,12 @@ function applyStep(
         component,
         slot: step.slot,
         fields: step.fields,
+      });
+    case "setOption":
+      return editor.setOption({
+        component,
+        path: step.path,
+        value: step.value,
       });
   }
 }

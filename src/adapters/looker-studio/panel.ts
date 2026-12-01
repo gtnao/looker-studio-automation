@@ -1,10 +1,12 @@
 import { elements, isVisible } from "./dom";
 import { waitFor } from "./wait";
 
-export type PanelTab = "setup" | "style";
+// A chart's properties sit under setup and style, the report's under theme and
+// layout.
+export type PanelTab = "setup" | "style" | "theme" | "layout";
 
-// A chart's properties sit under two tabs, and only the open tab's fields are
-// in the document.
+// The panel shows two tabs, and only the open tab's fields are in the
+// document.
 export async function openTab(tab: PanelTab): Promise<void> {
   const button = await waitFor(`the ${tab} tab`, () => {
     const panel = propertyPanel();
@@ -23,16 +25,45 @@ export async function openTab(tab: PanelTab): Promise<void> {
 // A field of the open tab, by the key the editor itself gives it. The key does
 // not change with the language the editor is shown in, as labels do.
 export function findCell(key: string): Promise<HTMLElement> {
-  return waitFor(`the ${key} field`, () => {
-    const panel = propertyPanel();
-    return panel == null
-      ? null
-      : elements(panel, `[data-webdriver-cell-key="${key}"]`).find(isVisible);
-  });
+  return waitFor(`the ${key} field`, () => cellNow(key));
+}
+
+export function cellNow(key: string): HTMLElement | undefined {
+  const panel = propertyPanel();
+  return panel == null
+    ? undefined
+    : elements(panel, `[data-webdriver-cell-key="${key}"]`).find(isVisible);
+}
+
+// Shows the report's own properties in the panel, in place of a chart's.
+export async function showReportPanel(): Promise<void> {
+  if (reportPanelCells.some((key) => cellNow(key) != null)) {
+    return;
+  }
+  const button = document.querySelector<HTMLElement>(reportPanelButton);
+  if (button == null) {
+    throw new Error("The editor has no theme and layout button");
+  }
+  // The button also closes the panel, so it is clicked only when shut.
+  button.click();
+  await waitFor("the report's properties", () =>
+    reportPanelCells.some((key) => cellNow(key) != null),
+  );
 }
 
 function propertyPanel(): HTMLElement | undefined {
   return elements(document, "article.property-panel").find(isVisible);
 }
 
-const tabPositions: Record<PanelTab, number> = { setup: 0, style: 1 };
+const tabPositions: Record<PanelTab, number> = {
+  setup: 0,
+  style: 1,
+  theme: 0,
+  layout: 1,
+};
+
+const reportPanelButton = 'button[aria-label="テーマとレイアウト"]';
+
+// A field of each of the report's two tabs: one of them is on screen whenever
+// the panel shows the report.
+const reportPanelCells = ["theme", "snapMode"];
