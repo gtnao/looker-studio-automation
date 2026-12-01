@@ -8,11 +8,41 @@ export async function setFieldList(
   cellKey: string,
   fields: string[],
 ): Promise<void> {
+  // The editor can change the list under a field just added (it puts the
+  // levels of a date ahead of a second date), so the list is brought to the
+  // fields again until it holds them.
+  for (let pass = 1; ; pass++) {
+    await arrange(cellKey, fields);
+    const cell = await findCell(cellKey);
+    const arranged =
+      chips(cell).length === fields.length &&
+      fields.every((field, index) => holds(cell, index, field));
+    if (arranged) {
+      return;
+    }
+    if (pass === passes) {
+      throw new Error(
+        `The ${cellKey} list holds ${chips(cell).map(fieldName).join(", ")}`,
+      );
+    }
+  }
+}
+
+async function arrange(cellKey: string, fields: string[]): Promise<void> {
   // The editor redraws the list when the chart's data source or one of its
   // options has just changed, so the list is looked up again at every turn,
   // not held on to.
   const list = () => findCell(cellKey);
   for (const [index, field] of fields.entries()) {
+    // A field in the way of this one is dropped while the list has others:
+    // the field asked for may be among them further on. A list's only field
+    // is swapped, since a list may not be left empty.
+    while (
+      !holds(await list(), index, field) &&
+      chips(await list()).length > Math.max(index + 1, 1)
+    ) {
+      await removeField(await list(), index);
+    }
     if (holds(await list(), index, field)) {
       continue;
     }
@@ -22,9 +52,12 @@ export async function setFieldList(
     } else {
       await replaceField(chip, field);
     }
-    await waitFor(`${cellKey}[${index}] to become ${field}`, () => {
+    await waitFor(`${field} to be in the ${cellKey} list`, () => {
       const cell = cellNow(cellKey);
-      return cell != null && holds(cell, index, field);
+      return (
+        cell != null &&
+        chips(cell).some((_chip, position) => holds(cell, position, field))
+      );
     });
   }
   // A new chart comes with fields of its own, which may be more than asked for.
@@ -54,10 +87,14 @@ async function replaceField(chip: HTMLElement, field: string): Promise<void> {
 }
 
 export async function removeLastField(cell: HTMLElement): Promise<void> {
+  await removeField(cell, chips(cell).length - 1);
+}
+
+async function removeField(cell: HTMLElement, index: number): Promise<void> {
   const count = chips(cell).length;
-  const remove = chips(cell)
-    .at(-1)
-    ?.querySelector<HTMLElement>(".remove-chip-button");
+  const remove = chips(cell)[index]?.querySelector<HTMLElement>(
+    ".remove-chip-button",
+  );
   if (remove == null) {
     throw new Error("The field cannot be removed");
   }
@@ -132,3 +169,4 @@ function fieldName(chip: HTMLElement): string {
 const pickerAttempts = 3;
 const pickerWait = 2500;
 const addButtonWait = 4000;
+const passes = 3;

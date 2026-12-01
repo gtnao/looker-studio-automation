@@ -71,13 +71,13 @@ pages:
         type: percent_stacked_area
         rect: { x: 50, y: 500, width: 650, height: 350 }
         dataSource: lsa_orders
+        # No drill-down here: an area chart drills through dates, and of a date
+        # the editor makes levels of its own (year, year and month) and names
+        # them itself, so they cannot be asked for by field.
         dimension: Order Date
-        drillDownDimensions: [Order Date, Order Datetime]
         breakdownDimension: Channel
         metrics: [Sales]
         setup:
-          drillDown: true
-          defaultDrillDownLevel: Order Date
           metricSliders: true
           series:
             showAll: true

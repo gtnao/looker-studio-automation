@@ -91,13 +91,13 @@ pages:
         type: smoothed_time_series
         rect: { x: 50, y: 500, width: 650, height: 350 }
         dataSource: lsa_orders
+        # No drill-down here: a time series drills through dates, and of a date
+        # the editor makes levels of its own (year, year and month) and names
+        # them itself, so they cannot be asked for by field.
         dimension: Order Date
-        drillDownDimensions: [Order Date, Order Datetime]
         breakdownDimension: Channel
         metrics: [Sales]
         setup:
-          drillDown: true
-          defaultDrillDownLevel: Order Date
           metricSliders: true
         style:
           series:
