@@ -6,6 +6,8 @@ export type ReportOptions = { layout: Layout };
 
 export const reportBindings: Bindings<ReportOptions> = {
   layout: {
+    canvasWidth: layout("canvasWidth", numberControl()),
+    canvasHeight: layout("canvasHeight", numberControl()),
     snapTo: layout(
       "snapMode",
       radioControl({ smart_guides: "snap-guidelines", grid: "snap-grid" }),

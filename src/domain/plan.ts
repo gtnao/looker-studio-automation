@@ -33,7 +33,16 @@ export type FieldSlot = (
 
 export function planDashboard(dashboard: Dashboard): Plan {
   return {
-    report: optionSteps(["layout"], placementLayout),
+    // The canvas is sized before anything is placed on it.
+    report: optionSteps(["layout"], {
+      ...(dashboard.canvas == null
+        ? {}
+        : {
+            canvasWidth: dashboard.canvas.width,
+            canvasHeight: dashboard.canvas.height,
+          }),
+      ...placementLayout,
+    }),
     pages: dashboard.pages.map((page) => ({
       components: page.components.map(planComponent),
     })),

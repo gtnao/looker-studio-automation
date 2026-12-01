@@ -22,6 +22,8 @@ import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
 
+import { canvasSchema } from "./layout";
+
 export type Dashboard = z.infer<typeof dashboardSchema>;
 
 export type Page = z.infer<typeof pageSchema>;
@@ -56,5 +58,6 @@ const pageSchema = z.strictObject({
 });
 
 export const dashboardSchema = z.strictObject({
+  canvas: canvasSchema.optional(),
   pages: z.array(pageSchema).min(1),
 });

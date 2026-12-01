@@ -8,6 +8,8 @@ export const snapModes = ["smart_guides", "grid"] as const;
 
 // How the editor lays components out on the canvas.
 export const layoutSchema = options({
+  canvasWidth: z.int().min(gridSize).multipleOf(gridSize),
+  canvasHeight: z.int().min(gridSize).multipleOf(gridSize),
   snapTo: z.enum(snapModes),
   gridSize: z.int().min(1),
   gridPadding: z.int().min(0),
@@ -25,3 +27,10 @@ export const placementLayout = {
   gridOffsetX: 0,
   gridOffsetY: 0,
 } as const satisfies Layout;
+
+// The size of the canvas, where a definition names one. Left out, the canvas
+// keeps the size the report has.
+export const canvasSchema = z.strictObject({
+  width: z.int().min(gridSize).multipleOf(gridSize),
+  height: z.int().min(gridSize).multipleOf(gridSize),
+});

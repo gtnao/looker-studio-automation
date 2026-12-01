@@ -86,7 +86,7 @@ const names = new WeakMap<XMLHttpRequest, string>();
 
 // A request the editor makes in answer to a change starts within this long of
 // it, or of the request before it.
-const quietTime = 400;
+const quietTime = 100;
 
 // A chart's data can take long to come. Past this the step goes on, and what
 // it reads back tells whether the change took.
