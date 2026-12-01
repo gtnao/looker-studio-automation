@@ -23,6 +23,9 @@ export const chartFamilies = {
     "boxplot",
     "candlestick",
   ],
+  scatter: ["scatter", "bubble"],
+  bullet: ["bullet"],
+  gauge: ["gauge", "gauge_with_range"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

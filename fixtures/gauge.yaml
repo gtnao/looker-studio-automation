@@ -1,0 +1,93 @@
+# Every option a gauge or bullet chart takes, each set to something other than
+# what the editor gives a new chart.
+pages:
+  - components:
+      - id: revenue_gauge
+        type: gauge
+        rect: { x: 50, y: 50, width: 350, height: 300 }
+        dataSource: lsa_kpi_targets
+        metric: Revenue
+        optionalMetrics: [Revenue Target, NPS]
+        dateRangeDimension: Month
+        ranges: [20000000, 30000000, 40000000]
+        setup:
+          optionalMetrics: true
+          showTarget: true
+          target: 35000000
+        style:
+          title:
+            show: true
+            text: Revenue
+          compactNumbers: false
+          decimalPrecision: "0"
+          barColor: "#0f9d58"
+          rangeColor: "#999999"
+          axis:
+            show: true
+            min: 10000000
+            max: 45000000
+          missingData: zero
+          labels:
+            fontColor: "#0f9d58"
+            fontSize: 24
+            showMetricName: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # A gauge that starts with four ranges, cut down to two, with no axis and
+      # no value shown.
+      - id: nps_gauge
+        type: gauge_with_range
+        rect: { x: 450, y: 50, width: 350, height: 300 }
+        dataSource: lsa_kpi_targets
+        metric: NPS
+        ranges: [1000, 3000]
+        setup:
+          showTarget: false
+        style:
+          axis:
+            show: false
+          labels:
+            fontSize: auto
+            showMetricValue: false
+
+      - id: revenue_bullet
+        type: bullet
+        rect: { x: 50, y: 400, width: 500, height: 150 }
+        dataSource: lsa_kpi_targets
+        metric: Revenue
+        optionalMetrics: [Revenue Target]
+        dateRangeDimension: Month
+        setup:
+          optionalMetrics: true
+          ranges:
+            first: 20000000
+            second: 30000000
+            third: 40000000
+          target: 35000000
+        style:
+          title:
+            show: true
+            text: Revenue against target
+          barColor: "#1a73e8"
+          rangeColor: "#666666"
+          axis:
+            fontColor: "#434343"
+            fontFamily: Roboto
+            compactNumbers: false
+            decimalPrecision: "0"
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      - id: nps_bullet
+        type: bullet
+        rect: { x: 600, y: 400, width: 400, height: 150 }
+        dataSource: lsa_kpi_targets
+        metric: NPS
+        setup:
+          showTarget: false
+        style:
+          axis:
+            show: false

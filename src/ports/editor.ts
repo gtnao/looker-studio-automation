@@ -29,6 +29,12 @@ export interface Editor {
     target: SortTarget;
     sorts: Sort[];
   }): Promise<EditorResult>;
+  // Makes the chart's scale hold exactly these ranges, each named by where it
+  // ends.
+  setRanges(args: {
+    component: ComponentHandle;
+    ranges: number[];
+  }): Promise<EditorResult>;
   setOption(args: {
     component: ComponentHandle;
     path: OptionPath;

@@ -114,6 +114,7 @@ describe("fieldProperties", () => {
       "type",
       "rect",
       "dataSource",
+      "ranges",
       "setup",
       "style",
       ...fieldProperties.map((field) => field.property),

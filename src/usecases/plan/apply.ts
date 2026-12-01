@@ -67,6 +67,8 @@ function applyStep(
         target: step.target,
         sorts: step.sorts,
       });
+    case "setRanges":
+      return editor.setRanges({ component, ranges: step.ranges });
     case "setOption":
       return editor.setOption({
         component,

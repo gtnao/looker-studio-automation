@@ -176,3 +176,14 @@ export const textContrasts = ["none", "low", "medium", "high"] as const;
 export const axisSides = ["left", "right"] as const;
 
 export const dataLabelPositions = ["top", "bottom"] as const;
+
+export const bubbleOpacities = [
+  10, 20, 30, 40, 50, 60, 70, 80, 90, 100,
+] as const;
+
+export const scatterTrendlineTypes = [
+  "none",
+  "linear",
+  "exponential",
+  "polynomial",
+] as const;

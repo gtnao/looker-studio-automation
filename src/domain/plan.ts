@@ -23,6 +23,7 @@ export type Step =
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
   | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
+  | { kind: "setRanges"; ranges: number[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
 export type FieldSlot = (
@@ -51,6 +52,7 @@ function planComponent(component: Component): ComponentPlan {
       ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
       // Sorting follows the fields: a chart sorts by what it shows.
       ...sortSteps(component),
+      ...rangeSteps(component),
       ...optionSteps(["setup"], "setup" in component ? component.setup : null),
       // These fields appear once the option that calls for them is on.
       ...gatedFieldProperties.flatMap((property) =>
@@ -89,6 +91,12 @@ function sortSteps(component: Component): Step[] {
   });
 }
 
+function rangeSteps(component: Component): Step[] {
+  return "ranges" in component && component.ranges != null
+    ? [{ kind: "setRanges", ranges: component.ranges }]
+    : [];
+}
+
 // One step for each option the definition sets, in the order the schema
 // declares them (the order parsing leaves the keys in).
 function optionSteps(path: OptionPath, node: unknown): ReportStep[] {
@@ -122,6 +130,9 @@ export const fieldProperties = [
   { property: "breakdownDimension", slot: "breakdownDimension" },
   { property: "metrics", slot: "metric" },
   { property: "metric", slot: "metric" },
+  { property: "metricX", slot: "metricX" },
+  { property: "metricY", slot: "metricY" },
+  { property: "metricSize", slot: "metricSize" },
   { property: "sparklineDimension", slot: "sparklineDimension" },
   { property: "dateRangeDimension", slot: "dateRangeDimension" },
 ] as const;

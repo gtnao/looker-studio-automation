@@ -1,8 +1,11 @@
 import { z } from "zod";
 import { areaSchema } from "./chart/area";
 import { barSchema } from "./chart/bar";
+import { bulletSchema } from "./chart/bullet";
 import { comboSchema } from "./chart/combo";
+import { gaugeSchema } from "./chart/gauge";
 import { pieSchema } from "./chart/pie";
+import { scatterSchema } from "./chart/scatter";
 import {
   dimensionScorecardSchema,
   metricScorecardSchema,
@@ -25,6 +28,9 @@ export const componentSchema = z.discriminatedUnion("type", [
   areaSchema,
   pieSchema,
   comboSchema,
+  scatterSchema,
+  bulletSchema,
+  gaugeSchema,
 ]);
 
 const pageSchema = z.strictObject({

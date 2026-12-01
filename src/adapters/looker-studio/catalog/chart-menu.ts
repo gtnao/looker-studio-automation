@@ -28,4 +28,9 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   smoothed_line: "平滑線グラフ",
   boxplot: "箱ひげチャート",
   candlestick: "ローソク足チャート",
+  scatter: "散布図",
+  bubble: "バブルチャート",
+  bullet: "ブレットグラフ",
+  gauge: "ゲージ",
+  gauge_with_range: "範囲付きのゲージ",
 };

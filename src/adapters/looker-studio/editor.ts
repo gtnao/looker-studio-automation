@@ -18,6 +18,7 @@ import {
   type PanelTab,
   showReportPanel,
 } from "./panel";
+import { setRangeList } from "./ranges";
 import { setSorts } from "./sort";
 import { waitFor } from "./wait";
 
@@ -54,6 +55,12 @@ export function createLookerStudioEditor(): Editor {
         }
         await focus(component, "setup");
         await setSorts(layout, sorts);
+        return {};
+      }),
+    setRanges: ({ component, ranges }) =>
+      attempt(async () => {
+        await focus(component, "setup");
+        await setRangeList(ranges);
         return {};
       }),
     setOption: ({ component, path, value }) =>

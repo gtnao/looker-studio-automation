@@ -41,6 +41,23 @@ export const fieldSlotCells: Record<
   area: cartesianFields,
   pie: { ...cartesianFields, metric: "pieMetric" },
   combo: cartesianFields,
+  scatter: {
+    dimension: "actionConceptList",
+    metricX: "scatterMetricx",
+    metricY: "scatterMetricy",
+    metricSize: "scatterMetricSize",
+    dateRangeDimension: "dateRangeDimension",
+  },
+  bullet: {
+    metric: "bulletMetric",
+    optionalMetric: "actionMetricSelectorList",
+    dateRangeDimension: "dateRangeDimension",
+  },
+  gauge: {
+    metric: "metrics",
+    optionalMetric: "actionMetricSelectorList",
+    dateRangeDimension: "dateRangeDimension",
+  },
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -67,4 +84,7 @@ export const sortLayouts: Record<
   area: { primary: singleSort },
   pie: { primary: singleSort },
   combo: { primary: singleSort },
+  scatter: { primary: singleSort },
+  bullet: {},
+  gauge: {},
 };

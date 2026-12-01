@@ -1,0 +1,81 @@
+# Every option a scatter or bubble chart takes, each set to something other
+# than what the editor gives a new chart.
+pages:
+  - components:
+      - id: products
+        type: bubble
+        rect: { x: 50, y: 50, width: 600, height: 450 }
+        dataSource: lsa_orders
+        dimension: Product
+        drillDownDimensions: [Product, Category]
+        metricX: Sales
+        metricY: Profit
+        metricSize: Quantity
+        dateRangeDimension: Order Datetime
+        sort: { field: Sales, direction: ascending }
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Product
+          metricSliders: true
+          bubbles:
+            count: 40
+          interactions:
+            crossFilter: false
+            zoom: true
+        style:
+          title:
+            show: true
+            text: Products by sales and profit
+          showDataLabels: true
+          bubbleOpacity: 80
+          colorBy: Category
+          axes:
+            lineColor: "#666666"
+            reverseX: true
+          yAxis:
+            showTitle: false
+            labels:
+              fontSize: 10
+            showLine: false
+            logScale: true
+          xAxis:
+            showTitle: false
+            labelRotation: 30
+            min: 0
+            max: 400000
+            tickInterval: 100000
+          grid:
+            background: "#fafafa"
+            showXLines: false
+            yLineStyle: dashed
+          legend:
+            position: bottom
+            alignment: center
+          zoomBy: scroll
+          zoomXAxisOnly: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # One color for every bubble, which is when a chart can draw a trend
+      # line. Here also: every bubble drawn, and a log X axis.
+      - id: cities
+        type: scatter
+        rect: { x: 700, y: 50, width: 450, height: 450 }
+        dataSource: lsa_orders
+        dimension: City
+        metricX: Quantity
+        metricY: Sales
+        setup:
+          bubbles:
+            showAll: true
+        style:
+          colorBy: none
+          bubbleColor: "#e64a19"
+          trendline: polynomial
+          axes:
+            show: false
+          xAxis:
+            logScale: true
+          legend:
+            show: false
