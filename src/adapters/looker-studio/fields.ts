@@ -37,8 +37,7 @@ export async function addField(
   if (add == null) {
     throw new Error("The field list takes no more fields");
   }
-  add.click();
-  await pickField(field);
+  await pickField(add, field);
 }
 
 async function replaceField(chip: HTMLElement, field: string): Promise<void> {
@@ -46,8 +45,7 @@ async function replaceField(chip: HTMLElement, field: string): Promise<void> {
   if (name == null) {
     throw new Error("The field cannot be replaced");
   }
-  name.click();
-  await pickField(field);
+  await pickField(name, field);
 }
 
 export async function removeLastField(cell: HTMLElement): Promise<void> {
@@ -64,10 +62,8 @@ export async function removeLastField(cell: HTMLElement): Promise<void> {
   });
 }
 
-async function pickField(field: string): Promise<void> {
-  const picker = await waitFor("the field picker", () =>
-    document.querySelector<HTMLElement>("ng2-selector-dialog"),
-  );
+async function pickField(opener: HTMLElement, field: string): Promise<void> {
+  const picker = await openPicker(opener);
   // The picker draws only the fields scrolled into view, so the field is
   // searched for.
   const search = picker.querySelector<HTMLInputElement>("input");
@@ -82,6 +78,25 @@ async function pickField(field: string): Promise<void> {
   await waitFor("the field picker to close", () => {
     return document.querySelector("ng2-selector-dialog") == null;
   });
+}
+
+// A list that has only just appeared (an option was switched on) can take its
+// first click without opening the picker, so the click is repeated.
+async function openPicker(opener: HTMLElement): Promise<HTMLElement> {
+  for (let attempt = 1; ; attempt++) {
+    opener.click();
+    try {
+      return await waitFor(
+        "the field picker",
+        () => document.querySelector<HTMLElement>("ng2-selector-dialog"),
+        pickerWait,
+      );
+    } catch (error) {
+      if (attempt === pickerAttempts) {
+        throw error;
+      }
+    }
+  }
 }
 
 // Where a slot takes a field as another type than its own (a date and time
@@ -104,3 +119,6 @@ function fieldName(chip: HTMLElement): string {
   const name = chip.querySelector(".display-name");
   return name == null ? "" : textOf(name);
 }
+
+const pickerAttempts = 3;
+const pickerWait = 2500;

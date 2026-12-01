@@ -14,4 +14,10 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   bar: "棒グラフ",
   stacked_bar: "積み上げ横棒グラフ",
   percent_stacked_bar: "100% 積み上げ横棒グラフ",
+  time_series: "時系列グラフ",
+  sparkline: "スパークライン グラフ",
+  smoothed_time_series: "平滑時系列グラフ",
+  stacked_area: "積み上げ面グラフ",
+  percent_stacked_area: "100% 積み上げ面グラフ",
+  area: "面グラフ",
 };

@@ -149,3 +149,22 @@ export const gridLineStyles = [
 export const legendPositions = ["right", "bottom", "top"] as const;
 
 export const zoomActions = ["drag", "scroll"] as const;
+
+export const seriesTypes = ["line", "bars"] as const;
+
+export const lineWeights = [0, 1, 2, 3, 4, 5] as const;
+
+export const trendlineTypes = [
+  "none",
+  "linear",
+  "exponential",
+  "polynomial",
+  "moving_average",
+] as const;
+
+export const xAxisRanges = ["auto", "date_range", "data"] as const;
+
+export const areaColorings = ["position", "dimension_value"] as const;
+
+// What a line does where its data has a gap.
+export const missingDataLines = ["zero", "break", "interpolate"] as const;

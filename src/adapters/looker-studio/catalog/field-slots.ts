@@ -8,6 +8,14 @@ const singleSort: SortLayout = {
   direction: "sortDir",
 };
 
+const cartesianFields: Partial<Record<FieldSlot, string>> = {
+  dimension: "actionConceptList",
+  breakdownDimension: "breakdownDimension",
+  metric: "metrics",
+  optionalMetric: "actionMetricSelectorList",
+  dateRangeDimension: "dateRangeDimension",
+};
+
 // The key of the setup field that holds each slot's fields, for the slots a
 // family of charts has.
 export const fieldSlotCells: Record<
@@ -28,13 +36,9 @@ export const fieldSlotCells: Record<
     comparisonMetric: "targetMetric",
     dateRangeDimension: "dateRangeDimension",
   },
-  bar: {
-    dimension: "actionConceptList",
-    breakdownDimension: "breakdownDimension",
-    metric: "metrics",
-    optionalMetric: "actionMetricSelectorList",
-    dateRangeDimension: "dateRangeDimension",
-  },
+  bar: cartesianFields,
+  time_series: cartesianFields,
+  area: cartesianFields,
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -57,4 +61,6 @@ export const sortLayouts: Record<
       direction: "secondarySortDir",
     },
   },
+  time_series: {},
+  area: { primary: singleSort },
 };

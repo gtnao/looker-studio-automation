@@ -6,7 +6,10 @@ import {
   fontSizes,
   gridLineStyles,
   legendPositions,
+  lineWeights,
+  seriesTypes,
   textAlignments,
+  trendlineTypes,
 } from "./choices";
 import { choice, options } from "./options";
 import { colorSchema, fontFamilySchema } from "./style";
@@ -87,4 +90,36 @@ export const dataLabelsSchema = options({
   bold: z.boolean(),
   italic: z.boolean(),
   backgroundColor: colorSchema,
+});
+
+// The options of one series: the line or the bars one metric is drawn as.
+// Within the group, an option that makes others appear comes before them.
+export const seriesSchema = options({
+  type: z.enum(seriesTypes),
+  color: colorSchema,
+  lineWeight: z.union([z.literal("auto"), choice(lineWeights)]),
+  lineStyle: z.enum(gridLineStyles),
+  gradient: z.boolean(),
+  cumulative: z.boolean(),
+  showPoints: z.boolean(),
+  stepped: z.boolean(),
+  dataLabels: options({
+    show: z.boolean(),
+    compactNumbers: z.boolean(),
+    decimalPrecision: z.enum(decimalPrecisions),
+    fontFamily: fontFamilySchema,
+    fontSize: automaticFontSize,
+    fontColor: colorSchema,
+    bold: z.boolean(),
+    italic: z.boolean(),
+    backgroundColor: colorSchema,
+  }),
+  trendline: options({
+    type: z.enum(trendlineTypes),
+    weight: choice(lineWeights),
+    style: z.enum(gridLineStyles),
+    color: colorSchema,
+    // The number of points a moving average takes in.
+    period: z.int().min(2),
+  }),
 });

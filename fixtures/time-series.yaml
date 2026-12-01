@@ -1,0 +1,123 @@
+# Every option a time series chart takes, each set to something other than
+# what the editor gives a new chart.
+pages:
+  - components:
+      - id: traffic
+        type: time_series
+        rect: { x: 50, y: 50, width: 650, height: 400 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Sessions, Revenue]
+        optionalMetrics: [Users, Conversions]
+        dateRangeDimension: Date
+        setup:
+          optionalMetrics: true
+          interactions:
+            crossFilter: false
+            zoom: true
+        style:
+          title:
+            show: true
+            text: Sessions and revenue
+          series:
+            - color: "#0f9d58"
+              lineWeight: 3
+              lineStyle: dashed
+              gradient: false
+              cumulative: true
+              showPoints: true
+              stepped: true
+              dataLabels:
+                show: true
+                compactNumbers: false
+                decimalPrecision: "0"
+                fontFamily: Roboto
+                fontSize: 9
+                fontColor: "#0f9d58"
+                bold: true
+                italic: true
+                backgroundColor: "#ffffff"
+              trendline:
+                type: linear
+                weight: 1
+                style: dotted
+                color: "#b71c1c"
+            - type: bars
+              color: "#f9ab00"
+              trendline:
+                type: moving_average
+                period: 7
+          missingData: interpolate
+          axes:
+            lineColor: "#666666"
+            xRange: data
+          yAxis:
+            showTitle: true
+            title:
+              fontFamily: Georgia
+              fontSize: 13
+              fontColor: "#1a73e8"
+            labels:
+              fontSize: 10
+              fontColor: "#666666"
+            showLine: true
+          xAxis:
+            showTitle: true
+            labels:
+              fontSize: 10
+            labelRotation: 45
+            tickInterval: 2
+          grid:
+            background: "#fafafa"
+            showXLines: true
+            xLineStyle: dotted
+            xLineColor: "#d9d9d9"
+            yLineStyle: dashed
+          legend:
+            position: bottom
+            alignment: center
+            maxLines: 1
+            fontSize: 11
+          zoomBy: scroll
+          zoomXAxisOnly: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # One line for each value of a breakdown dimension, drawn smooth, with
+      # the options that go with drilling down.
+      # The levels a time series drills through are dates.
+      - id: sales_by_channel
+        type: smoothed_time_series
+        rect: { x: 50, y: 500, width: 650, height: 350 }
+        dataSource: lsa_orders
+        dimension: Order Date
+        drillDownDimensions: [Order Date, Order Datetime]
+        breakdownDimension: Channel
+        metrics: [Sales]
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Order Date
+          metricSliders: true
+        style:
+          series:
+            - lineWeight: auto
+          missingData: break
+          smooth: false
+          axes:
+            show: false
+            xRange: date_range
+          legend:
+            show: false
+
+      - id: revenue_spark
+        type: sparkline
+        rect: { x: 750, y: 50, width: 400, height: 150 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Revenue]
+        style:
+          series:
+            - color: "#e64a19"
+              lineWeight: 2
+          smooth: true

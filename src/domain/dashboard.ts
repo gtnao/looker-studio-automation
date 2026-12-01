@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { areaSchema } from "./chart/area";
 import { barSchema } from "./chart/bar";
 import {
   dimensionScorecardSchema,
   metricScorecardSchema,
 } from "./chart/scorecard";
 import { tableSchema } from "./chart/table";
+import { timeSeriesSchema } from "./chart/time-series";
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
 
@@ -17,6 +19,8 @@ export const componentSchema = z.discriminatedUnion("type", [
   metricScorecardSchema,
   dimensionScorecardSchema,
   barSchema,
+  timeSeriesSchema,
+  areaSchema,
 ]);
 
 const pageSchema = z.strictObject({

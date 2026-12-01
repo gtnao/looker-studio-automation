@@ -1,0 +1,101 @@
+# Every option an area chart takes, each set to something other than what the
+# editor gives a new chart.
+pages:
+  - components:
+      - id: sessions_by_channel
+        type: stacked_area
+        rect: { x: 50, y: 50, width: 650, height: 400 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        breakdownDimension: Channel
+        metrics: [Sessions]
+        optionalMetrics: [Users, Revenue]
+        dateRangeDimension: Date
+        sort: { field: Channel, direction: ascending }
+        setup:
+          optionalMetrics: true
+          series:
+            from: bottom
+            count: 3
+          interactions:
+            crossFilter: false
+            zoom: true
+        style:
+          title:
+            show: true
+            text: Sessions by channel
+          cumulative: true
+          showPoints: true
+          dataLabels:
+            show: true
+            compactNumbers: false
+            decimalPrecision: "0"
+            fontFamily: Roboto
+            fontSize: 9
+            fontColor: "#434343"
+            bold: true
+            italic: true
+            backgroundColor: "#ffffff"
+          coloring:
+            by: position
+            othersColor: "#999999"
+          axes:
+            lineColor: "#666666"
+            reverseX: true
+            xRange: data
+          yAxis:
+            showTitle: true
+            labels:
+              fontSize: 10
+            showLine: true
+            min: 0
+          xAxis:
+            showTitle: true
+            labelRotation: 45
+            tickInterval: 3
+          grid:
+            background: "#fafafa"
+            showXLines: true
+            xLineStyle: dotted
+          legend:
+            position: right
+            fontSize: 10
+          zoomBy: scroll
+          zoomXAxisOnly: false
+          background:
+            borderColor: "#cccccc"
+            borderWeight: 1
+
+      # Every series of a breakdown, drilled down, as shares of the whole.
+      - id: sales_share
+        type: percent_stacked_area
+        rect: { x: 50, y: 500, width: 650, height: 350 }
+        dataSource: lsa_orders
+        dimension: Order Date
+        drillDownDimensions: [Order Date, Order Datetime]
+        breakdownDimension: Channel
+        metrics: [Sales]
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Order Date
+          metricSliders: true
+          series:
+            showAll: true
+            groupOthers: false
+        style:
+          coloring:
+            by: dimension_value
+          axes:
+            show: false
+          legend:
+            show: false
+
+      - id: users
+        type: area
+        rect: { x: 750, y: 50, width: 400, height: 300 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Users]
+        style:
+          yAxis:
+            logScale: true

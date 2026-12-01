@@ -12,6 +12,8 @@ export const chartFamilies = {
     "stacked_bar",
     "percent_stacked_bar",
   ],
+  time_series: ["time_series", "sparkline", "smoothed_time_series"],
+  area: ["stacked_area", "percent_stacked_area", "area"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

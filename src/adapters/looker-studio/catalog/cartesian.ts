@@ -5,6 +5,7 @@ import type {
   dataLabelsSchema,
   gridSchema,
   legendSchema,
+  seriesSchema,
   xAxisSchema,
   yAxisSchema,
 } from "@/domain/chart/cartesian";
@@ -14,13 +15,20 @@ import {
   fontSizes,
   type gridLineStyles,
   type legendPositions,
+  lineWeights,
+  type seriesTypes,
   type textAlignments,
+  type trendlineTypes,
+  type xAxisRanges,
+  type zoomActions,
 } from "@/domain/chart/choices";
 import {
   colorControl,
   numberControl,
   numberOrAutoSelectControl,
+  numberSelectControl,
   pressControl,
+  radioControl,
   selectControl,
   switchControl,
 } from "../controls";
@@ -63,10 +71,10 @@ export const gridBindings: Bindings<z.infer<typeof gridSchema>> = {
   background: style("chartbg", colorControl()),
   borderColor: style("chartb", colorControl()),
   showXLines: style("showHGridLine", switchControl()),
-  xLineStyle: style("hGridLineStyle", gridLineStyleControl()),
+  xLineStyle: style("hGridLineStyle", lineStyleControl()),
   xLineColor: style("hGridLineColor", colorControl()),
   showYLines: style("showLeftVGridLine", switchControl()),
-  yLineStyle: style("leftVGridLineStyle", gridLineStyleControl()),
+  yLineStyle: style("leftVGridLineStyle", lineStyleControl()),
   yLineColor: style("leftVGridLineColor", colorControl()),
 };
 
@@ -127,6 +135,81 @@ export const dataLabelsBindings: Bindings<z.infer<typeof dataLabelsSchema>> = {
   backgroundColor: style("labelsBackgroundColor", colorControl()),
 };
 
+// The bindings of the series at a position, counted from 1: the editor ends
+// each of a series's keys with its position.
+export function seriesBindings(
+  position: number,
+): Bindings<z.infer<typeof seriesSchema>> {
+  const key = (name: string) => `series${name}${position}`;
+  return {
+    type: style(
+      key("Type"),
+      radioControl<(typeof seriesTypes)[number]>({
+        line: "line",
+        bars: "bars",
+      }),
+    ),
+    color: style(key("Color"), colorControl()),
+    lineWeight: style(
+      key("LineWeight"),
+      numberOrAutoSelectControl(lineWeights, lineWeightLabel, "自動"),
+    ),
+    lineStyle: style(key("LineStyle"), lineStyleControl()),
+    gradient: style(key("LineGradient"), switchControl()),
+    cumulative: style(key("Cumulative"), switchControl()),
+    showPoints: style(key("ShowPoints"), switchControl()),
+    stepped: style(key("Stepped"), switchControl()),
+    dataLabels: {
+      show: style(key("ShowDataLabel"), switchControl()),
+      compactNumbers: style(key("CompactNumbers"), switchControl()),
+      decimalPrecision: style(
+        key("DecimalPrecision"),
+        decimalPrecisionControl(),
+      ),
+      fontFamily: style(key("LabelsFontFamily"), fontFamilyControl()),
+      fontSize: style(
+        key("LabelsFontSize"),
+        numberOrAutoSelectControl(fontSizes, pixels, "（自動）"),
+      ),
+      fontColor: style(key("LabelsFontColor"), colorControl()),
+      bold: style(key("LabelsBoldFormatting"), pressControl()),
+      italic: style(key("LabelsItalicFormatting"), pressControl()),
+      backgroundColor: style(key("LabelsBackgroundColor"), colorControl()),
+    },
+    trendline: {
+      type: style(
+        key("TrendlineType"),
+        selectControl<(typeof trendlineTypes)[number]>({
+          none: "なし",
+          linear: "線形",
+          exponential: "指数",
+          polynomial: "多項式",
+          moving_average: "移動平均",
+        }),
+      ),
+      weight: style(
+        key("TrendlineWeight"),
+        numberSelectControl(lineWeights, lineWeightLabel),
+      ),
+      style: style(key("TrendlineStyle"), lineStyleControl()),
+      color: style(key("TrendlineColor"), colorControl()),
+      period: style(key("TrendlineWindowSize"), numberControl()),
+    },
+  };
+}
+
+export function xAxisRangeControl() {
+  return selectControl<(typeof xAxisRanges)[number]>({
+    auto: "（自動）",
+    date_range: "期間による範囲",
+    data: "データによる範囲",
+  });
+}
+
+export function zoomActionControl() {
+  return radioControl<(typeof zoomActions)[number]>({ drag: "1", scroll: "2" });
+}
+
 // The fields of an axis's title or labels share a key, with what each one
 // sets after it.
 function axisTextBindings(
@@ -141,7 +224,7 @@ function axisTextBindings(
   };
 }
 
-function gridLineStyleControl() {
+function lineStyleControl() {
   return selectControl<(typeof gridLineStyles)[number]>({
     dashed: "破線",
     dotted: "点線",
@@ -151,6 +234,10 @@ function gridLineStyleControl() {
     long_dash: "長い破線",
     long_dash_dot: "長い一点鎖線",
   });
+}
+
+function lineWeightLabel(weight: number): string {
+  return weight === 0 ? "なし" : String(weight);
 }
 
 function pixels(value: number): string {

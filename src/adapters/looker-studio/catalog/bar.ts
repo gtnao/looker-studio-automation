@@ -3,7 +3,6 @@ import {
   type barColorings,
   type rowEnds,
   seriesCounts,
-  type zoomActions,
 } from "@/domain/chart/choices";
 import {
   colorControl,
@@ -23,6 +22,7 @@ import {
   leftYAxisBindings,
   legendBindings,
   xAxisBindings,
+  zoomActionControl,
 } from "./cartesian";
 import {
   backgroundBindings,
@@ -87,10 +87,7 @@ export const barBindings: Bindings<BarOptions> = {
     xAxis: xAxisBindings,
     grid: gridBindings,
     legend: legendBindings,
-    zoomBy: style(
-      "zoomActionType",
-      radioControl<(typeof zoomActions)[number]>({ drag: "1", scroll: "2" }),
-    ),
+    zoomBy: style("zoomActionType", zoomActionControl()),
     background: backgroundBindings,
     chartHeader: chartHeaderBindings,
   },
