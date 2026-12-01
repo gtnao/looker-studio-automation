@@ -151,6 +151,37 @@ describe("planDashboard, for a chart that names filters", () => {
   });
 });
 
+describe("planDashboard, for a chart with dates of its own", () => {
+  it("sets the comparison after the range it is relative to", () => {
+    const plan = planDashboard({
+      pages: [
+        {
+          components: [
+            {
+              id: "sales",
+              type: "table",
+              rect: { x: 50, y: 50, width: 500, height: 300 },
+              dataSource: "orders",
+              dimensions: ["Category"],
+              metrics: ["Sales"],
+              comparisonDateRange: { preset: "previous_year" },
+              dateRange: { from: "2024-01-01", to: "2024-12-31" },
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(plan.pages[0]?.components[0]?.steps.slice(3)).toEqual([
+      {
+        kind: "setDateRange",
+        range: { from: "2024-01-01", to: "2024-12-31" },
+      },
+      { kind: "setComparisonDateRange", range: { preset: "previous_year" } },
+    ]);
+  });
+});
+
 describe("dashboardSchema", () => {
   const table = {
     id: "sales",
@@ -248,6 +279,8 @@ describe("fieldProperties", () => {
       "rect",
       "dataSource",
       "filters",
+      "dateRange",
+      "comparisonDateRange",
       "ranges",
       "setup",
       "style",

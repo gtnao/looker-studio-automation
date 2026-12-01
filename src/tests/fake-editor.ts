@@ -28,6 +28,9 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
     setFields: (args) => answer("setFields", args, {}),
     setSort: (args) => answer("setSort", args, {}),
     setFilters: (args) => answer("setFilters", args, {}),
+    setDateRange: (args) => answer("setDateRange", args, {}),
+    setComparisonDateRange: (args) =>
+      answer("setComparisonDateRange", args, {}),
     setRanges: (args) => answer("setRanges", args, {}),
     setOption: (args) => answer("setOption", args, {}),
     checkDrawn: (args) => answer("checkDrawn", args, {}),

@@ -2,6 +2,7 @@ import type { ChartKind } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
 import type { Component, Dashboard } from "./dashboard";
+import type { ComparisonDateRange, DateRange } from "./date-range";
 import { type Filter, type FilterExpression, filterRows } from "./filter";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
@@ -25,6 +26,8 @@ export type Step =
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
   | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
   | { kind: "setFilters"; filters: PlannedFilter[] }
+  | { kind: "setDateRange"; range: DateRange }
+  | { kind: "setComparisonDateRange"; range: ComparisonDateRange }
   | { kind: "setRanges"; ranges: number[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
@@ -68,6 +71,7 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       { kind: "bindDataSource", dataSource: component.dataSource },
       ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
       ...filterSteps(component, filters),
+      ...dateRangeSteps(component),
       // Sorting follows the fields: a chart sorts by what it shows.
       ...sortSteps(component),
       ...rangeSteps(component),
@@ -142,6 +146,24 @@ function filterSteps(component: Component, filters: Filter[]): Step[] {
     return { name, rows: filterRows(filter) };
   });
   return [{ kind: "setFilters", filters: used }];
+}
+
+// The comparison follows the range it is relative to.
+function dateRangeSteps(component: Component): Step[] {
+  const steps: Step[] = [];
+  if (component.dateRange != null) {
+    steps.push({ kind: "setDateRange", range: component.dateRange });
+  }
+  if (
+    "comparisonDateRange" in component &&
+    component.comparisonDateRange != null
+  ) {
+    steps.push({
+      kind: "setComparisonDateRange",
+      range: component.comparisonDateRange,
+    });
+  }
+  return steps;
 }
 
 function rangeSteps(component: Component): Step[] {

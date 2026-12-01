@@ -18,6 +18,7 @@ import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
 import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
 import { chooseDataSource } from "./data-source";
+import { setComparisonDateRange, setDateRange } from "./date-range";
 import { setFieldList } from "./fields";
 import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
@@ -67,6 +68,9 @@ export function createLookerStudioEditor(): Editor {
     addChart: ({ chart, rect }) =>
       attempt(chart, async () => {
         await dismissOverlays();
+        // The chart before this one is left to finish redrawing: the editor
+        // drops out of drawing a new chart when another redraws under it.
+        await requests.idle();
         const id = await drawChart({ menuLabel: chartMenuLabels[chart], rect });
         expectRect(id, rect);
         return { component: { id, chart } };
@@ -103,6 +107,18 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "setup");
         await setFilterList(filters);
+        return {};
+      }),
+    setDateRange: ({ component, range }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "setup");
+        await setDateRange(range);
+        return {};
+      }),
+    setComparisonDateRange: ({ component, range }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "setup");
+        await setComparisonDateRange(range);
         return {};
       }),
     setRanges: ({ component, ranges }) =>

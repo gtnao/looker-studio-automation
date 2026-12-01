@@ -46,6 +46,7 @@ const overlaySelector = [
   "mat-option",
   "ng2-selector-dialog",
   "datasource-selector-dialog",
+  "ng2-date-picker-dialog",
   "color-dialog",
   "custom-color-picker",
   "md-dialog",

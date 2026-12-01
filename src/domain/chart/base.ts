@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateRangeSchema } from "../date-range";
 import { rectSchema } from "../rect";
 
 export const componentBaseSchema = z.strictObject({
@@ -6,4 +7,5 @@ export const componentBaseSchema = z.strictObject({
   rect: rectSchema,
   // The names of the report's filters this component's data passes through.
   filters: z.array(z.string().min(1)).min(1).optional(),
+  dateRange: dateRangeSchema.optional(),
 });

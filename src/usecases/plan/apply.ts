@@ -88,6 +88,10 @@ function applyStep(
       });
     case "setFilters":
       return editor.setFilters({ component, filters: step.filters });
+    case "setDateRange":
+      return editor.setDateRange({ component, range: step.range });
+    case "setComparisonDateRange":
+      return editor.setComparisonDateRange({ component, range: step.range });
     case "setRanges":
       return editor.setRanges({ component, ranges: step.ranges });
     case "setOption":

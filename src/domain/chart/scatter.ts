@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { comparisonDateRangeSchema } from "../date-range";
 import { componentBaseSchema } from "./base";
 import {
   axesSchema,
@@ -73,6 +74,7 @@ export const scatterSchema = componentBaseSchema.extend({
   metricY: z.string().min(1),
   metricSize: z.string().min(1).optional(),
   dateRangeDimension: z.string().min(1).optional(),
+  comparisonDateRange: comparisonDateRangeSchema.optional(),
   sort: sortSchema.optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),

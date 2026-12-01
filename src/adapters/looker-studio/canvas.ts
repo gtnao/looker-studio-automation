@@ -10,13 +10,23 @@ export async function drawChart(args: {
   rect: Rect;
 }): Promise<string> {
   const before = new Set(componentIds());
-  await pickChartKind(args.menuLabel);
-  await dragRect(args.rect);
-  const id = await waitFor("the new chart", () =>
-    componentIds().find((candidate) => !before.has(candidate)),
-  );
-  await waitFor(`chart ${id} to be selected`, () => isSelected(id));
-  return id;
+  const added = () =>
+    componentIds().find((candidate) => !before.has(candidate));
+  // The editor drops out of drawing when the chart before this one redraws
+  // under it, and the drag then draws nothing: the chart is drawn again.
+  for (let attempt = 1; ; attempt++) {
+    await pickChartKind(args.menuLabel);
+    await dragRect(args.rect);
+    try {
+      const id = await waitFor("the new chart", added, newChartWait);
+      await waitFor(`chart ${id} to be selected`, () => isSelected(id));
+      return id;
+    } catch (error) {
+      if (attempt === drawAttempts) {
+        throw error;
+      }
+    }
+  }
 }
 
 export async function selectComponent(id: string): Promise<void> {
@@ -191,3 +201,6 @@ const componentIdPattern = /\bcd-[a-z0-9]+\b/;
 
 const inset = gridSize / 4;
 const dragSteps = 6;
+
+const drawAttempts = 3;
+const newChartWait = 5000;

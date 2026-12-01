@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { comparisonDateRangeSchema } from "../date-range";
 import { componentBaseSchema } from "./base";
 import {
   decimalPrecisions,
@@ -55,6 +56,7 @@ export const gaugeSchema = componentBaseSchema.extend({
   optionalMetrics: z.array(z.string().min(1)).min(1).optional(),
   dateRangeDimension: z.string().min(1).optional(),
   // Where each range of the gauge's scale ends, the lowest first.
+  comparisonDateRange: comparisonDateRangeSchema.optional(),
   ranges: z.array(z.number()).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),

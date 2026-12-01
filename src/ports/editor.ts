@@ -1,6 +1,7 @@
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
+import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
 import type { FieldSlot, PlannedFilter } from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
@@ -34,6 +35,16 @@ export interface Editor {
   setFilters(args: {
     component: ComponentHandle;
     filters: PlannedFilter[];
+  }): Promise<EditorResult>;
+  // Makes the chart show these dates, whatever dates the report shows.
+  setDateRange(args: {
+    component: ComponentHandle;
+    range: DateRange;
+  }): Promise<EditorResult>;
+  // Makes the chart compare its dates against these.
+  setComparisonDateRange(args: {
+    component: ComponentHandle;
+    range: ComparisonDateRange;
   }): Promise<EditorResult>;
   // Makes the chart's scale hold exactly these ranges, each named by where it
   // ends.

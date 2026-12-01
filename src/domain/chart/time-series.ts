@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { comparisonDateRangeSchema } from "../date-range";
 import { componentBaseSchema } from "./base";
 import {
   axesSchema,
@@ -62,6 +63,7 @@ export const timeSeriesSchema = componentBaseSchema.extend({
   // setup.optionalMetrics is on.
   optionalMetrics: z.array(z.string().min(1)).min(1).optional(),
   dateRangeDimension: z.string().min(1).optional(),
+  comparisonDateRange: comparisonDateRangeSchema.optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });
