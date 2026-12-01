@@ -77,6 +77,7 @@ export type FieldSlot = (
 export function planDashboard(dashboard: Dashboard): Plan {
   return {
     report: [
+      ...optionSteps(["theme"], { preset: dashboard.theme }),
       // The canvas is sized before anything is placed on it.
       ...optionSteps(["layout"], {
         ...(dashboard.canvas == null

@@ -1,0 +1,17 @@
+# One of the editor's ready-made themes, and charts left to take their look
+# from it.
+theme: simple_dark
+
+pages:
+  - components:
+      - id: sales_by_category
+        type: column
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+      - id: revenue
+        type: scorecard
+        rect: { x: 600, y: 50, width: 300, height: 150 }
+        dataSource: lsa_web_traffic
+        metric: Revenue

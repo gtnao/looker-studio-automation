@@ -2,6 +2,7 @@ import { z } from "zod";
 import { areaSchema } from "./chart/area";
 import { barSchema } from "./chart/bar";
 import { bulletSchema } from "./chart/bullet";
+import { themes } from "./chart/choices";
 import { comboSchema } from "./chart/combo";
 import {
   checkboxSchema,
@@ -80,6 +81,9 @@ const pageSchema = z.strictObject({
 
 export const dashboardSchema = z
   .strictObject({
+    // One of the editor's ready-made themes. It is set before anything is
+    // placed, so what the charts are given after it stands.
+    theme: z.enum(themes).optional(),
     canvas: canvasSchema.optional(),
     filters: z.array(filterSchema).optional(),
     // The color each value of a dimension is drawn in, wherever a chart

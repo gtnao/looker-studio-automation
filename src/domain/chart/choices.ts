@@ -330,3 +330,26 @@ export const paragraphAlignments = [
   "right",
   "justify",
 ] as const;
+
+// The report's ready-made themes, in the order the editor lists them.
+export const themes = [
+  "default",
+  "edge",
+  "constellation",
+  "groovy",
+  "insight",
+  "ocean",
+  "harvest",
+  "eucalyptus",
+  "pop",
+  "fog",
+  "lagoon",
+  "executive",
+  "forest",
+  "royal",
+  "sienna",
+  "material",
+  "muted",
+  "simple",
+  "simple_dark",
+] as const;
