@@ -1,0 +1,182 @@
+# Every option a bar or column chart takes, each set to something other than
+# what the editor gives a new chart.
+pages:
+  - components:
+      - id: sales_by_category
+        type: stacked_column
+        rect: { x: 50, y: 50, width: 550, height: 400 }
+        dataSource: lsa_orders
+        dimension: Category
+        drillDownDimensions: [Category, Subcategory]
+        breakdownDimension: Channel
+        metrics: [Sales]
+        optionalMetrics: [Profit, Quantity]
+        dateRangeDimension: Order Datetime
+        sort: { field: Category, direction: ascending }
+        secondarySort: { field: Channel, direction: ascending }
+        setup:
+          drillDown: true
+          defaultDrillDownLevel: Category
+          optionalMetrics: true
+          bars:
+            from: bottom
+            count: 4
+            groupOthers: false
+          series:
+            from: bottom
+            count: 3
+            groupOthers: false
+          interactions:
+            crossFilter: false
+            changeSorting: false
+            zoom: true
+        style:
+          title:
+            show: true
+            text: Sales by category and channel
+          barWidth: 50
+          showTotal: true
+          dataLabels:
+            show: true
+            type: stack_total
+            compactNumbers: false
+            decimalPrecision: "1"
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#434343"
+            bold: true
+            italic: true
+            backgroundColor: "#ffffff"
+          coloring:
+            by: position
+            barBorderColor: "#ffffff"
+          axes:
+            lineColor: "#666666"
+            reverseX: true
+          yAxis:
+            showTitle: true
+            title:
+              fontFamily: Georgia
+              fontSize: 14
+              fontColor: "#1a73e8"
+              bold: true
+              italic: true
+            labels:
+              fontFamily: Roboto
+              fontSize: 10
+              fontColor: "#666666"
+              bold: true
+              italic: true
+            labelRotation: 30
+            showLine: true
+            min: 0
+            max: 4000000
+            tickInterval: 1000000
+          xAxis:
+            showTitle: true
+            title:
+              fontFamily: Georgia
+              fontSize: 14
+              fontColor: "#1a73e8"
+              bold: true
+              italic: true
+            labels:
+              fontFamily: Roboto
+              fontSize: 10
+              fontColor: "#666666"
+              bold: true
+              italic: true
+            labelRotation: 45
+            showLine: false
+          grid:
+            background: "#fafafa"
+            borderColor: "#cccccc"
+            showXLines: true
+            xLineStyle: dotted
+            xLineColor: "#d9d9d9"
+            yLineStyle: dashed
+            yLineColor: "#b7b7b7"
+          legend:
+            position: bottom
+            alignment: center
+            alignToGrid: false
+            maxLines: 2
+            fontFamily: Roboto
+            fontSize: 10
+            fontColor: "#434343"
+          zoomBy: scroll
+          background:
+            color: "#ffffff"
+            borderColor: "#cccccc"
+            borderWeight: 1
+          chartHeader:
+            visibility: always
+
+      # Without a breakdown dimension a chart has one color and nothing to
+      # choose its colors by. Here also: every bar, no axes and no legend.
+      - id: profit_by_segment
+        type: bar
+        rect: { x: 650, y: 50, width: 500, height: 400 }
+        dataSource: lsa_orders
+        dimension: Segment
+        metrics: [Profit]
+        sort: { field: Profit, direction: ascending }
+        setup:
+          metricSliders: true
+          bars:
+            showAll: true
+        style:
+          coloring:
+            color: "#0f9d58"
+          axes:
+            show: false
+          yAxis:
+            logScale: true
+          grid:
+            showYLines: false
+          legend:
+            show: false
+
+      # A stacked chart turned into one that is not, and back to percentages.
+      - id: quantity_share
+        type: column
+        rect: { x: 50, y: 500, width: 550, height: 350 }
+        dataSource: lsa_orders
+        dimension: Region
+        breakdownDimension: Segment
+        metrics: [Quantity]
+        style:
+          orientation: horizontal
+          stacked: true
+          percentStacked: true
+          dataLabels:
+            show: true
+            format: percent
+          coloring:
+            by: single
+            color: "#e64a19"
+          axes:
+            reverseY: true
+            alignBothToZero: true
+          legend:
+            position: right
+            fontSize: auto
+
+      # The color of the bar that gathers the rest, which a chart has while it
+      # groups them.
+      - id: sales_by_city
+        type: stacked_bar
+        rect: { x: 650, y: 500, width: 500, height: 350 }
+        dataSource: lsa_orders
+        dimension: City
+        breakdownDimension: Category
+        metrics: [Sales]
+        setup:
+          bars:
+            count: 5
+          series:
+            count: 2
+        style:
+          coloring:
+            by: position
+            othersColor: "#999999"

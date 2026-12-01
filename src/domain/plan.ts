@@ -1,6 +1,6 @@
 import type { ChartKind } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
-import type { Sort } from "./chart/sort";
+import type { Sort, SortTarget } from "./chart/sort";
 import type { Component, Dashboard } from "./dashboard";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
@@ -22,7 +22,7 @@ export type ComponentPlan = {
 export type Step =
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
-  | { kind: "setSort"; sorts: Sort[] }
+  | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
 export type FieldSlot = (
@@ -79,13 +79,14 @@ function fieldSteps(
 }
 
 function sortSteps(component: Component): Step[] {
-  if (!("sort" in component) || component.sort == null) {
-    return [];
-  }
-  const sorts = Array.isArray(component.sort)
-    ? component.sort
-    : [component.sort];
-  return [{ kind: "setSort", sorts }];
+  return sortProperties.flatMap(({ property, target }) => {
+    const sort = (component as Record<string, unknown>)[property];
+    if (sort == null) {
+      return [];
+    }
+    const sorts = (Array.isArray(sort) ? sort : [sort]) as Sort[];
+    return [{ kind: "setSort", target, sorts }];
+  });
 }
 
 // One step for each option the definition sets, in the order the schema
@@ -118,6 +119,7 @@ function optionSteps(path: OptionPath, node: unknown): ReportStep[] {
 export const fieldProperties = [
   { property: "dimensions", slot: "dimension" },
   { property: "dimension", slot: "dimension" },
+  { property: "breakdownDimension", slot: "breakdownDimension" },
   { property: "metrics", slot: "metric" },
   { property: "metric", slot: "metric" },
   { property: "sparklineDimension", slot: "sparklineDimension" },
@@ -125,6 +127,12 @@ export const fieldProperties = [
 ] as const;
 
 export const gatedFieldProperties = [
+  { property: "drillDownDimensions", slot: "dimension" },
   { property: "optionalMetrics", slot: "optionalMetric" },
   { property: "comparisonMetric", slot: "comparisonMetric" },
+] as const;
+
+export const sortProperties = [
+  { property: "sort", target: "primary" },
+  { property: "secondarySort", target: "secondary" },
 ] as const;

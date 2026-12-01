@@ -1,5 +1,6 @@
 import type { sortDirections } from "@/domain/chart/choices";
 import type { Sort } from "@/domain/chart/sort";
+import type { SortLayout } from "./catalog/field-slots";
 import { radioControl } from "./controls";
 import { addField, removeLastField, setFieldList } from "./fields";
 import { cellNow, findCell } from "./panel";
@@ -8,10 +9,10 @@ import { waitFor } from "./wait";
 // Makes the selected chart sort by exactly these, in this order. The setup
 // tab must be open.
 export async function setSorts(
-  layout: "numbered" | "single",
+  layout: SortLayout,
   sorts: Sort[],
 ): Promise<void> {
-  if (layout === "numbered") {
+  if (layout.kind === "numbered") {
     await setNumberedSorts(sorts);
     return;
   }
@@ -19,8 +20,8 @@ export async function setSorts(
   if (sort == null || sorts.length > 1) {
     throw new Error("This chart sorts by exactly one field");
   }
-  await setFieldList(singleCells.field, [sort.field]);
-  await setDirection(singleCells.direction, 1, sort.direction);
+  await setFieldList(layout.field, [sort.field]);
+  await setDirection(layout.direction, 1, sort.direction);
 }
 
 // The editor numbers these sorts from 1, and offers the next one through a
@@ -76,8 +77,6 @@ function directionCell(position: number): string {
 function addCell(position: number): string {
   return `addSort${position}`;
 }
-
-const singleCells = { field: "sortConcept", direction: "sortDir" };
 
 const directionControl = radioControl<(typeof sortDirections)[number]>({
   descending: "1",

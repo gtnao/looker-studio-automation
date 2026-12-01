@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { barSchema } from "./chart/bar";
 import {
   dimensionScorecardSchema,
   metricScorecardSchema,
@@ -15,6 +16,7 @@ export const componentSchema = z.discriminatedUnion("type", [
   tableSchema,
   metricScorecardSchema,
   dimensionScorecardSchema,
+  barSchema,
 ]);
 
 const pageSchema = z.strictObject({

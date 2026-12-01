@@ -121,3 +121,31 @@ export const scorecardPaddings = [
 ] as const;
 
 export const scorecardLineHeights = [...scorecardPaddings, 128] as const;
+
+export const orientations = ["vertical", "horizontal"] as const;
+
+export const rowEnds = ["top", "bottom"] as const;
+
+export const seriesCounts = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+] as const;
+
+export const barColorings = ["single", "position", "dimension_value"] as const;
+
+export const dataLabelTypes = ["metric_value", "stack_total"] as const;
+
+export const dataLabelFormats = ["number", "percent"] as const;
+
+export const gridLineStyles = [
+  "dashed",
+  "dotted",
+  "fine_dotted",
+  "solid",
+  "dash_dot",
+  "long_dash",
+  "long_dash_dot",
+] as const;
+
+export const legendPositions = ["right", "bottom", "top"] as const;
+
+export const zoomActions = ["drag", "scroll"] as const;

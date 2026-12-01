@@ -1,5 +1,12 @@
 import type { ChartFamily } from "@/domain/chart/kind";
+import type { SortTarget } from "@/domain/chart/sort";
 import type { FieldSlot } from "@/domain/plan";
+
+const singleSort: SortLayout = {
+  kind: "single",
+  field: "sortConcept",
+  direction: "sortDir",
+};
 
 // The key of the setup field that holds each slot's fields, for the slots a
 // family of charts has.
@@ -21,11 +28,33 @@ export const fieldSlotCells: Record<
     comparisonMetric: "targetMetric",
     dateRangeDimension: "dateRangeDimension",
   },
+  bar: {
+    dimension: "actionConceptList",
+    breakdownDimension: "breakdownDimension",
+    metric: "metrics",
+    optionalMetric: "actionMetricSelectorList",
+    dateRangeDimension: "dateRangeDimension",
+  },
 };
 
-// How a family's setup tab lays out its sorts: a numbered list that grows, or
-// one sort alone.
-export const sortLayouts: Record<ChartFamily, "numbered" | "single"> = {
-  table: "numbered",
-  scorecard: "single",
+// How a family's setup tab lays out a sort: a numbered list that grows, or one
+// sort alone in the two fields named.
+export type SortLayout =
+  | { kind: "numbered" }
+  | { kind: "single"; field: string; direction: string };
+
+export const sortLayouts: Record<
+  ChartFamily,
+  Partial<Record<SortTarget, SortLayout>>
+> = {
+  table: { primary: { kind: "numbered" } },
+  scorecard: { primary: singleSort },
+  bar: {
+    primary: singleSort,
+    secondary: {
+      kind: "single",
+      field: "secondarySortConcept",
+      direction: "secondarySortDir",
+    },
+  },
 };

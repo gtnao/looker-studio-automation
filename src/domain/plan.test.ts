@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { componentSchema, dashboardSchema } from "./dashboard";
-import { fieldProperties, gatedFieldProperties, planDashboard } from "./plan";
+import {
+  fieldProperties,
+  gatedFieldProperties,
+  planDashboard,
+  sortProperties,
+} from "./plan";
 
 describe("planDashboard", () => {
   it("binds the data source before the fields that come from it", () => {
@@ -109,11 +114,11 @@ describe("fieldProperties", () => {
       "type",
       "rect",
       "dataSource",
-      "sort",
       "setup",
       "style",
       ...fieldProperties.map((field) => field.property),
       ...gatedFieldProperties.map((field) => field.property),
+      ...sortProperties.map((sort) => sort.property),
     ];
 
     expect(planned).toContain(property);

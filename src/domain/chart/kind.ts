@@ -4,6 +4,14 @@
 export const chartFamilies = {
   table: ["table", "table_with_bars", "table_with_heatmap"],
   scorecard: ["scorecard", "compact_scorecard", "scorecard_with_dimension"],
+  bar: [
+    "column",
+    "stacked_column",
+    "percent_stacked_column",
+    "bar",
+    "stacked_bar",
+    "percent_stacked_bar",
+  ],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

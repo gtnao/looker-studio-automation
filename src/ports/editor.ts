@@ -1,6 +1,6 @@
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
-import type { Sort } from "@/domain/chart/sort";
+import type { Sort, SortTarget } from "@/domain/chart/sort";
 import type { FieldSlot } from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
@@ -26,6 +26,7 @@ export interface Editor {
   }): Promise<EditorResult>;
   setSort(args: {
     component: ComponentHandle;
+    target: SortTarget;
     sorts: Sort[];
   }): Promise<EditorResult>;
   setOption(args: {

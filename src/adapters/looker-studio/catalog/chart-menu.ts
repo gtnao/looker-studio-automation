@@ -8,4 +8,10 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   scorecard: "スコアカード",
   compact_scorecard: "数字が短縮表示されたスコアカード",
   scorecard_with_dimension: "ディメンション付きスコアカード",
+  column: "縦棒グラフ",
+  stacked_column: "積み上げ縦棒グラフ",
+  percent_stacked_column: "100% 積み上げ縦棒グラフ",
+  bar: "棒グラフ",
+  stacked_bar: "積み上げ横棒グラフ",
+  percent_stacked_bar: "100% 積み上げ横棒グラフ",
 };
