@@ -2,6 +2,14 @@ import type { AreaOptions } from "@/domain/chart/area";
 import type { BarOptions } from "@/domain/chart/bar";
 import type { BulletOptions } from "@/domain/chart/bullet";
 import type { ComboOptions } from "@/domain/chart/combo";
+import type {
+  CheckboxOptions,
+  DateRangeControlOptions,
+  DimensionControlOptions,
+  ListControlOptions,
+  SearchControlOptions,
+  SliderOptions,
+} from "@/domain/chart/control";
 import type { FunnelOptions } from "@/domain/chart/funnel";
 import type { GaugeOptions } from "@/domain/chart/gauge";
 import type { GeoChartOptions } from "@/domain/chart/geo-chart";
@@ -23,6 +31,14 @@ import { barBindings } from "./bar";
 import type { Bindings } from "./binding";
 import { bulletBindings } from "./bullet";
 import { comboBindings } from "./combo";
+import {
+  checkboxBindings,
+  dateRangeControlBindings,
+  dimensionControlBindings,
+  listControlBindings,
+  searchControlBindings,
+  sliderBindings,
+} from "./control";
 import { funnelBindings } from "./funnel";
 import { gaugeBindings } from "./gauge";
 import { geoChartBindings } from "./geo-chart";
@@ -59,6 +75,12 @@ type OptionsOf = {
   pivot_table: PivotTableOptions;
   geo_chart: GeoChartOptions;
   google_map: GoogleMapOptions;
+  list_control: ListControlOptions;
+  search_control: SearchControlOptions;
+  slider: SliderOptions;
+  checkbox: CheckboxOptions;
+  date_range_control: DateRangeControlOptions;
+  dimension_control: DimensionControlOptions;
 };
 
 export const optionBindings: {
@@ -83,4 +105,10 @@ export const optionBindings: {
   pivot_table: pivotTableBindings,
   geo_chart: geoChartBindings,
   google_map: googleMapBindings,
+  list_control: listControlBindings,
+  search_control: searchControlBindings,
+  slider: sliderBindings,
+  checkbox: checkboxBindings,
+  date_range_control: dateRangeControlBindings,
+  dimension_control: dimensionControlBindings,
 };

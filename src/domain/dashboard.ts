@@ -3,6 +3,14 @@ import { areaSchema } from "./chart/area";
 import { barSchema } from "./chart/bar";
 import { bulletSchema } from "./chart/bullet";
 import { comboSchema } from "./chart/combo";
+import {
+  checkboxSchema,
+  dateRangeControlSchema,
+  dimensionControlSchema,
+  listControlSchema,
+  searchControlSchema,
+  sliderSchema,
+} from "./chart/control";
 import { funnelSchema } from "./chart/funnel";
 import { gaugeSchema } from "./chart/gauge";
 import { geoChartSchema } from "./chart/geo-chart";
@@ -52,6 +60,12 @@ export const componentSchema = z.discriminatedUnion("type", [
   pivotTableSchema,
   geoChartSchema,
   googleMapSchema,
+  listControlSchema,
+  searchControlSchema,
+  sliderSchema,
+  checkboxSchema,
+  dateRangeControlSchema,
+  dimensionControlSchema,
 ]);
 
 const pageSchema = z.strictObject({

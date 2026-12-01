@@ -17,15 +17,18 @@ import { waitFor } from "./wait";
 
 // Gives the selected chart its own dates. The setup tab must be open.
 export async function setDateRange(range: DateRange): Promise<void> {
-  const source = await findCell(dateRangeCells.source);
-  const custom = required(source, customRadio) as HTMLInputElement;
-  if (!custom.checked) {
+  const opener = required(await findCell(dateRangeCells.range), "button");
+  // A chart takes the report's dates until it is told to take its own. A
+  // date range control has only dates of its own.
+  const custom = cellNow(
+    dateRangeCells.source,
+  )?.querySelector<HTMLInputElement>(customRadio);
+  if (custom != null && !custom.checked) {
     custom.click();
   }
-  const cell = await findCell(dateRangeCells.range);
   await pickRange({
     cellKey: dateRangeCells.range,
-    opener: required(cell, "button"),
+    opener,
     position: "preset" in range ? presetPositions[range.preset] : null,
     fixedPosition,
     range,

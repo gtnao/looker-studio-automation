@@ -18,6 +18,11 @@ const cartesianFields: SlotCells = {
   dateRangeDimension: "dateRangeDimension",
 };
 
+const controlFields: SlotCells = {
+  controlField: "controlField",
+  dateRangeDimension: "dateRangeDimension",
+};
+
 // The key of the setup field that holds each slot's fields, for the slots a
 // family of charts has. Where a slot has more than one key, the editor swaps
 // the field for another with the same contents when an option is set, and
@@ -104,6 +109,16 @@ export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
     additionalMetric: "googlemapComboAdditionalMetric",
     dateRangeDimension: "dateRangeDimension",
   },
+  list_control: {
+    controlField: "controlField",
+    metric: "filterMetric",
+    dateRangeDimension: "dateRangeDimension",
+  },
+  search_control: controlFields,
+  slider: controlFields,
+  checkbox: controlFields,
+  date_range_control: {},
+  dimension_control: { dimension: "actionConceptList" },
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -149,4 +164,10 @@ export const sortLayouts: Record<
   },
   geo_chart: {},
   google_map: { primary: singleSort },
+  list_control: { primary: singleSort },
+  search_control: {},
+  slider: {},
+  checkbox: {},
+  date_range_control: {},
+  dimension_control: {},
 };

@@ -75,7 +75,7 @@ export function createLookerStudioEditor(): Editor {
         // The chart before this one is left to finish redrawing: the editor
         // drops out of drawing a new chart when another redraws under it.
         await requests.idle();
-        const id = await drawChart({ menuLabel: chartMenuLabels[chart], rect });
+        const id = await drawChart({ menu: chartMenuLabels[chart], rect });
         expectRect(id, rect);
         return { component: { id, chart } };
       }),

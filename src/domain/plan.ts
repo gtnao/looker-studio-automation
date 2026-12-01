@@ -100,7 +100,14 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
     steps: [
       // The data source comes first: the fields a chart offers are the fields
       // of its data source.
-      { kind: "bindDataSource", dataSource: component.dataSource },
+      ...("dataSource" in component
+        ? [
+            {
+              kind: "bindDataSource",
+              dataSource: component.dataSource,
+            } as const,
+          ]
+        : []),
       ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
       ...filterSteps(component, filters),
       ...dateRangeSteps(component),
@@ -255,6 +262,7 @@ function optionSteps(
 // run, and the slot of the chart each fills. A property holds one field or a
 // list of them.
 export const fieldProperties = [
+  { property: "controlField", slot: "controlField" },
   { property: "dimensions", slot: "dimension" },
   { property: "dimension", slot: "dimension" },
   { property: "rowDimensions", slot: "rowDimension" },

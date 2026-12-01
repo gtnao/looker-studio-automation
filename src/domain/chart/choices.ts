@@ -289,3 +289,37 @@ export const referenceLineCalculations = [
   "maximum",
   "total",
 ] as const;
+
+export const controlPaddings = [
+  0, 4, 5, 8, 10, 16, 24, 32, 36, 48, 72, 96,
+] as const;
+
+export const controlValueCounts = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 40, 50, 75, 100, 200, 500,
+  1000, 5000, 10000, 25000, 50000,
+] as const;
+
+export const controlDecimalPrecisions = ["auto", "0", "1", "2", "3"] as const;
+
+export const searchTypes = [
+  "equals",
+  "contains",
+  "starts_with",
+  "regexp",
+  "in",
+] as const;
+
+export const controlLabelPositions = ["top", "left", "hidden"] as const;
+
+export const checkboxLabelPositions = ["right", "top", "hidden"] as const;
+
+export const sliderModes = [
+  "range",
+  "single_value",
+  "locked_minimum",
+  "locked_maximum",
+] as const;
+
+export const dateControlFontSizes = [
+  10, 12, 14, 18, 24, 30, 36, 48, 60, 72, 96,
+] as const;

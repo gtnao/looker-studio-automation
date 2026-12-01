@@ -1,12 +1,13 @@
 import { gridSize } from "@/domain/grid";
 import type { Rect } from "@/domain/rect";
+import type { MenuEntry } from "./catalog/chart-menu";
 import { dispatchMouse, elements, isVisible, textOf } from "./dom";
 import { sleep, waitFor } from "./wait";
 
 // Draws a new chart on the canvas and answers the id the editor gave it. The
 // editor leaves the new chart selected.
 export async function drawChart(args: {
-  menuLabel: string;
+  menu: MenuEntry;
   rect: Rect;
 }): Promise<string> {
   const before = new Set(componentIds());
@@ -15,7 +16,7 @@ export async function drawChart(args: {
   // The editor drops out of drawing when the chart before this one redraws
   // under it, and the drag then draws nothing: the chart is drawn again.
   for (let attempt = 1; ; attempt++) {
-    await pickChartKind(args.menuLabel);
+    await pickKind(args.menu);
     await dragRect(args.rect);
     try {
       const id = await waitFor("the new chart", added, newChartWait);
@@ -68,6 +69,24 @@ export function componentRect(id: string): Rect {
     width: Number.parseFloat(frame.style.width),
     height: Number.parseFloat(frame.style.height),
   };
+}
+
+async function pickKind(menu: MenuEntry): Promise<void> {
+  if (typeof menu === "string") {
+    await pickChartKind(menu);
+    return;
+  }
+  const addControl = await waitFor("the add control button", () =>
+    document.querySelector<HTMLElement>(addControlSelector),
+  );
+  addControl.click();
+  const item = await waitFor(`control ${menu.controlIcon} in the menu`, () =>
+    elements(
+      document,
+      `.mat-mdc-menu-panel button mat-icon[data-mat-icon-name="${menu.controlIcon}"]`,
+    ).find(isVisible),
+  );
+  item.click();
 }
 
 async function pickChartKind(menuLabel: string): Promise<void> {
@@ -204,3 +223,4 @@ const dragSteps = 6;
 
 const drawAttempts = 3;
 const newChartWait = 5000;
+const addControlSelector = 'button[aria-label="コントロールを追加"]';

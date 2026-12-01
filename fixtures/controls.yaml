@@ -1,0 +1,125 @@
+# Every control a viewer filters the report with, and every option each
+# takes, set to something other than what the editor gives a new control.
+pages:
+  - components:
+      - id: channel_dropdown
+        type: dropdown_list
+        rect: { x: 50, y: 50, width: 250, height: 50 }
+        dataSource: lsa_orders
+        controlField: Channel
+        metric: Sales
+        sort: { field: Channel, direction: ascending }
+        setup:
+          defaultValue: Online
+          showMetricValue: false
+          valueCount: 50
+        style:
+          singleSelect: true
+          allowSelectAll: false
+          showSearch: false
+          fontColor: "#174ea6"
+          fontSize: 16
+          itemFontSize: 14
+          header: { fontColor: "#ffffff", color: "#1a73e8", fontFamily: Roboto }
+          checkbox:
+            {
+              color: "#f9ab00",
+              borderColor: "#f9ab00",
+              dividerColor: "#dadce0",
+            }
+          padding: { centerVertically: false, left: 16, right: 16 }
+          background:
+            color: "#ffffff"
+            opacity: 90
+            borderColor: "#dadce0"
+            borderRadius: 8
+            borderWeight: 1
+            borderStyle: dashed
+            shadow: false
+      - id: category_list
+        type: fixed_list
+        rect: { x: 350, y: 50, width: 250, height: 250 }
+        dataSource: lsa_orders
+        controlField: Category
+        metric: Quantity
+        setup:
+          compactNumbers: false
+          decimalPrecision: "1"
+        style:
+          itemFontSize: 14
+          background:
+            { color: "#f8f9fa", borderColor: "#dadce0", borderWeight: 1 }
+      - id: product_search
+        type: input_box
+        rect: { x: 650, y: 50, width: 250, height: 100 }
+        dataSource: lsa_orders
+        controlField: Product
+        setup:
+          searchType: contains
+          defaultValue: Desk
+        style:
+          autoWidth: false
+          width: 180
+          focusColor: "#f9ab00"
+          fontColor: "#174ea6"
+          fontSize: 16
+      - id: city_filter
+        type: advanced_filter
+        rect: { x: 650, y: 200, width: 250, height: 100 }
+        dataSource: lsa_orders
+        controlField: City
+        setup:
+          searchType: starts_with
+        style:
+          labelPosition: left
+      - id: quantity_slider
+        type: slider
+        rect: { x: 50, y: 350, width: 350, height: 100 }
+        dataSource: lsa_orders
+        controlField: Quantity
+        style:
+          labelPosition: left
+          mode: single_value
+          min: 1
+          max: 50
+          stepSize: 5
+          showTicks: true
+          tickInterval: 2
+          showTextBoxes: false
+          fontColor: "#174ea6"
+          thumbColor: "#f9ab00"
+          trackFillColor: "#f9ab00"
+          trackBackgroundColor: "#dadce0"
+      - id: member_checkbox
+        type: checkbox
+        rect: { x: 450, y: 350, width: 200, height: 50 }
+        dataSource: lsa_orders
+        controlField: Is Member
+        style:
+          labelPosition: top
+          fontColor: "#174ea6"
+          fontSize: 16
+          checkboxColor: "#188038"
+          borderColor: "#188038"
+          checkmarkColor: "#ffffff"
+      - id: dates
+        type: date_range_control
+        rect: { x: 700, y: 350, width: 300, height: 50 }
+        dateRange: { preset: last_28_days }
+        style:
+          fontColor: "#174ea6"
+          fontSize: 18
+          header: { fontColor: "#ffffff", color: "#1a73e8" }
+          padding: { centerVertically: false, left: 16, right: 16 }
+          background: { color: "#e8f0fe", borderRadius: 8 }
+      - id: dimension_switch
+        type: dimension_control
+        rect: { x: 50, y: 500, width: 300, height: 50 }
+        dataSource: lsa_orders
+        dimensions: [Category, Channel, Segment]
+        style:
+          fontColor: "#174ea6"
+          fontSize: 18
+          header: { fontColor: "#ffffff", color: "#1a73e8", fontFamily: Roboto }
+          padding: { left: 16, right: 16 }
+          background: { color: "#e8f0fe" }

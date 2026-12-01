@@ -1,7 +1,11 @@
 import type { ChartKind } from "@/domain/chart/kind";
 
-// The label each kind of chart carries in the editor's add chart menu.
-export const chartMenuLabels: Record<ChartKind, string> = {
+// Where each kind is in the editor's menus: a chart by the label it carries
+// in the add chart menu, a control by the icon it carries in the add control
+// menu.
+export type MenuEntry = string | { controlIcon: string };
+
+export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
   table: "表",
   table_with_bars: "棒付きデータ表",
   table_with_heatmap: "ヒートマップ付きデータ表",
@@ -51,4 +55,12 @@ export const chartMenuLabels: Record<ChartKind, string> = {
   line_map: "ラインマップ",
   connection_map: "接続マップ",
   composite_map: "複合地図",
+  dropdown_list: { controlIcon: "control_popup_list" },
+  fixed_list: { controlIcon: "control_open_list" },
+  input_box: { controlIcon: "control_textbox" },
+  advanced_filter: { controlIcon: "control_search_all" },
+  slider: { controlIcon: "control_slider" },
+  checkbox: { controlIcon: "control_checkbox" },
+  date_range_control: { controlIcon: "calendar_today" },
+  dimension_control: { controlIcon: "dimension_control" },
 };

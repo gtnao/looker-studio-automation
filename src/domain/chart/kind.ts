@@ -1,4 +1,5 @@
-// The kinds of chart the editor's menu offers, grouped into families. The
+// The kinds of chart and control the editor's menus offer, grouped into
+// families. The
 // kinds of a family are one chart to the editor, started from different
 // options, so they share their fields and their options.
 export const chartFamilies = {
@@ -46,6 +47,14 @@ export const chartFamilies = {
     "connection_map",
     "composite_map",
   ],
+  // Controls. A control is placed, bound to data and styled as a chart is, so
+  // it is a kind among them.
+  list_control: ["dropdown_list", "fixed_list"],
+  search_control: ["input_box", "advanced_filter"],
+  slider: ["slider"],
+  checkbox: ["checkbox"],
+  date_range_control: ["date_range_control"],
+  dimension_control: ["dimension_control"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;
