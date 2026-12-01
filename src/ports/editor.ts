@@ -1,0 +1,27 @@
+import type { ChartKind } from "@/domain/chart/kind";
+import type { FieldSlot } from "@/domain/plan";
+import type { Rect } from "@/domain/rect";
+
+// The report editor, as the steps of a plan see it. A method answers ok only
+// after it has read the editor back and found the state it was asked for.
+export interface Editor {
+  addChart(args: {
+    chart: ChartKind;
+    rect: Rect;
+  }): Promise<EditorResult<{ component: ComponentHandle }>>;
+  bindDataSource(args: {
+    component: ComponentHandle;
+    dataSource: string;
+  }): Promise<EditorResult>;
+  setFields(args: {
+    component: ComponentHandle;
+    slot: FieldSlot;
+    fields: string[];
+  }): Promise<EditorResult>;
+}
+
+export type ComponentHandle = { id: string; chart: ChartKind };
+
+export type EditorResult<Value extends object = object> =
+  | ({ ok: true } & Value)
+  | { ok: false; message: string };

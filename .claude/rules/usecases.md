@@ -16,7 +16,7 @@ usecase は 1 つの目的を達成する。domain の決まりと外部機能�
 ## 引数と依存
 
 - 引数は 1 つのオブジェクト `{ deps, input }` にし、要らない部分は省く。`deps` は外部機能、`input` は何をするか。
-- `deps` の型は `src/ports` の port にする。`src/adapters` と `src/cli` は import しない(lint が止める)。環境変数も読まない。
+- `deps` の型は `src/ports` の port にする。`src/adapters`・`src/cli`・`src/browser` は import しない(lint が止める)。環境変数も読まない。
 - `input` の形はその usecase の中で決める。操作に依らない概念、型、制限は `src/domain` に置き、ここから使う。
 
 ## 結果と失敗

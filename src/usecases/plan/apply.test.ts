@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import type { Plan } from "@/domain/plan";
+import { createFakeEditor } from "@/tests/fake-editor";
+import { applyPlan } from "./apply";
+
+const plan: Plan = {
+  pages: [
+    {
+      components: [
+        {
+          id: "sales",
+          chart: "table",
+          rect: { x: 0, y: 0, width: 500, height: 300 },
+          steps: [
+            { kind: "bindDataSource", dataSource: "orders" },
+            { kind: "setFields", slot: "dimension", fields: ["Category"] },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+describe("applyPlan", () => {
+  it("reports every step of a chart the editor accepts", async () => {
+    const { editor } = createFakeEditor();
+
+    const result = await applyPlan({ deps: { editor }, input: { plan } });
+
+    expect(result.report).toEqual({
+      components: [
+        {
+          id: "sales",
+          placed: { ok: true },
+          steps: [
+            {
+              step: { kind: "bindDataSource", dataSource: "orders" },
+              outcome: { ok: true },
+            },
+            {
+              step: {
+                kind: "setFields",
+                slot: "dimension",
+                fields: ["Category"],
+              },
+              outcome: { ok: true },
+            },
+          ],
+        },
+      ],
+    });
+  });
+
+  it("goes on to the next step when the editor refuses one", async () => {
+    const { editor, calls } = createFakeEditor({ refuse: ["bindDataSource"] });
+
+    const result = await applyPlan({ deps: { editor }, input: { plan } });
+
+    expect(
+      result.report.components[0]?.steps.map((step) => step.outcome),
+    ).toEqual([{ ok: false, message: "bindDataSource refused" }, { ok: true }]);
+    expect(calls.map((call) => call.method)).toEqual([
+      "addChart",
+      "bindDataSource",
+      "setFields",
+    ]);
+  });
+
+  it("runs no step of a chart that could not be placed", async () => {
+    const { editor, calls } = createFakeEditor({ refuse: ["addChart"] });
+
+    const result = await applyPlan({ deps: { editor }, input: { plan } });
+
+    expect(result.report).toEqual({
+      components: [
+        {
+          id: "sales",
+          placed: { ok: false, message: "addChart refused" },
+          steps: [],
+        },
+      ],
+    });
+    expect(calls.map((call) => call.method)).toEqual(["addChart"]);
+  });
+});

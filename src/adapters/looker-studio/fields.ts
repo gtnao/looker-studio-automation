@@ -1,0 +1,95 @@
+import { elements, textOf, typeInto } from "./dom";
+import { findCell } from "./panel";
+import { waitFor } from "./wait";
+
+// Makes a field list of the selected chart hold exactly these fields, in this
+// order. The setup tab must be open.
+export async function setFieldList(
+  cellKey: string,
+  fields: string[],
+): Promise<void> {
+  const cell = await findCell(cellKey);
+  for (const [index, field] of fields.entries()) {
+    if (fieldNames(cell)[index] === field) {
+      continue;
+    }
+    const chip = chips(cell)[index];
+    if (chip == null) {
+      await addField(cell, field);
+    } else {
+      await replaceField(chip, field);
+    }
+    await waitFor(`${cellKey}[${index}] to become ${field}`, () => {
+      return fieldNames(cell)[index] === field;
+    });
+  }
+  // A new chart comes with fields of its own, which may be more than asked for.
+  while (chips(cell).length > fields.length) {
+    await removeLastField(cell);
+  }
+}
+
+async function addField(cell: HTMLElement, field: string): Promise<void> {
+  const add = cell.querySelector<HTMLElement>("button.add-chip");
+  if (add == null) {
+    throw new Error("The field list takes no more fields");
+  }
+  add.click();
+  await pickField(field);
+}
+
+async function replaceField(chip: HTMLElement, field: string): Promise<void> {
+  const name = chip.querySelector<HTMLElement>(".right-half");
+  if (name == null) {
+    throw new Error("The field cannot be replaced");
+  }
+  name.click();
+  await pickField(field);
+}
+
+async function removeLastField(cell: HTMLElement): Promise<void> {
+  const count = chips(cell).length;
+  const remove = chips(cell)
+    .at(-1)
+    ?.querySelector<HTMLElement>(".remove-chip-button");
+  if (remove == null) {
+    throw new Error("The field cannot be removed");
+  }
+  remove.click();
+  await waitFor("the field to be removed", () => {
+    return chips(cell).length === count - 1;
+  });
+}
+
+async function pickField(field: string): Promise<void> {
+  const picker = await waitFor("the field picker", () =>
+    document.querySelector<HTMLElement>("ng2-selector-dialog"),
+  );
+  // The picker draws only the fields scrolled into view, so the field is
+  // searched for.
+  const search = picker.querySelector<HTMLInputElement>("input");
+  if (search == null) {
+    throw new Error("The field picker has no search box");
+  }
+  typeInto(search, field);
+  const row = await waitFor(`field ${field} in the picker`, () =>
+    chips(picker).find((candidate) => fieldName(candidate) === field),
+  );
+  row.click();
+  await waitFor("the field picker to close", () => {
+    return document.querySelector("ng2-selector-dialog") == null;
+  });
+}
+
+function fieldNames(cell: HTMLElement): string[] {
+  return chips(cell).map(fieldName);
+}
+
+function chips(root: HTMLElement): HTMLElement[] {
+  return elements(root, ".common-chip");
+}
+
+function fieldName(chip: HTMLElement): string {
+  const name = chip.querySelector(".display-name");
+  return name == null ? "" : textOf(name);
+}

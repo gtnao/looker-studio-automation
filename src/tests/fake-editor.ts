@@ -1,0 +1,30 @@
+import type { Editor, EditorResult } from "@/ports/editor";
+
+type Call = { method: keyof Editor; args: unknown };
+
+// An editor that does nothing and remembers what it was asked. `refuse` names
+// the methods that answer with a failure.
+export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
+  const calls: Call[] = [];
+  const answer = <Value extends object>(
+    method: keyof Editor,
+    args: unknown,
+    value: Value,
+  ): Promise<EditorResult<Value>> => {
+    calls.push({ method, args });
+    return Promise.resolve(
+      options.refuse?.includes(method)
+        ? { ok: false, message: `${method} refused` }
+        : { ok: true, ...value },
+    );
+  };
+  const editor: Editor = {
+    addChart: (args) =>
+      answer("addChart", args, {
+        component: { id: `cd-${calls.length}`, chart: args.chart },
+      }),
+    bindDataSource: (args) => answer("bindDataSource", args, {}),
+    setFields: (args) => answer("setFields", args, {}),
+  };
+  return { editor, calls };
+}

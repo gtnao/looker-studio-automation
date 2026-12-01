@@ -1,0 +1,8 @@
+pages:
+  - components:
+      - id: sales_by_category
+        type: table
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Category, Channel]
+        metrics: [Sales, Profit]

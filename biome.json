@@ -65,7 +65,10 @@
                       "**/../cli/**",
                       "@/adapters",
                       "@/adapters/**",
-                      "**/../adapters/**"
+                      "**/../adapters/**",
+                      "@/browser",
+                      "@/browser/**",
+                      "**/../browser/**"
                     ],
                     "message": "A usecase is handed what it needs: it depends on ports, the domain and lib only."
                   },
@@ -104,7 +107,10 @@
                       "**/../cli/**",
                       "@/usecases",
                       "@/usecases/**",
-                      "**/../usecases/**"
+                      "**/../usecases/**",
+                      "@/browser",
+                      "@/browser/**",
+                      "**/../browser/**"
                     ],
                     "message": "An adapter implements ports: it depends on ports, the domain and lib only."
                   },
@@ -146,7 +152,10 @@
                       "**/../usecases/**",
                       "@/adapters",
                       "@/adapters/**",
-                      "**/../adapters/**"
+                      "**/../adapters/**",
+                      "@/browser",
+                      "@/browser/**",
+                      "**/../browser/**"
                     ],
                     "message": "A port is a contract: it depends on the domain and lib only."
                   },
@@ -191,7 +200,10 @@
                       "**/../adapters/**",
                       "@/ports",
                       "@/ports/**",
-                      "**/../ports/**"
+                      "**/../ports/**",
+                      "@/browser",
+                      "@/browser/**",
+                      "**/../browser/**"
                     ],
                     "message": "The domain holds rules and types only: it depends on nothing but lib."
                   },
@@ -239,7 +251,10 @@
                       "**/../ports/**",
                       "@/domain",
                       "@/domain/**",
-                      "**/../domain/**"
+                      "**/../domain/**",
+                      "@/browser",
+                      "@/browser/**",
+                      "**/../browser/**"
                     ],
                     "message": "lib holds what means nothing to the app: it depends on no other layer."
                   },

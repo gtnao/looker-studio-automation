@@ -5,7 +5,7 @@ paths:
 
 # ports
 
-port は、usecase から見た外部機能の契約。`src/adapters` が実装し、入口(`src/cli`)が実物を作って usecase に `deps` として渡す。主な目的は、usecase のテストで外部を偽物に置き換えられるようにすること。
+port は、usecase から見た外部機能の契約。`src/adapters` が実装し、入口(`src/cli`・`src/browser`)が実物を作って usecase に `deps` として渡す。主な目的は、usecase のテストで外部を偽物に置き換えられるようにすること。
 
 ## 中身
 

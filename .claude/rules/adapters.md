@@ -5,7 +5,7 @@ paths:
 
 # adapters
 
-adapter は、ライブラリや外部の API で port を実装する。作るのは入口(`src/cli`)だけ。
+adapter は、ライブラリや外部の API で port を実装する。作るのは入口(`src/cli`・`src/browser`)だけ。
 
 - `src/adapters/<相手か技術>/` に置き、port の型を返す工場関数を export する。名前は `create<実装><Port>(config)`。port が相手そのものなら `create<Port>(config)`。
 - port のメソッドを持つオブジェクトリテラルを返す。class は書かない。

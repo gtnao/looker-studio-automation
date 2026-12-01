@@ -27,7 +27,8 @@ paths:
 - 同じ期待をする入力の一覧には `it.each` を使う。
 - 準備、呼び出し、期待を空行で分ける。
 - 値は `toEqual` で丸ごと比べる。usecase の結果も同じ(`{ ok: false, failure: { kind: "..." } }`)。`toMatchObject` は、残りの部分がそのテストの関心でないときだけ使う。
-- usecase は入口と同じ形で呼ぶ: `{ deps, input }`。外部機能は、同じ port を満たす偽物を `deps` に渡して置き換える。`vi.mock` で置き換えない。
+- usecase は入口と同じ形で呼ぶ: `{ deps, input }`。外部機能は、同じ port を満たす偽物を `deps` に渡して置き換える(エディタは `src/tests/fake-editor.ts` の `createFakeEditor()`)。`vi.mock` で置き換えない。
+- `src/adapters/looker-studio` はテストしない。相手は実機のエディタで、偽の DOM に通っても何も守らない。実機で確かめる(`looker-studio.md`)。
 - 時刻に依存するコードは時刻を引数(`now`)で受け取る。テストでは固定の値を渡す。フェイクタイマーは使わない。
 - テストデータは英語で書く。日本語は、その文字を扱う振る舞いを確かめるときだけ使う。
 
