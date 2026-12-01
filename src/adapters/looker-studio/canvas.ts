@@ -76,6 +76,18 @@ async function pickKind(menu: MenuEntry): Promise<void> {
     await pickChartKind(menu);
     return;
   }
+  if ("toolbarIcon" in menu) {
+    // What is not a chart or a control has a button of its own on the
+    // toolbar, told from the others by its icon.
+    const button = await waitFor(`the ${menu.toolbarIcon} button`, () =>
+      elements(
+        document,
+        `button mat-icon[data-mat-icon-name="${menu.toolbarIcon}"]`,
+      ).find(isVisible),
+    );
+    button.click();
+    return;
+  }
   const addControl = await waitFor("the add control button", () =>
     document.querySelector<HTMLElement>(addControlSelector),
   );

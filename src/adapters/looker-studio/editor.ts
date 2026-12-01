@@ -35,6 +35,7 @@ import {
 import { setRangeList } from "./ranges";
 import { watchRequests } from "./requests";
 import { setSorts } from "./sort";
+import { writeText } from "./text";
 import { setValueColorList } from "./value-colors";
 import { sleep, waitFor } from "./wait";
 
@@ -83,6 +84,12 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "setup");
         await chooseDataSource(dataSource);
+        return {};
+      }),
+    setText: ({ component, text }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "style");
+        await writeText(text);
         return {};
       }),
     setFields: ({ component, slot, fields }) =>

@@ -77,6 +77,8 @@ function applyStep(
   switch (step.kind) {
     case "bindDataSource":
       return editor.bindDataSource({ component, dataSource: step.dataSource });
+    case "setText":
+      return editor.setText({ component, text: step.text });
     case "setFields":
       return editor.setFields({
         component,

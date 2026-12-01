@@ -119,6 +119,7 @@ export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
   checkbox: controlFields,
   date_range_control: {},
   dimension_control: { dimension: "actionConceptList" },
+  text: {},
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -170,4 +171,5 @@ export const sortLayouts: Record<
   checkbox: {},
   date_range_control: {},
   dimension_control: {},
+  text: {},
 };

@@ -3,7 +3,10 @@ import type { ChartKind } from "@/domain/chart/kind";
 // Where each kind is in the editor's menus: a chart by the label it carries
 // in the add chart menu, a control by the icon it carries in the add control
 // menu.
-export type MenuEntry = string | { controlIcon: string };
+export type MenuEntry =
+  | string
+  | { controlIcon: string }
+  | { toolbarIcon: string };
 
 export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
   table: "表",
@@ -63,4 +66,5 @@ export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
   checkbox: { controlIcon: "control_checkbox" },
   date_range_control: { controlIcon: "calendar_today" },
   dimension_control: { controlIcon: "dimension_control" },
+  text: { toolbarIcon: "format_shapes" },
 };

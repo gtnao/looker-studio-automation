@@ -34,6 +34,7 @@ export type ComponentPlan = {
 
 export type Step =
   | { kind: "bindDataSource"; dataSource: string }
+  | { kind: "setText"; text: string }
   | { kind: "setFields"; slot: FieldSlot; fields: string[] }
   | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
   | { kind: "setFilters"; filters: PlannedFilter[] }
@@ -108,6 +109,9 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
             } as const,
           ]
         : []),
+      ...("text" in component
+        ? [{ kind: "setText", text: component.text } as const]
+        : []),
       ...fieldProperties.flatMap((property) => fieldSteps(component, property)),
       ...filterSteps(component, filters),
       ...dateRangeSteps(component),
@@ -116,7 +120,7 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       ...rangeSteps(component),
       ...setupSteps(component),
       // A field is renamed once everything that names it has been set.
-      ...(component.fieldEdits ?? []).map(
+      ...(("fieldEdits" in component ? component.fieldEdits : null) ?? []).map(
         (edit): Step => ({ kind: "editField", edit }),
       ),
       ...optionSteps(["style"], component.style),
@@ -180,7 +184,7 @@ function sortSteps(component: Component): Step[] {
 // A step carries the filters whole: the editor makes the ones the report does
 // not have yet.
 function filterSteps(component: Component, filters: Filter[]): Step[] {
-  if (component.filters == null) {
+  if (!("filters" in component) || component.filters == null) {
     return [];
   }
   const used = component.filters.map((name) => {
@@ -196,7 +200,7 @@ function filterSteps(component: Component, filters: Filter[]): Step[] {
 // The comparison follows the range it is relative to.
 function dateRangeSteps(component: Component): Step[] {
   const steps: Step[] = [];
-  if (component.dateRange != null) {
+  if ("dateRange" in component && component.dateRange != null) {
     steps.push({ kind: "setDateRange", range: component.dateRange });
   }
   if (

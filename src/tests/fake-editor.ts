@@ -26,6 +26,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
         component: { id: `cd-${calls.length}`, chart: args.chart },
       }),
     bindDataSource: (args) => answer("bindDataSource", args, {}),
+    setText: (args) => answer("setText", args, {}),
     setFields: (args) => answer("setFields", args, {}),
     setSort: (args) => answer("setSort", args, {}),
     setFilters: (args) => answer("setFilters", args, {}),

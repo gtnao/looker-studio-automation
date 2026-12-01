@@ -1,0 +1,28 @@
+# Text written on the page, with every option it takes.
+pages:
+  - components:
+      - id: heading
+        type: text
+        rect: { x: 50, y: 50, width: 600, height: 100 }
+        text: Retail overview
+        style:
+          fontColor: "#174ea6"
+          fontSize: 28
+          fontFamily: Roboto
+          bold: true
+          italic: true
+          underline: true
+          alignment: center
+          padding: { left: 16, right: 16, top: 24 }
+          background:
+            color: "#e8f0fe"
+            opacity: 90
+            borderColor: "#1a73e8"
+            borderRadius: 8
+            borderWeight: 1
+            borderStyle: dashed
+            shadow: true
+      - id: note
+        type: text
+        rect: { x: 50, y: 200, width: 600, height: 50 }
+        text: Sales, profit and traffic for every channel.

@@ -278,6 +278,7 @@ describe("fieldProperties", () => {
       "type",
       "rect",
       "dataSource",
+      "text",
       "filters",
       "dateRange",
       "comparisonDateRange",

@@ -55,6 +55,8 @@ export const chartFamilies = {
   checkbox: ["checkbox"],
   date_range_control: ["date_range_control"],
   dimension_control: ["dimension_control"],
+  // Text written on the page.
+  text: ["text"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

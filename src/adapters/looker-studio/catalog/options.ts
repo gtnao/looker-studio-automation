@@ -22,6 +22,7 @@ import type { SankeyOptions } from "@/domain/chart/sankey";
 import type { ScatterOptions } from "@/domain/chart/scatter";
 import type { ScorecardOptions } from "@/domain/chart/scorecard";
 import type { TableOptions } from "@/domain/chart/table";
+import type { TextOptions } from "@/domain/chart/text";
 import type { TimeSeriesOptions } from "@/domain/chart/time-series";
 import type { TimelineOptions } from "@/domain/chart/timeline";
 import type { TreemapOptions } from "@/domain/chart/treemap";
@@ -50,6 +51,7 @@ import { sankeyBindings } from "./sankey";
 import { scatterBindings } from "./scatter";
 import { scorecardBindings } from "./scorecard";
 import { tableBindings } from "./table";
+import { textBindings } from "./text";
 import { timeSeriesBindings } from "./time-series";
 import { timelineBindings } from "./timeline";
 import { treemapBindings } from "./treemap";
@@ -81,6 +83,7 @@ type OptionsOf = {
   checkbox: CheckboxOptions;
   date_range_control: DateRangeControlOptions;
   dimension_control: DimensionControlOptions;
+  text: TextOptions;
 };
 
 export const optionBindings: {
@@ -111,4 +114,5 @@ export const optionBindings: {
   checkbox: checkboxBindings,
   date_range_control: dateRangeControlBindings,
   dimension_control: dimensionControlBindings,
+  text: textBindings,
 };

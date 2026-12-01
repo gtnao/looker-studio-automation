@@ -28,6 +28,11 @@ export interface Editor {
     component: ComponentHandle;
     dataSource: string;
   }): Promise<EditorResult>;
+  // Writes the text of a text element, in place of what it holds.
+  setText(args: {
+    component: ComponentHandle;
+    text: string;
+  }): Promise<EditorResult>;
   setFields(args: {
     component: ComponentHandle;
     slot: FieldSlot;

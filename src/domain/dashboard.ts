@@ -26,6 +26,7 @@ import {
 } from "./chart/scorecard";
 import { colorSchema } from "./chart/style";
 import { tableSchema } from "./chart/table";
+import { textSchema } from "./chart/text";
 import { timeSeriesSchema } from "./chart/time-series";
 import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
@@ -66,6 +67,7 @@ export const componentSchema = z.discriminatedUnion("type", [
   checkboxSchema,
   dateRangeControlSchema,
   dimensionControlSchema,
+  textSchema,
 ]);
 
 const pageSchema = z.strictObject({
@@ -94,7 +96,8 @@ export const dashboardSchema = z
     }
     for (const [pageIndex, page] of dashboard.pages.entries()) {
       for (const [index, component] of page.components.entries()) {
-        for (const [position, name] of (component.filters ?? []).entries()) {
+        const used = "filters" in component ? (component.filters ?? []) : [];
+        for (const [position, name] of used.entries()) {
           if (!names.includes(name)) {
             context.addIssue({
               code: "custom",

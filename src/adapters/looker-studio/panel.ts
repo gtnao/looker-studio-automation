@@ -8,12 +8,20 @@ export type PanelTab = "setup" | "style" | "theme" | "layout";
 // The panel shows two tabs, and only the open tab's fields are in the
 // document.
 export async function openTab(tab: PanelTab): Promise<void> {
-  const button = await waitFor(`the ${tab} tab`, () => {
+  // What has few properties (a text) shows them all at once, without tabs.
+  const tabbed = await waitFor("the properties", () => {
     const panel = propertyPanel();
-    return panel == null
-      ? null
-      : elements(panel, "[role=tab]")[tabPositions[tab]];
+    if (panel == null) {
+      return null;
+    }
+    const tabs = elements(panel, "[role=tab]");
+    const fields = elements(panel, "[data-webdriver-cell-key]");
+    return tabs.length > 0 || fields.length > 0 ? { tabs } : null;
   });
+  const button = tabbed.tabs[tabPositions[tab]];
+  if (button == null) {
+    return;
+  }
   if (button.getAttribute("aria-selected") !== "true") {
     button.click();
   }
