@@ -1,5 +1,6 @@
 node_modules/
 .vitest/
+.DS_Store
 
 .env
 .env.*
