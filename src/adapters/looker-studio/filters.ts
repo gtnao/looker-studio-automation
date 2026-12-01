@@ -97,10 +97,19 @@ async function createFilter(filter: PlannedFilter): Promise<void> {
         } else if (rowIndex > 0) {
           await addRow(editor, rowIndex);
         }
-        await fillExpression(
-          () => expressionAt(editor, rowIndex, index),
-          expression,
+        // The editor draws an expression a moment after it makes room for it.
+        await waitFor(`expression ${index + 1} of row ${rowIndex + 1}`, () =>
+          expressionAt(editor, rowIndex, index),
         );
+        await fillExpression(() => {
+          const now = expressionAt(editor, rowIndex, index);
+          if (now == null) {
+            throw new Error(
+              `The filter lost an expression while it was filled in`,
+            );
+          }
+          return now;
+        }, expression);
       }
     }
     required(editor, "button.save").click();
@@ -256,16 +265,9 @@ function expressionAt(
   editor: HTMLElement,
   rowIndex: number,
   index: number,
-): HTMLElement {
+): HTMLElement | undefined {
   const row = rows(editor)[rowIndex];
-  const expression =
-    row == null ? undefined : elements(row, expressionSelector)[index];
-  if (expression == null) {
-    throw new Error(
-      `The filter has no expression ${index + 1} in row ${rowIndex + 1}`,
-    );
-  }
-  return expression;
+  return row == null ? undefined : elements(row, expressionSelector)[index];
 }
 
 function rows(editor: HTMLElement): HTMLElement[] {

@@ -94,6 +94,8 @@ function applyStep(
       return editor.setComparisonDateRange({ component, range: step.range });
     case "setRanges":
       return editor.setRanges({ component, ranges: step.ranges });
+    case "setConditionalFormats":
+      return editor.setConditionalFormats({ component, formats: step.formats });
     case "setOption":
       return editor.setOption({
         component,

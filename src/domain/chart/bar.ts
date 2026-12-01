@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { conditionalFormatSchema } from "../conditional-format";
 import { componentBaseSchema } from "./base";
 import {
   axesSchema,
@@ -96,6 +97,7 @@ export const barSchema = componentBaseSchema.extend({
   // The order of the series. A chart has it once it has a breakdown
   // dimension.
   secondarySort: sortSchema.optional(),
+  conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });

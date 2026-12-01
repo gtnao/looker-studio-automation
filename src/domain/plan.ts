@@ -1,6 +1,11 @@
 import type { ChartKind } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
+import {
+  type ConditionalFormat,
+  type FormatExpression,
+  formatRows,
+} from "./conditional-format";
 import type { Component, Dashboard } from "./dashboard";
 import type { ComparisonDateRange, DateRange } from "./date-range";
 import { type Filter, type FilterExpression, filterRows } from "./filter";
@@ -29,11 +34,17 @@ export type Step =
   | { kind: "setDateRange"; range: DateRange }
   | { kind: "setComparisonDateRange"; range: ComparisonDateRange }
   | { kind: "setRanges"; ranges: number[] }
+  | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue };
 
 // A filter as the rows of expressions the editor lays it out in: a row passes
 // when one of its expressions holds, the filter when every row passes.
 export type PlannedFilter = { name: string; rows: FilterExpression[][] };
+
+// A conditional format with its rule as rows of alternatives, as a filter's.
+export type PlannedFormat = Omit<ConditionalFormat, "all"> & {
+  rows: FormatExpression[][];
+};
 
 export type FieldSlot = (
   | (typeof fieldProperties)[number]
@@ -77,6 +88,8 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       ...rangeSteps(component),
       ...setupSteps(component),
       ...optionSteps(["style"], component.style),
+      // The formats color what the style has laid out.
+      ...conditionalFormatSteps(component),
     ],
   };
 }
@@ -164,6 +177,20 @@ function dateRangeSteps(component: Component): Step[] {
     });
   }
   return steps;
+}
+
+function conditionalFormatSteps(component: Component): Step[] {
+  if (
+    !("conditionalFormats" in component) ||
+    component.conditionalFormats == null
+  ) {
+    return [];
+  }
+  const formats = component.conditionalFormats.map((format) => {
+    const { all: _all, ...rest } = format;
+    return { ...rest, rows: formatRows(format) };
+  });
+  return [{ kind: "setConditionalFormats", formats }];
 }
 
 function rangeSteps(component: Component): Step[] {

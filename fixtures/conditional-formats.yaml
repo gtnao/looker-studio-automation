@@ -1,0 +1,58 @@
+# Conditional formats: rules that color the parts of a chart whose values
+# pass them.
+pages:
+  - components:
+      - id: colored_table
+        type: table
+        rect: { x: 50, y: 50, width: 600, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Category, Channel]
+        metrics: [Sales, Profit]
+        conditionalFormats:
+          - all:
+              - { field: Sales, condition: greater_or_equal, value: 100000 }
+              - any:
+                  - { field: Channel, condition: equals, value: Online }
+                  - { field: Channel, condition: starts_with, value: Pa }
+            fontColor: "#ffffff"
+            backgroundColor: "#188038"
+          - all:
+              - { field: Profit, condition: less, value: 10000 }
+            targetField: Profit
+            fontColor: "#d93025"
+          - all:
+              - { field: Category, condition: not_empty }
+              - { field: Category, condition: contains, value: Furn }
+            targetField: Category
+            backgroundColor: "#fef7e0"
+      - id: colored_scorecard
+        type: scorecard
+        rect: { x: 700, y: 50, width: 300, height: 200 }
+        dataSource: lsa_web_traffic
+        metric: Revenue
+        conditionalFormats:
+          - all:
+              - { condition: greater, value: 1000 }
+            fontColor: "#188038"
+            backgroundColor: "#e6f4ea"
+      - id: colored_bars
+        type: column
+        rect: { x: 50, y: 400, width: 600, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+        conditionalFormats:
+          - all:
+              - { field: Sales, condition: greater, value: 1000000 }
+            backgroundColor: "#f9ab00"
+      - id: colored_pivot
+        type: pivot_table
+        rect: { x: 700, y: 300, width: 450, height: 400 }
+        dataSource: lsa_orders
+        rowDimensions: [Category]
+        columnDimensions: [Region]
+        metrics: [Sales]
+        conditionalFormats:
+          - all:
+              - { field: Sales, condition: less_or_equal, value: 50000 }
+            fontColor: "#d93025"

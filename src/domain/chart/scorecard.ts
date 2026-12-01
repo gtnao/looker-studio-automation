@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { conditionalFormatSchema } from "../conditional-format";
 import { comparisonDateRangeSchema } from "../date-range";
 import { componentBaseSchema } from "./base";
 import {
@@ -76,6 +77,7 @@ export const metricScorecardSchema = componentBaseSchema.extend({
   comparisonMetric: z.string().min(1).optional(),
   dateRangeDimension: z.string().min(1).optional(),
   comparisonDateRange: comparisonDateRangeSchema.optional(),
+  conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });
@@ -89,6 +91,7 @@ export const dimensionScorecardSchema = componentBaseSchema.extend({
   dateRangeDimension: z.string().min(1).optional(),
   comparisonDateRange: comparisonDateRangeSchema.optional(),
   sort: sortSchema.optional(),
+  conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   style: styleSchema
     .omit({ compactNumbers: true, progressVisual: true })
     .optional(),

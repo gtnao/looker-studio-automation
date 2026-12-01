@@ -2,7 +2,7 @@ import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
 import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
-import type { FieldSlot, PlannedFilter } from "@/domain/plan";
+import type { FieldSlot, PlannedFilter, PlannedFormat } from "@/domain/plan";
 import type { Rect } from "@/domain/rect";
 
 // The report editor, as the steps of a plan see it. A method answers ok only
@@ -51,6 +51,11 @@ export interface Editor {
   setRanges(args: {
     component: ComponentHandle;
     ranges: number[];
+  }): Promise<EditorResult>;
+  // Makes the chart hold exactly these conditional formats, in this order.
+  setConditionalFormats(args: {
+    component: ComponentHandle;
+    formats: PlannedFormat[];
   }): Promise<EditorResult>;
   setOption(args: {
     component: ComponentHandle;

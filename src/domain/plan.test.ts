@@ -281,6 +281,7 @@ describe("fieldProperties", () => {
       "filters",
       "dateRange",
       "comparisonDateRange",
+      "conditionalFormats",
       "ranges",
       "setup",
       "style",

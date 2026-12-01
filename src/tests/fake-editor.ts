@@ -32,6 +32,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
     setComparisonDateRange: (args) =>
       answer("setComparisonDateRange", args, {}),
     setRanges: (args) => answer("setRanges", args, {}),
+    setConditionalFormats: (args) => answer("setConditionalFormats", args, {}),
     setOption: (args) => answer("setOption", args, {}),
     checkDrawn: (args) => answer("checkDrawn", args, {}),
   };

@@ -17,6 +17,7 @@ import { chartMenuLabels } from "./catalog/chart-menu";
 import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
 import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
+import { setConditionalFormatList } from "./conditional-formats";
 import { chooseDataSource } from "./data-source";
 import { setComparisonDateRange, setDateRange } from "./date-range";
 import { setFieldList } from "./fields";
@@ -125,6 +126,12 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "setup");
         await setRangeList(ranges);
+        return {};
+      }),
+    setConditionalFormats: ({ component, formats }) =>
+      attempt(component.chart, async () => {
+        await focus(component, "style");
+        await setConditionalFormatList(formats);
         return {};
       }),
     checkDrawn: ({ component }) =>

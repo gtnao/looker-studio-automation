@@ -222,8 +222,12 @@ export function colorControl(): Control<string> {
       }
       // Cancel comes first and done last.
       elements(picker, "button").filter(isVisible).at(-1)?.click();
+      // Both go: a picker still closing would be taken for the next color's.
       await waitFor("the color picker to close", () => {
-        return document.querySelector("color-dialog") == null;
+        return (
+          document.querySelector("color-dialog") == null &&
+          document.querySelector("custom-color-picker") == null
+        );
       });
     },
   };

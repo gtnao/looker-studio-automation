@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { conditionalFormatSchema } from "../conditional-format";
 import { comparisonDateRangeSchema } from "../date-range";
 import { componentBaseSchema } from "./base";
 import {
@@ -117,6 +118,7 @@ export const tableSchema = componentBaseSchema.extend({
   dateRangeDimension: z.string().min(1).optional(),
   comparisonDateRange: comparisonDateRangeSchema.optional(),
   sort: z.array(sortSchema).min(1).optional(),
+  conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });

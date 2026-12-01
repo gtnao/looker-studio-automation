@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { conditionalFormatSchema } from "../conditional-format";
 import { componentBaseSchema } from "./base";
 import {
   barScalings,
@@ -90,6 +91,7 @@ export const pivotTableSchema = componentBaseSchema.extend({
   rowSort: sortSchema.optional(),
   // Columns sort by a metric.
   columnSort: sortSchema.optional(),
+  conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });
