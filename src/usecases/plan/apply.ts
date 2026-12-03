@@ -42,6 +42,17 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
           : await deps.editor.checkDrawn({ component });
       components.push({ ...rest, drawn });
     }
+    for (const step of page.groups ?? []) {
+      const handles = step.components.map(
+        (id) => applied.find((one) => one.id === id)?.component,
+      );
+      const placed = handles.filter((handle) => handle != null);
+      const outcome =
+        placed.length === handles.length
+          ? await deps.editor.groupComponents({ components: placed })
+          : notPlaced;
+      report.push({ step, outcome });
+    }
   }
   for (const step of input.plan.names) {
     const outcome = await deps.editor.namePage({
@@ -118,6 +129,8 @@ function applyStep(
       return editor.setRanges({ component, ranges: step.ranges });
     case "setConditionalFormats":
       return editor.setConditionalFormats({ component, formats: step.formats });
+    case "group":
+      return Promise.resolve(notGrouped);
     case "makeReportLevel":
       return editor.makeReportLevel({ component });
     case "setValueColors":
@@ -135,4 +148,9 @@ function applyStep(
   }
 }
 
+// A group is of several components: it is not a step of one.
+const notGrouped = {
+  ok: false,
+  message: "A group is made of a page's components, not of one",
+} as const;
 const notPlaced = { ok: false, message: "The chart was not placed" } as const;

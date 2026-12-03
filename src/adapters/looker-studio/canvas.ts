@@ -79,6 +79,52 @@ export async function insertImage(args: {
 // Selects a component afresh. The panel keeps the properties of the picture
 // selected before when the editor selects a new picture by itself.
 export async function reselectComponent(id: string): Promise<void> {
+  await selectNothing();
+  await selectComponent(id);
+}
+
+// Selects exactly these components, together.
+export async function selectComponents(ids: string[]): Promise<void> {
+  await selectNothing();
+  for (const [index, id] of ids.entries()) {
+    const { target, point: center } = ownPoint(id);
+    // A click with Shift held adds to what is selected.
+    const keys = { shift: index > 0 };
+    dispatchMouse(target, "mousedown", center, keys);
+    dispatchMouse(target, "mouseup", center, keys);
+    dispatchMouse(target, "click", center, keys);
+    await waitFor(`chart ${id} to be selected`, () => isSelected(id));
+  }
+  await waitFor("the components to be selected together", () =>
+    ids.every(isSelected),
+  );
+}
+
+// A point of a component that nothing lies over: a panel behind a chart is
+// clicked beside the chart, not through it.
+function ownPoint(id: string): {
+  target: Element;
+  point: { x: number; y: number };
+} {
+  const element = componentElement(id);
+  const box = element.getBoundingClientRect();
+  const steps = [0.5, 0.1, 0.9, 0.3, 0.7];
+  for (const across of steps) {
+    for (const down of steps) {
+      const point = {
+        x: box.x + box.width * across,
+        y: box.y + box.height * down,
+      };
+      const target = document.elementFromPoint(point.x, point.y);
+      if (target != null && element.contains(target)) {
+        return { target, point };
+      }
+    }
+  }
+  throw new Error(`Chart ${id} is covered, or outside the window`);
+}
+
+async function selectNothing(): Promise<void> {
   const canvas = document.querySelector<HTMLElement>(canvasSelector);
   if (canvas == null) {
     throw new Error("The report has no canvas");
@@ -105,8 +151,9 @@ export async function reselectComponent(id: string): Promise<void> {
   dispatchMouse(target, "mousedown", bare);
   dispatchMouse(target, "mouseup", bare);
   dispatchMouse(target, "click", bare);
-  await waitFor(`chart ${id} to be let go`, () => !isSelected(id));
-  await selectComponent(id);
+  await waitFor("the selection to be let go", () => {
+    return document.querySelector(`${componentSelector}.selected`) == null;
+  });
 }
 
 // Drags a selected component to a rect: its far corner first, to size it,

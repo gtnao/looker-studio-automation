@@ -6,7 +6,7 @@ import {
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
-import { makeReportLevel } from "./arrange";
+import { groupSelected, makeReportLevel } from "./arrange";
 import {
   componentError,
   componentRect,
@@ -15,6 +15,7 @@ import {
   insertImage,
   reselectComponent,
   selectComponent,
+  selectComponents,
 } from "./canvas";
 import { type Binding, bindingAt } from "./catalog/binding";
 import { chartMenuLabels } from "./catalog/chart-menu";
@@ -205,6 +206,14 @@ export function createLookerStudioEditor(): Editor {
         await dismissOverlays();
         await selectComponent(component.id);
         await makeReportLevel();
+        return {};
+      }),
+    groupComponents: ({ components }) =>
+      tryTo(async () => {
+        await dismissOverlays();
+        await requests.idle();
+        await selectComponents(components.map((component) => component.id));
+        await groupSelected();
         return {};
       }),
     checkDrawn: ({ component }) =>

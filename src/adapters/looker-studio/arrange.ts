@@ -1,6 +1,6 @@
 import { arrangeMenu } from "./catalog/report";
 import { elements, isVisible, pressEscape, textOf } from "./dom";
-import { waitFor } from "./wait";
+import { sleep, waitFor } from "./wait";
 
 // Puts the selected component on every page of the report.
 export async function makeReportLevel(): Promise<void> {
@@ -24,6 +24,30 @@ export async function makeReportLevel(): Promise<void> {
   }
 }
 
+// Makes one group of the components selected.
+export async function groupSelected(): Promise<void> {
+  // The menu takes a moment to follow what has just been selected.
+  let before = await openArrangeMenu();
+  for (let attempt = 1; isOff(before[arrangeMenu.group]); attempt++) {
+    pressEscape();
+    await waitFor("the menu to shut", () => items().length === 0);
+    if (attempt === attempts) {
+      throw new Error("The editor does not offer to group what is selected");
+    }
+    await sleep(menuWait);
+    before = await openArrangeMenu();
+  }
+  before[arrangeMenu.group]?.click();
+  await waitFor("the menu to shut", () => items().length === 0);
+  const after = await openArrangeMenu();
+  const done = !isOff(after[arrangeMenu.ungroup]);
+  pressEscape();
+  await waitFor("the menu to shut", () => items().length === 0);
+  if (!done) {
+    throw new Error("The components were not grouped");
+  }
+}
+
 async function openArrangeMenu(): Promise<HTMLElement[]> {
   const menu = elements(document, "menu-bar button")
     .filter(isVisible)
@@ -34,7 +58,7 @@ async function openArrangeMenu(): Promise<HTMLElement[]> {
   menu.click();
   return waitFor("the arrange menu", () => {
     const shown = items();
-    return shown.length > arrangeMenu.toPageLevel ? shown : null;
+    return shown.length > arrangeMenu.ungroup ? shown : null;
   });
 }
 
@@ -51,3 +75,6 @@ function isOff(item: HTMLElement | undefined): boolean {
     (item as HTMLButtonElement).disabled === true
   );
 }
+
+const attempts = 4;
+const menuWait = 500;

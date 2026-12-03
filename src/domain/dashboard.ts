@@ -79,6 +79,9 @@ const pageSchema = z.strictObject({
   // The name the page has in the report's list of pages.
   name: z.string().min(1).optional(),
   components: z.array(componentSchema),
+  // Components the editor moves and arranges as one, each group a list of
+  // their ids.
+  groups: z.array(z.array(z.string().min(1)).min(2)).optional(),
 });
 
 export const dashboardSchema = z
@@ -106,6 +109,25 @@ export const dashboardSchema = z
       }
     }
     for (const [pageIndex, page] of dashboard.pages.entries()) {
+      const ids = page.components.map((component) => component.id);
+      const grouped = (page.groups ?? []).flat();
+      for (const [groupIndex, group] of (page.groups ?? []).entries()) {
+        for (const [position, id] of group.entries()) {
+          if (!ids.includes(id)) {
+            context.addIssue({
+              code: "custom",
+              path: ["pages", pageIndex, "groups", groupIndex, position],
+              message: `The page has no component ${id}`,
+            });
+          } else if (grouped.indexOf(id) !== grouped.lastIndexOf(id)) {
+            context.addIssue({
+              code: "custom",
+              path: ["pages", pageIndex, "groups", groupIndex, position],
+              message: `Component ${id} is grouped twice`,
+            });
+          }
+        }
+      }
       for (const [index, component] of page.components.entries()) {
         const used = "filters" in component ? (component.filters ?? []) : [];
         for (const [position, name] of used.entries()) {

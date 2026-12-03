@@ -358,6 +358,42 @@ describe("an image", () => {
   });
 });
 
+describe("a group", () => {
+  const page = {
+    components: [
+      {
+        id: "panel",
+        type: "rectangle",
+        rect: { x: 50, y: 50, width: 300, height: 200 },
+      },
+      {
+        id: "note",
+        type: "text",
+        rect: { x: 50, y: 50, width: 300, height: 50 },
+        text: "Sales",
+      },
+    ],
+  };
+
+  it("is made once the page's components are placed", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [{ ...page, groups: [["panel", "note"]] }],
+    });
+
+    expect(planDashboard(dashboard).pages[0]?.groups).toEqual([
+      { kind: "group", components: ["panel", "note"] },
+    ]);
+  });
+
+  it("names only components of its page", () => {
+    const parsed = dashboardSchema.safeParse({
+      pages: [{ ...page, groups: [["panel", "missing"]] }],
+    });
+
+    expect(parsed.success).toBe(false);
+  });
+});
+
 describe("fieldProperties", () => {
   // A property the plan does not know would be validated and then dropped.
   it.each(

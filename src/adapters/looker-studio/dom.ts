@@ -17,6 +17,7 @@ export function dispatchMouse(
   target: Element,
   type: "mousedown" | "mousemove" | "mouseup" | "click",
   point: { x: number; y: number },
+  keys: { shift?: boolean } = {},
 ): void {
   target.dispatchEvent(
     new MouseEvent(type, {
@@ -27,6 +28,7 @@ export function dispatchMouse(
       clientX: point.x,
       clientY: point.y,
       button: 0,
+      shiftKey: keys.shift === true,
       buttons: type === "mousedown" || type === "mousemove" ? 1 : 0,
       // The editor ignores a click whose detail is 0, taking it for one a
       // screen reader made.

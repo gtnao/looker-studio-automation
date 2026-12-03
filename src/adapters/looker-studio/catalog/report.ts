@@ -81,7 +81,13 @@ export const pagesMenu = { menu: "ページ", newPage: 0, pageList: 4 };
 
 // The menu bar's menu for arranging what is selected, by its label, and where
 // its items are in it.
-export const arrangeMenu = { menu: "配置", toReportLevel: 4, toPageLevel: 5 };
+export const arrangeMenu = {
+  menu: "配置",
+  toReportLevel: 4,
+  toPageLevel: 5,
+  group: 6,
+  ungroup: 7,
+};
 
 // The theme is chosen from a row of pictures, which carry only the theme's
 // name in the editor's language: they are told apart by their order.

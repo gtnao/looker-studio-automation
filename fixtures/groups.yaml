@@ -1,0 +1,23 @@
+# A panel, its heading and its chart, grouped so the editor moves them as one.
+pages:
+  - components:
+      - id: panel
+        type: rectangle
+        rect: { x: 50, y: 50, width: 600, height: 450 }
+        style:
+          color: "#f3f3f3"
+      - id: heading
+        type: text
+        rect: { x: 100, y: 50, width: 400, height: 50 }
+        text: Sales by category
+      - id: sales_by_category
+        type: column
+        rect: { x: 100, y: 150, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+      - id: loose
+        type: circle
+        rect: { x: 750, y: 50, width: 100, height: 100 }
+    groups:
+      - [panel, heading, sales_by_category]

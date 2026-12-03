@@ -34,6 +34,8 @@ export type ValueColor = { value: string; color: string };
 export type PagePlan = {
   steps: Extract<Step, { kind: "addPage" }>[];
   components: ComponentPlan[];
+  // Taken once the components are placed: each names components by id.
+  groups?: Extract<Step, { kind: "group" }>[];
 };
 
 export type ComponentPlan = {
@@ -60,6 +62,7 @@ export type Step =
   | { kind: "setOption"; path: OptionPath; value: OptionValue }
   | { kind: "setValueColors"; colors: ValueColor[] }
   | { kind: "makeReportLevel" }
+  | { kind: "group"; components: string[] }
   | { kind: "addPage" }
   // `page` counts from 1.
   | { kind: "namePage"; page: number; name: string };
@@ -100,6 +103,13 @@ export function planDashboard(dashboard: Dashboard): Plan {
       components: page.components.map((component) =>
         planComponent(component, dashboard.filters ?? []),
       ),
+      ...(page.groups == null
+        ? {}
+        : {
+            groups: page.groups.map(
+              (components) => ({ kind: "group", components }) as const,
+            ),
+          }),
     })),
     names: dashboard.pages.flatMap((page, index) =>
       page.name == null

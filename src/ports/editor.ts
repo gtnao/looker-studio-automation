@@ -83,6 +83,10 @@ export interface Editor {
   }): Promise<EditorResult>;
   // Puts the component on every page of the report.
   makeReportLevel(args: { component: ComponentHandle }): Promise<EditorResult>;
+  // Makes one group of these components, which are on the page shown.
+  groupComponents(args: {
+    components: ComponentHandle[];
+  }): Promise<EditorResult>;
   setOption(args: {
     component: ComponentHandle;
     path: OptionPath;
