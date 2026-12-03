@@ -1,5 +1,11 @@
 import type { FieldEdit } from "@/domain/field-edit";
-import { fieldEditDropdowns, metricDropdownCount } from "./catalog/field-edit";
+import { numericTypes } from "@/domain/field-edit-choice";
+import {
+  customFormat,
+  dataTypeDropdown,
+  fieldEditDropdowns,
+  metricDropdownCount,
+} from "./catalog/field-edit";
 import { elements, isVisible, pressEscape, textOf, typeInto } from "./dom";
 import { cellNow } from "./panel";
 import { waitFor } from "./wait";
@@ -19,6 +25,9 @@ export async function editField(
     document.querySelector<HTMLElement>(editorSelector),
   );
   try {
+    if (edit.dataType != null) {
+      await chooseDataType(editor, edit.dataType);
+    }
     for (const key of Object.keys(fieldEditDropdowns) as Array<
       keyof typeof fieldEditDropdowns
     >) {
@@ -27,6 +36,9 @@ export async function editField(
         const { dropdown, values } = fieldEditDropdowns[key];
         await choose(editor, dropdown, values.indexOf(wanted), key);
       }
+    }
+    if (edit.customFormat != null) {
+      await writeCustomFormat(editor, edit.customFormat);
     }
     if (edit.name != null) {
       typeInto(required(editor, "input") as HTMLInputElement, edit.name);
@@ -70,6 +82,56 @@ async function choose(
   chosen.click();
   await waitFor(`the ${what} to read ${label}`, () => {
     return textOf(button()).includes(label);
+  });
+}
+
+// The type is chosen from a second menu, which the first one's item opens.
+async function chooseDataType(
+  editor: HTMLElement,
+  dataType: string,
+): Promise<void> {
+  const button = () =>
+    elements(editor, "button.dropdown-button")[dataTypeDropdown.dropdown];
+  const numeric = (numericTypes as readonly string[]).indexOf(dataType);
+  await waitFor("the last menu to close", () => openMenus().length === 0);
+  button()?.click();
+  const group = await waitFor("the kinds of type", () => {
+    return openMenus()[0]?.[
+      numeric === -1 ? dataTypeDropdown.currency : dataTypeDropdown.numeric
+    ];
+  });
+  group.click();
+  const chosen = await waitFor(`type ${dataType}`, () => {
+    const items = openMenus()[1] ?? [];
+    return numeric === -1
+      ? // A currency reads as its code, a dash and its name.
+        items.find((item) => textOf(item).startsWith(`${dataType} - `))
+      : items[numeric];
+  });
+  chosen.click();
+  await waitFor("the menus to close", () => openMenus().length === 0);
+}
+
+// Opens the dialog for a pattern, writes the pattern and applies it.
+async function writeCustomFormat(
+  editor: HTMLElement,
+  pattern: string,
+): Promise<void> {
+  await waitFor("the last menu to close", () => openMenus().length === 0);
+  elements(editor, "button.dropdown-button")[customFormat.dropdown]?.click();
+  const item = await waitFor("the choices of format", () => {
+    // The pattern is the last choice, after the ready-made formats, of which
+    // a currency has fewer.
+    return openMenus()[0]?.at(-1);
+  });
+  item.click();
+  const dialog = await waitFor("the format dialog", () =>
+    document.querySelector<HTMLElement>(customFormat.dialog),
+  );
+  typeInto(required(dialog, "input") as HTMLInputElement, pattern);
+  required(dialog, customFormat.apply).click();
+  await waitFor("the format dialog to close", () => {
+    return document.querySelector(customFormat.dialog) == null;
   });
 }
 

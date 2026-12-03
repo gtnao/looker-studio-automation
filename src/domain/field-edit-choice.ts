@@ -34,6 +34,10 @@ export const runningCalculations = [
   "running_delta_percent",
 ] as const;
 
+// The types a number can be shown as, besides a currency. In the order of
+// the editor's menu.
+export const numericTypes = ["number", "percent", "duration"] as const;
+
 export const numberFormats = [
   "default",
   "number_0",

@@ -6,7 +6,10 @@ import {
   runningCalculations,
 } from "@/domain/field-edit-choice";
 
-type Choice = Exclude<keyof FieldEdit, "field" | "name">;
+type Choice = Exclude<
+  keyof FieldEdit,
+  "field" | "name" | "dataType" | "customFormat"
+>;
 
 // Where each choice is in a metric's editor: which of the editor's dropdowns
 // it is, counted from the top, and the values in the order of that
@@ -27,3 +30,15 @@ export const fieldEditDropdowns: Record<
 // How many dropdowns the editor of a field used as a metric has. A
 // dimension's has fewer, and none of the choices above.
 export const metricDropdownCount = 5;
+
+// The dropdown of the field's type: its menu opens a second one, of the
+// numeric types or of the currencies.
+export const dataTypeDropdown = { dropdown: 0, numeric: 0, currency: 1 };
+
+// The format dropdown, whose last item opens the dialog for a pattern, and
+// the dialog's parts.
+export const customFormat = {
+  dropdown: 1,
+  dialog: "mat-dialog-container",
+  apply: ".apply-btn",
+};

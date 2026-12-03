@@ -28,11 +28,21 @@ pages:
               name: Running quantity,
               runningCalculation: running_sum,
             }
-          - { field: Cost, aggregation: maximum, format: financial_2 }
+          - {
+              field: Cost,
+              aggregation: maximum,
+              dataType: USD,
+              customFormat: "#,##0.0",
+            }
       - id: edited_scorecard
         type: scorecard
         rect: { x: 800, y: 50, width: 300, height: 200 }
         dataSource: lsa_orders
         metric: Quantity
         fieldEdits:
-          - { field: Quantity, name: Typical quantity, aggregation: median }
+          - {
+              field: Quantity,
+              name: Typical quantity,
+              aggregation: median,
+              dataType: percent,
+            }
