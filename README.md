@@ -54,8 +54,15 @@ pages:
 
 A component's `type` is a chart (49 kinds, `fixtures/table.yaml` to
 `fixtures/google-map.yaml`), a control (`fixtures/controls.yaml`), a text
-(`fixtures/text.yaml`) or a shape (`fixtures/shapes.yaml`). Rects lie on a
-grid of 50 pixels.
+(`fixtures/text.yaml`), a shape (`fixtures/shapes.yaml`) or an image
+(`fixtures/image.yaml`). Rects lie on a grid of 50 pixels.
+
+A component marked `reportLevel: true` is shown on every page
+(`fixtures/report-level.yaml`), and a page's `groups` name the components the
+editor moves as one (`fixtures/groups.yaml`). A chart's `calculatedFields` are
+fields worked out by a formula, which its lists of fields name like any other
+(`fixtures/field-edits.yaml`). `viewMode` sets what a viewer sees around the
+pages (`fixtures/view-mode.yaml`).
 
 The data sources a definition names must already be added to the report. The
 script changes the report it is run in and nothing else.
