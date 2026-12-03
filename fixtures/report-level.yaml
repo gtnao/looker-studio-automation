@@ -1,0 +1,30 @@
+# A heading and a date range control put on every page of the report, from
+# the page they are defined on.
+pages:
+  - name: Sales
+    components:
+      - id: heading
+        type: text
+        rect: { x: 50, y: 50, width: 400, height: 50 }
+        text: Weekly review
+        reportLevel: true
+        style:
+          fontSize: 24
+      - id: period
+        type: date_range_control
+        rect: { x: 500, y: 50, width: 300, height: 50 }
+        reportLevel: true
+      - id: sales_by_category
+        type: column
+        rect: { x: 50, y: 150, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+  - name: Traffic
+    components:
+      - id: sessions
+        type: time_series
+        rect: { x: 50, y: 150, width: 500, height: 300 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Sessions]

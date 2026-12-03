@@ -59,6 +59,7 @@ export type Step =
   | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue }
   | { kind: "setValueColors"; colors: ValueColor[] }
+  | { kind: "makeReportLevel" }
   | { kind: "addPage" }
   // `page` counts from 1.
   | { kind: "namePage"; page: number; name: string };
@@ -153,6 +154,10 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       ...rangeSteps(component),
       // The formats color what the style has laid out.
       ...conditionalFormatSteps(component),
+      // Last, so that everything else is set with the component on its page.
+      ...(component.reportLevel === true
+        ? [{ kind: "makeReportLevel" } as const]
+        : []),
     ],
   };
 }

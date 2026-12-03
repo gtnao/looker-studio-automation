@@ -118,6 +118,8 @@ function applyStep(
       return editor.setRanges({ component, ranges: step.ranges });
     case "setConditionalFormats":
       return editor.setConditionalFormats({ component, formats: step.formats });
+    case "makeReportLevel":
+      return editor.makeReportLevel({ component });
     case "setValueColors":
       return editor.setValueColors({ colors: step.colors });
     case "addPage":

@@ -375,6 +375,7 @@ describe("fieldProperties", () => {
       "dataSource",
       "text",
       "url",
+      "reportLevel",
       "filters",
       "dateRange",
       "comparisonDateRange",

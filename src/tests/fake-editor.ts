@@ -38,6 +38,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
     editField: (args) => answer("editField", args, {}),
     setRanges: (args) => answer("setRanges", args, {}),
     setConditionalFormats: (args) => answer("setConditionalFormats", args, {}),
+    makeReportLevel: (args) => answer("makeReportLevel", args, {}),
     setOption: (args) => answer("setOption", args, {}),
     checkDrawn: (args) => answer("checkDrawn", args, {}),
   };

@@ -81,6 +81,8 @@ export interface Editor {
     component: ComponentHandle;
     formats: PlannedFormat[];
   }): Promise<EditorResult>;
+  // Puts the component on every page of the report.
+  makeReportLevel(args: { component: ComponentHandle }): Promise<EditorResult>;
   setOption(args: {
     component: ComponentHandle;
     path: OptionPath;
