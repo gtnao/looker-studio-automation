@@ -20,6 +20,7 @@ import {
   backgroundSchema,
   chartHeaderSchema,
   colorSchema,
+  fontFamilySchema,
   fontSizeSchema,
   titleSchema,
 } from "./style";
@@ -99,8 +100,16 @@ const styleSchema = options({
       decimalPrecision: z.enum(decimalPrecisions),
       color: colorSchema,
       showNumber: z.boolean(),
+      // A bar's target: a line drawn across it at a value.
       showTarget: z.boolean(),
+      targetValue: z.number(),
+      targetColor: colorSchema,
+      // A bar's axis, drawn under the column.
       showAxis: z.boolean(),
+      axisFontFamily: fontFamilySchema,
+      axisFontColor: colorSchema,
+      axisCompactNumbers: z.boolean(),
+      axisDecimalPrecision: z.enum(decimalPrecisions),
     }),
   ),
   background: backgroundSchema,

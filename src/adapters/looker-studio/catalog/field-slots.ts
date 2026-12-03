@@ -143,7 +143,7 @@ export const sortLayouts: Record<
       direction: "secondarySortDir",
     },
   },
-  time_series: {},
+  time_series: { primary: singleSort },
   area: { primary: singleSort },
   pie: { primary: singleSort },
   combo: { primary: singleSort },

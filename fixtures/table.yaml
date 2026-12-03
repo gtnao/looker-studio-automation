@@ -73,7 +73,13 @@ pages:
               color: "#0f9d58"
               showNumber: true
               showTarget: true
+              targetValue: 250000
+              targetColor: "#d93025"
               showAxis: true
+              axisFontFamily: Roboto
+              axisFontColor: "#1a73e8"
+              axisCompactNumbers: false
+              axisDecimalPrecision: "1"
             - type: heatmap
               alignment: left
               compactNumbers: true

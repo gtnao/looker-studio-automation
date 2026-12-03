@@ -1,8 +1,16 @@
-import type { missingDataLines } from "@/domain/chart/choices";
+import {
+  type areaColorings,
+  type missingDataLines,
+  seriesCounts,
+} from "@/domain/chart/choices";
 import type { TimeSeriesOptions } from "@/domain/chart/time-series";
 import {
+  colorControl,
   fieldSelectControl,
   numberControl,
+  numberSelectControl,
+  pressControl,
+  radioControl,
   selectControl,
   switchControl,
 } from "../controls";
@@ -22,6 +30,7 @@ import {
 import {
   backgroundBindings,
   chartHeaderBindings,
+  rowEndControl,
   titleBindings,
 } from "./style";
 
@@ -31,6 +40,12 @@ export const timeSeriesBindings: Bindings<TimeSeriesOptions> = {
     defaultDrillDownLevel: setup("defaultDimension", fieldSelectControl()),
     optionalMetrics: setup("metricSelectorToggle", switchControl()),
     metricSliders: setup("metricSliderToggle", switchControl()),
+    series: {
+      from: setup("breakdownTopOrBottom", rowEndControl()),
+      showAll: setup("breakdownMaxRows", pressControl()),
+      count: setup("breakdownRowsToDisplay", numberSelectControl(seriesCounts)),
+      groupOthers: setup("includeBreakdownOthers", switchControl()),
+    },
     interactions: {
       crossFilter: setup("applyFilter", switchControl()),
       zoom: setup("enableZoom", switchControl()),
@@ -48,6 +63,16 @@ export const timeSeriesBindings: Bindings<TimeSeriesOptions> = {
       }),
     ),
     smooth: style("smoothCurve", switchControl()),
+    coloring: {
+      by: style(
+        "coordinatedColoring",
+        radioControl<(typeof areaColorings)[number]>({
+          position: "position",
+          dimension_value: "content",
+        }),
+      ),
+      othersColor: style("othersColor", colorControl()),
+    },
     axes: {
       ...axesBindings,
       xRange: style("hAxisBoundOptions", xAxisRangeControl()),

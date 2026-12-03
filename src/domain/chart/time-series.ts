@@ -11,10 +11,23 @@ import {
   xAxisSchema,
   yAxisSchema,
 } from "./cartesian";
-import { missingDataLines, xAxisRanges, zoomActions } from "./choices";
+import {
+  areaColorings,
+  missingDataLines,
+  rowEnds,
+  seriesCounts,
+  xAxisRanges,
+  zoomActions,
+} from "./choices";
 import { chartFamilies } from "./kind";
-import { options } from "./options";
-import { backgroundSchema, chartHeaderSchema, titleSchema } from "./style";
+import { choice, options } from "./options";
+import { sortSchema } from "./sort";
+import {
+  backgroundSchema,
+  chartHeaderSchema,
+  colorSchema,
+  titleSchema,
+} from "./style";
 
 export type TimeSeries = z.infer<typeof timeSeriesSchema>;
 
@@ -25,6 +38,13 @@ const setupSchema = options({
   defaultDrillDownLevel: z.string().min(1),
   optionalMetrics: z.boolean(),
   metricSliders: z.boolean(),
+  // Which series are drawn, of those the breakdown dimension has.
+  series: options({
+    from: z.enum(rowEnds),
+    showAll: z.boolean(),
+    count: choice(seriesCounts),
+    groupOthers: z.boolean(),
+  }),
   interactions: options({
     crossFilter: z.boolean(),
     zoom: z.boolean(),
@@ -37,6 +57,11 @@ const styleSchema = options({
   series: z.array(seriesSchema),
   missingData: z.enum(missingDataLines),
   smooth: z.boolean(),
+  // How the breakdown dimension's series take their colours.
+  coloring: options({
+    by: z.enum(areaColorings),
+    othersColor: colorSchema,
+  }),
   axes: axesSchema.extend({
     xRange: z.enum(xAxisRanges).optional(),
   }),
@@ -68,6 +93,9 @@ export const timeSeriesSchema = componentBaseSchema.extend({
   optionalMetrics: z.array(z.string().min(1)).min(1).optional(),
   dateRangeDimension: z.string().min(1).optional(),
   comparisonDateRange: comparisonDateRangeSchema.optional(),
+  // Orders the breakdown dimension's series, which decides the ones drawn
+  // when setup.series keeps only some.
+  sort: sortSchema.optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });

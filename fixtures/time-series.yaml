@@ -97,13 +97,21 @@ pages:
         dimension: Order Date
         breakdownDimension: Channel
         metrics: [Sales]
+        sort: { field: Channel, direction: ascending }
         setup:
           metricSliders: true
+          series:
+            from: bottom
+            count: 3
+            groupOthers: true
         style:
           series:
             - lineWeight: auto
           missingData: break
           smooth: false
+          coloring:
+            by: position
+            othersColor: "#9aa0a6"
           axes:
             show: false
             xRange: date_range
