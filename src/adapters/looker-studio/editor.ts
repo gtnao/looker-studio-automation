@@ -10,14 +10,19 @@ import {
   componentError,
   componentRect,
   drawChart,
+  fitRect,
+  insertImage,
+  reselectComponent,
   selectComponent,
 } from "./canvas";
 import { type Binding, bindingAt } from "./catalog/binding";
 import { chartMenuLabels } from "./catalog/chart-menu";
 import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
+import { keepProportionsCell } from "./catalog/image";
 import { optionBindings } from "./catalog/options";
 import { reportBindings } from "./catalog/report";
 import { setConditionalFormatList } from "./conditional-formats";
+import { switchControl } from "./controls";
 import { chooseDataSource } from "./data-source";
 import { setComparisonDateRange, setDateRange } from "./date-range";
 import { editField } from "./field-edit";
@@ -29,6 +34,7 @@ import {
   cellNow,
   fieldCount,
   findCell,
+  hideReportPanel,
   openTab,
   type PanelTab,
   showItemOf,
@@ -73,9 +79,44 @@ export function createLookerStudioEditor(): Editor {
     return result;
   };
   return {
-    addChart: ({ chart, rect }) =>
+    addChart: ({ chart, rect, imageUrl }) =>
       attempt(chart, async () => {
         await dismissOverlays();
+        if (imageUrl != null) {
+          await requests.idle();
+          const id = await insertImage({
+            menu: chartMenuLabels[chart],
+            url: imageUrl,
+            rect,
+          });
+          const component = { id, chart };
+          // Held to the picture's proportions, the rect takes no other.
+          await hideReportPanel();
+          await reselectComponent(id);
+          await focus(component, "setup");
+          // The panel takes a moment to turn from the picture before this
+          // one to the new one.
+          await sleep(drawWait);
+          const kept = () => {
+            const cell = cellNow(keepProportionsCell);
+            return cell == null || switchControl().read(cell) === true;
+          };
+          if (kept()) {
+            await switchControl().set(
+              await findCell(keepProportionsCell),
+              false,
+            );
+            await waitFor(
+              "the picture to be let out of its proportions",
+              () => {
+                return !kept();
+              },
+            );
+          }
+          await fitRect(id, rect);
+          expectRect(id, rect);
+          return { component };
+        }
         // The chart before this one is left to finish redrawing: the editor
         // drops out of drawing a new chart when another redraws under it.
         await requests.idle();

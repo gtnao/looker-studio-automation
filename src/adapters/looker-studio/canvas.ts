@@ -1,7 +1,7 @@
 import { gridSize } from "@/domain/grid";
 import type { Rect } from "@/domain/rect";
 import type { MenuEntry } from "./catalog/chart-menu";
-import { dispatchMouse, elements, isVisible, textOf } from "./dom";
+import { dispatchMouse, elements, isVisible, textOf, typeInto } from "./dom";
 import { sleep, waitFor } from "./wait";
 
 // Draws a new chart on the canvas and answers the id the editor gave it. The
@@ -28,6 +28,158 @@ export async function drawChart(args: {
       }
     }
   }
+}
+
+// Puts a picture on the canvas and answers the id the editor gave it. The
+// editor places a picture itself, at the picture's own size, and leaves it
+// selected.
+export async function insertImage(args: {
+  menu: MenuEntry;
+  url: string;
+  rect: Rect;
+}): Promise<string> {
+  const before = new Set(componentIds());
+  // The editor puts the picture in the middle of what is on screen, so the
+  // rect is brought there first: the drags that follow then stay on screen.
+  const canvas = document.querySelector<HTMLElement>(canvasSelector);
+  if (canvas != null) {
+    bringIntoView(canvas, args.rect);
+  }
+  await pickKind(args.menu);
+  const dialog = await waitFor("the image dialog", () =>
+    document.querySelector<HTMLElement>(dialogSelector),
+  );
+  const input = dialog.querySelector<HTMLInputElement>("input");
+  const insert = dialog.querySelector<HTMLElement>(insertSelector);
+  if (input == null || insert == null) {
+    throw new Error("The image dialog has no address field");
+  }
+  typeInto(input, args.url);
+  // The dialog takes the click once it has taken the address in.
+  await waitFor("the image dialog to close", () => {
+    if (document.querySelector(dialogSelector) == null) {
+      return true;
+    }
+    const box = insert.getBoundingClientRect();
+    const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    dispatchMouse(insert, "mousedown", center);
+    dispatchMouse(insert, "mouseup", center);
+    dispatchMouse(insert, "click", center);
+    return false;
+  });
+  const id = await waitFor(
+    "the new image",
+    () => componentIds().find((candidate) => !before.has(candidate)),
+    newChartWait,
+  );
+  await waitFor(`image ${id} to be selected`, () => isSelected(id));
+  return id;
+}
+
+// Selects a component afresh. The panel keeps the properties of the picture
+// selected before when the editor selects a new picture by itself.
+export async function reselectComponent(id: string): Promise<void> {
+  const canvas = document.querySelector<HTMLElement>(canvasSelector);
+  if (canvas == null) {
+    throw new Error("The report has no canvas");
+  }
+  const box = canvas.getBoundingClientRect();
+  const right = Math.min(box.right, window.innerWidth);
+  const bottom = Math.min(box.bottom, window.innerHeight);
+  const left = Math.max(box.left, 0);
+  const top = Math.max(box.top, 0);
+  // A click on the canvas where it is bare selects nothing.
+  const bare = [
+    { x: right - blankInset, y: bottom - blankInset },
+    { x: left + blankInset, y: bottom - blankInset },
+    { x: right - blankInset, y: top + blankInset },
+    { x: left + blankInset, y: top + blankInset },
+  ].find((point) => {
+    const target = document.elementFromPoint(point.x, point.y);
+    return target != null && target.closest(frameSelector) == null;
+  });
+  if (bare == null) {
+    throw new Error("No part of the canvas on screen is bare");
+  }
+  const target = document.elementFromPoint(bare.x, bare.y) as Element;
+  dispatchMouse(target, "mousedown", bare);
+  dispatchMouse(target, "mouseup", bare);
+  dispatchMouse(target, "click", bare);
+  await waitFor(`chart ${id} to be let go`, () => !isSelected(id));
+  await selectComponent(id);
+}
+
+// Drags a selected component to a rect: its far corner first, to size it,
+// then the whole of it, to where it belongs.
+export async function fitRect(id: string, rect: Rect): Promise<void> {
+  const canvas = document.querySelector<HTMLElement>(canvasSelector);
+  if (canvas == null) {
+    throw new Error("The report has no canvas");
+  }
+  const frame = () => {
+    const element = componentElement(id).closest<HTMLElement>(frameSelector);
+    if (element == null) {
+      throw new Error(`Chart ${id} has no frame`);
+    }
+    return element;
+  };
+  const zoom = () =>
+    canvas.getBoundingClientRect().width /
+    Number.parseFloat(canvas.style.width);
+
+  const placed = componentRect(id);
+  bringIntoView(canvas, {
+    ...placed,
+    width: Math.max(placed.width, rect.width),
+    height: Math.max(placed.height, rect.height),
+  });
+  await sleep(scrollWait);
+  let box = frame().getBoundingClientRect();
+  const corner = { x: box.right, y: box.bottom };
+  await drag(corner, {
+    x: box.left + rect.width * zoom(),
+    y: box.top + rect.height * zoom(),
+  });
+
+  const sized = componentRect(id);
+  const left = Math.min(sized.x, rect.x);
+  const top = Math.min(sized.y, rect.y);
+  bringIntoView(canvas, {
+    x: left,
+    y: top,
+    width: Math.max(sized.x, rect.x) + rect.width - left,
+    height: Math.max(sized.y, rect.y) + rect.height - top,
+  });
+  await sleep(scrollWait);
+  box = frame().getBoundingClientRect();
+  const origin = canvas.getBoundingClientRect();
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await drag(center, {
+    x: origin.x + (rect.x + rect.width / 2) * zoom(),
+    y: origin.y + (rect.y + rect.height / 2) * zoom(),
+  });
+}
+
+// A drag of whatever is at a point of the window to another.
+async function drag(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+): Promise<void> {
+  const target = document.elementFromPoint(from.x, from.y);
+  if (target == null) {
+    throw new Error("Nothing is at the start of the drag");
+  }
+  dispatchMouse(target, "mousedown", from);
+  await sleep(100);
+  for (let step = 1; step <= dragSteps; step++) {
+    dispatchMouse(document.body, "mousemove", {
+      x: from.x + ((to.x - from.x) * step) / dragSteps,
+      y: from.y + ((to.y - from.y) * step) / dragSteps,
+    });
+    await sleep(50);
+  }
+  dispatchMouse(document.body, "mouseup", to);
+  await sleep(dragWait);
 }
 
 export async function selectComponent(id: string): Promise<void> {
@@ -244,6 +396,12 @@ const componentIdPattern = /\bcd-[a-z0-9]+\b/;
 
 const inset = gridSize / 4;
 const dragSteps = 6;
+
+const scrollWait = 300;
+const blankInset = 30;
+const dragWait = 800;
+const dialogSelector = "mat-dialog-container";
+const insertSelector = ".insert-button";
 
 const drawAttempts = 3;
 const newChartWait = 5000;

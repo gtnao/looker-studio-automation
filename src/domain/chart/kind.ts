@@ -59,6 +59,8 @@ export const chartFamilies = {
   text: ["text"],
   // Shapes drawn on the page, behind or around what it shows.
   shape: ["rectangle", "circle"],
+  // A picture on the page.
+  image: ["image"],
 } as const;
 
 export type ChartFamily = keyof typeof chartFamilies;

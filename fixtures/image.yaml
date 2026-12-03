@@ -1,0 +1,19 @@
+# A picture on the page, stretched to the rect it is given.
+pages:
+  - components:
+      - id: logo
+        type: image
+        rect: { x: 100, y: 100, width: 300, height: 150 }
+        url: https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png
+        setup:
+          altText: The Google logo
+        style:
+          color: "#ffffff"
+          borderColor: "#999999"
+          borderRadius: 8
+          borderWeight: 1
+          shadow: true
+      - id: logo_far
+        type: image
+        rect: { x: 700, y: 900, width: 200, height: 200 }
+        url: https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png

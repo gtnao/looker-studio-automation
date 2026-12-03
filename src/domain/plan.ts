@@ -40,6 +40,9 @@ export type ComponentPlan = {
   id: string;
   chart: ChartKind;
   rect: Rect;
+  // The address of the picture, for an image: the editor asks for it before
+  // it places one.
+  imageUrl?: string;
   steps: Step[];
 };
 
@@ -120,6 +123,7 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
     id: component.id,
     chart: component.type,
     rect: component.rect,
+    ...("url" in component ? { imageUrl: component.url } : {}),
     steps: [
       // The data source comes first: the fields a chart offers are the fields
       // of its data source.

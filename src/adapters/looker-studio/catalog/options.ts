@@ -15,6 +15,7 @@ import type { GaugeOptions } from "@/domain/chart/gauge";
 import type { GeoChartOptions } from "@/domain/chart/geo-chart";
 import type { GoogleMapOptions } from "@/domain/chart/google-map";
 import type { HistogramOptions } from "@/domain/chart/histogram";
+import type { ImageOptions } from "@/domain/chart/image";
 import type { ChartFamily } from "@/domain/chart/kind";
 import type { PieOptions } from "@/domain/chart/pie";
 import type { PivotTableOptions } from "@/domain/chart/pivot-table";
@@ -46,6 +47,7 @@ import { gaugeBindings } from "./gauge";
 import { geoChartBindings } from "./geo-chart";
 import { googleMapBindings } from "./google-map";
 import { histogramBindings } from "./histogram";
+import { imageBindings } from "./image";
 import { pieBindings } from "./pie";
 import { pivotTableBindings } from "./pivot-table";
 import { sankeyBindings } from "./sankey";
@@ -87,6 +89,7 @@ type OptionsOf = {
   dimension_control: DimensionControlOptions;
   text: TextOptions;
   shape: ShapeOptions;
+  image: ImageOptions;
 };
 
 export const optionBindings: {
@@ -119,4 +122,5 @@ export const optionBindings: {
   dimension_control: dimensionControlBindings,
   text: textBindings,
   shape: shapeBindings,
+  image: imageBindings,
 };

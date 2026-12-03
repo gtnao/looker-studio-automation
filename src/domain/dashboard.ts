@@ -17,6 +17,7 @@ import { gaugeSchema } from "./chart/gauge";
 import { geoChartSchema } from "./chart/geo-chart";
 import { googleMapSchema } from "./chart/google-map";
 import { histogramSchema } from "./chart/histogram";
+import { imageSchema } from "./chart/image";
 import { pieSchema } from "./chart/pie";
 import { pivotTableSchema } from "./chart/pivot-table";
 import { sankeySchema } from "./chart/sankey";
@@ -71,6 +72,7 @@ export const componentSchema = z.discriminatedUnion("type", [
   dimensionControlSchema,
   textSchema,
   shapeSchema,
+  imageSchema,
 ]);
 
 const pageSchema = z.strictObject({

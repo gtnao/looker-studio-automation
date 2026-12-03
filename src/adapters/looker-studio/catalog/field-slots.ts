@@ -121,6 +121,7 @@ export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
   dimension_control: { dimension: "actionConceptList" },
   text: {},
   shape: {},
+  image: {},
 };
 
 // How a family's setup tab lays out a sort: a numbered list that grows, or one
@@ -174,4 +175,5 @@ export const sortLayouts: Record<
   dimension_control: {},
   text: {},
   shape: {},
+  image: {},
 };

@@ -61,7 +61,11 @@ async function applyComponent(
   editor: Editor,
   plan: ComponentPlan,
 ): Promise<Applied> {
-  const placed = await editor.addChart({ chart: plan.chart, rect: plan.rect });
+  const placed = await editor.addChart({
+    chart: plan.chart,
+    rect: plan.rect,
+    ...(plan.imageUrl == null ? {} : { imageUrl: plan.imageUrl }),
+  });
   if (!placed.ok) {
     return { id: plan.id, placed, steps: [], component: null };
   }

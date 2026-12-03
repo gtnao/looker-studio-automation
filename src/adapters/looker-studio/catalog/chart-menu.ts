@@ -73,6 +73,7 @@ export const chartMenuLabels: Record<ChartKind, MenuEntry> = {
     toolbarIcon: "shapes",
     menuIcons: ["check_box_outline_blank", "check_box_outline_blank"],
   },
+  image: { toolbarIcon: "image", menuIcons: ["link"] },
   circle: {
     toolbarIcon: "shapes",
     menuIcons: ["check_box_outline_blank", "radio_button_unchecked"],

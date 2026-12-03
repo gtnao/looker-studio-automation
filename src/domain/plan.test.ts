@@ -331,6 +331,33 @@ describe("a chart defined without a breakdown", () => {
   });
 });
 
+describe("an image", () => {
+  it("carries its address to where it is placed", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "logo",
+              type: "image",
+              rect: { x: 50, y: 50, width: 200, height: 100 },
+              url: "https://example.com/logo.png",
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(planDashboard(dashboard).pages[0]?.components[0]).toEqual({
+      id: "logo",
+      chart: "image",
+      rect: { x: 50, y: 50, width: 200, height: 100 },
+      imageUrl: "https://example.com/logo.png",
+      steps: [],
+    });
+  });
+});
+
 describe("fieldProperties", () => {
   // A property the plan does not know would be validated and then dropped.
   it.each(
@@ -347,6 +374,7 @@ describe("fieldProperties", () => {
       "rect",
       "dataSource",
       "text",
+      "url",
       "filters",
       "dateRange",
       "comparisonDateRange",

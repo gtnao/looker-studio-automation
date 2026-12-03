@@ -117,6 +117,18 @@ export async function showReportPanel(): Promise<void> {
   );
 }
 
+// Shuts the report's own properties, which otherwise stay in the panel over
+// those of a component the editor selected by itself.
+export async function hideReportPanel(): Promise<void> {
+  if (!reportPanelCells.some((key) => cellNow(key) != null)) {
+    return;
+  }
+  document.querySelector<HTMLElement>(reportPanelClose)?.click();
+  await waitFor("the report's properties to shut", () =>
+    reportPanelCells.every((key) => cellNow(key) == null),
+  );
+}
+
 function propertyPanel(): HTMLElement | undefined {
   return elements(document, "article.property-panel").find(isVisible);
 }
@@ -129,6 +141,8 @@ const tabPositions: Record<PanelTab, number> = {
 };
 
 const reportPanelButton = 'button[aria-label="テーマとレイアウト"]';
+// The panel's own button to shut it, labelled with the panel's name and more.
+const reportPanelClose = 'button[aria-label^="テーマとレイアウト "]';
 
 // A field of each of the report's two tabs: one of them is on screen whenever
 // the panel shows the report.

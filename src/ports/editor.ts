@@ -27,6 +27,8 @@ export interface Editor {
   addChart(args: {
     chart: ChartKind;
     rect: Rect;
+    // The address of the picture, for an image.
+    imageUrl?: string;
   }): Promise<EditorResult<{ component: ComponentHandle }>>;
   bindDataSource(args: {
     component: ComponentHandle;
