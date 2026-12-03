@@ -1,6 +1,18 @@
 import { themes } from "@/domain/chart/choices";
-import type { Layout } from "@/domain/layout";
-import { type Control, numberControl, radioControl } from "../controls";
+import type {
+  displayModes,
+  headerVisibilities,
+  Layout,
+  navigationTypes,
+  ViewMode,
+} from "@/domain/layout";
+import {
+  type Control,
+  numberControl,
+  radioControl,
+  selectControl,
+  switchControl,
+} from "../controls";
 import { elements } from "../dom";
 import { enteredNumberControl } from "../text";
 import { type Bindings, layout } from "./binding";
@@ -8,6 +20,7 @@ import { type Bindings, layout } from "./binding";
 export type ReportOptions = {
   theme: { preset: (typeof themes)[number] };
   layout: Layout;
+  viewMode: ViewMode;
 };
 
 export const reportBindings: Bindings<ReportOptions> = {
@@ -25,6 +38,33 @@ export const reportBindings: Bindings<ReportOptions> = {
     gridPadding: layout("gridPadding", numberControl()),
     gridOffsetX: layout("gridXOffset", numberControl()),
     gridOffsetY: layout("gridYOffset", numberControl()),
+  },
+  viewMode: {
+    header: layout(
+      "viewModeheaderOptions",
+      selectControl<(typeof headerVisibilities)[number]>({
+        always: "常に表示",
+        auto_hide: "自動非表示",
+        initially_hidden: "最初は非表示",
+      }),
+    ),
+    navigation: layout(
+      "viewModeNavOptions",
+      selectControl<(typeof navigationTypes)[number]>({
+        left: "左",
+        tab: "タブ",
+        top_left: "左上",
+        hidden: "非表示",
+      }),
+    ),
+    displayMode: layout(
+      "viewModeScaleOptions",
+      radioControl<(typeof displayModes)[number]>({
+        fit_to_width: "scale-auto",
+        actual_size: "scale-fixed",
+      }),
+    ),
+    margin: layout("viewModeMarginOption", switchControl()),
   },
 };
 

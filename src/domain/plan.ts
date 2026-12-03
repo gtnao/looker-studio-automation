@@ -88,6 +88,7 @@ export function planDashboard(dashboard: Dashboard): Plan {
             }),
         ...placementLayout,
       }),
+      ...optionSteps(["viewMode"], dashboard.viewMode ?? {}),
       ...valueColorSteps(dashboard),
     ],
     pages: dashboard.pages.map((page, index) => ({

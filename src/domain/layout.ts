@@ -17,6 +17,27 @@ export const layoutSchema = options({
   gridOffsetY: z.int().min(0),
 });
 
+export type ViewMode = z.infer<typeof viewModeSchema>;
+
+export const headerVisibilities = [
+  "always",
+  "auto_hide",
+  "initially_hidden",
+] as const;
+
+export const navigationTypes = ["left", "tab", "top_left", "hidden"] as const;
+
+export const displayModes = ["fit_to_width", "actual_size"] as const;
+
+// How the report looks to someone viewing it.
+export const viewModeSchema = options({
+  header: z.enum(headerVisibilities),
+  // Where the list of pages is.
+  navigation: z.enum(navigationTypes),
+  displayMode: z.enum(displayModes),
+  margin: z.boolean(),
+});
+
 // The layout a plan is applied under. With the editor snapping to this grid, a
 // rect drawn near its place lands on it exactly, whatever the zoom and whatever
 // else is on the canvas to snap to.

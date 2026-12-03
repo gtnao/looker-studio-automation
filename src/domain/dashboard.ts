@@ -34,7 +34,7 @@ import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
 import { filterSchema } from "./filter";
-import { canvasSchema } from "./layout";
+import { canvasSchema, viewModeSchema } from "./layout";
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
 
@@ -85,6 +85,7 @@ export const dashboardSchema = z
     // placed, so what the charts are given after it stands.
     theme: z.enum(themes).optional(),
     canvas: canvasSchema.optional(),
+    viewMode: viewModeSchema.optional(),
     filters: z.array(filterSchema).optional(),
     // The color each value of a dimension is drawn in, wherever a chart
     // colors by the values of a dimension.

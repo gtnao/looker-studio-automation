@@ -1,0 +1,25 @@
+# How the report looks to someone viewing it: the header, the list of pages,
+# and how the canvas fills the window.
+viewMode:
+  header: auto_hide
+  navigation: tab
+  displayMode: fit_to_width
+  margin: false
+
+pages:
+  - name: Sales
+    components:
+      - id: sales_by_category
+        type: column
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        dataSource: lsa_orders
+        dimension: Category
+        metrics: [Sales]
+  - name: Traffic
+    components:
+      - id: sessions
+        type: time_series
+        rect: { x: 50, y: 50, width: 500, height: 300 }
+        dataSource: lsa_web_traffic
+        dimension: Date
+        metrics: [Sessions]

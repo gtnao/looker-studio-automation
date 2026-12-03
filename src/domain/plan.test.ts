@@ -57,6 +57,20 @@ describe("planDashboard", () => {
     ]);
   });
 
+  it("sets how the report looks to a viewer after the layout", () => {
+    const plan = planDashboard(
+      dashboardSchema.parse({
+        viewMode: { navigation: "tab", margin: false },
+        pages: [{ components: [] }],
+      }),
+    );
+
+    expect(plan.report.slice(5)).toEqual([
+      { kind: "setOption", path: ["viewMode", "navigation"], value: "tab" },
+      { kind: "setOption", path: ["viewMode", "margin"], value: false },
+    ]);
+  });
+
   it("sets the options in the order the schema declares, not the order written", () => {
     const dashboard = dashboardSchema.parse({
       pages: [
