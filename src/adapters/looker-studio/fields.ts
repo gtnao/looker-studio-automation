@@ -1,4 +1,6 @@
-import { elements, textOf, typeInto } from "./dom";
+import type { Formula } from "@/domain/calculated-field";
+import { elements, pressEscape, textOf, typeInto } from "./dom";
+import { chooseDataType } from "./field-edit";
 import { cellNow, findCell } from "./panel";
 import { waitFor } from "./wait";
 
@@ -7,12 +9,13 @@ import { waitFor } from "./wait";
 export async function setFieldList(
   cellKey: string,
   fields: string[],
+  formulas: Record<string, Formula> = {},
 ): Promise<void> {
   // The editor can change the list under a field just added (it puts the
   // levels of a date ahead of a second date), so the list is brought to the
   // fields again until it holds them.
   for (let pass = 1; ; pass++) {
-    await arrange(cellKey, fields);
+    await arrange(cellKey, fields, formulas);
     const cell = await findCell(cellKey);
     const arranged =
       chips(cell).length === fields.length &&
@@ -28,7 +31,11 @@ export async function setFieldList(
   }
 }
 
-async function arrange(cellKey: string, fields: string[]): Promise<void> {
+async function arrange(
+  cellKey: string,
+  fields: string[],
+  formulas: Record<string, Formula>,
+): Promise<void> {
   // The editor redraws the list when the chart's data source or one of its
   // options has just changed, so the list is looked up again at every turn,
   // not held on to.
@@ -51,9 +58,9 @@ async function arrange(cellKey: string, fields: string[]): Promise<void> {
     }
     const chip = chips(await list())[index];
     if (chip == null) {
-      await addField(cellKey, field);
+      await addField(cellKey, field, formulas[field]);
     } else {
-      await replaceField(chip, field);
+      await replaceField(chip, field, formulas[field]);
     }
     await waitFor(`${field} to be in the ${cellKey} list`, () => {
       const cell = cellNow(cellKey);
@@ -72,21 +79,29 @@ async function arrange(cellKey: string, fields: string[]): Promise<void> {
 // Adds a field at the end of a list. A list that is full has no button to add
 // one with, and a list that is being redrawn has none yet, so the button is
 // waited for.
-export async function addField(cellKey: string, field: string): Promise<void> {
+export async function addField(
+  cellKey: string,
+  field: string,
+  formula?: Formula,
+): Promise<void> {
   const add = await waitFor(
     `a place for another field in ${cellKey}`,
     () => cellNow(cellKey)?.querySelector<HTMLElement>("button.add-chip"),
     addButtonWait,
   );
-  await pickField(add, field);
+  await pickField(add, field, formula);
 }
 
-async function replaceField(chip: HTMLElement, field: string): Promise<void> {
+async function replaceField(
+  chip: HTMLElement,
+  field: string,
+  formula?: Formula,
+): Promise<void> {
   const name = chip.querySelector<HTMLElement>(".right-half");
   if (name == null) {
     throw new Error("The field cannot be replaced");
   }
-  await pickField(name, field);
+  await pickField(name, field, formula);
 }
 
 export async function removeLastField(cell: HTMLElement): Promise<void> {
@@ -115,6 +130,7 @@ async function removeField(cell: HTMLElement, index: number): Promise<void> {
 export async function pickField(
   opener: HTMLElement,
   field: string,
+  formula?: Formula,
 ): Promise<void> {
   const picker = await openPicker(opener);
   // The picker draws only the fields scrolled into view, so the field is
@@ -124,12 +140,74 @@ export async function pickField(
     throw new Error("The field picker has no search box");
   }
   typeInto(search, field);
-  const row = await waitFor(`field ${field} in the picker`, () =>
-    chips(picker).find((candidate) => fieldName(candidate) === field),
-  );
+  const listed = () =>
+    chips(picker).find((candidate) => fieldName(candidate) === field);
+  if (formula != null) {
+    // A calculated field is listed once the chart has it, and made when it
+    // is not.
+    const row = await waitFor(`field ${field}`, listed, listWait).catch(
+      () => null,
+    );
+    if (row == null) {
+      await writeCalculatedField(picker, field, formula);
+      return;
+    }
+  }
+  const row = await waitFor(`field ${field} in the picker`, listed);
   row.click();
   await waitFor("the field picker to close", () => {
     return document.querySelector("ng2-selector-dialog") == null;
+  });
+}
+
+// Makes a field of a formula from the picker, which then puts it in the list
+// the picker was opened from.
+async function writeCalculatedField(
+  picker: HTMLElement,
+  name: string,
+  formula: Formula,
+): Promise<void> {
+  const add = picker.querySelector<HTMLElement>(calculatedFieldButton);
+  if (add == null) {
+    throw new Error("The picker does not offer a calculated field");
+  }
+  add.click();
+  const editor = await waitFor("the calculated field's editor", () =>
+    document.querySelector<HTMLElement>(formulaEditorSelector),
+  );
+  const input = editor.querySelector<HTMLInputElement>("input");
+  // The formula is written through the code editor the page mounts, which
+  // does not take typing as an input does.
+  const code = (
+    editor.querySelector(".CodeMirror") as
+      | (HTMLElement & { CodeMirror?: { setValue(text: string): void } })
+      | null
+  )?.CodeMirror;
+  const apply = editor.querySelector<HTMLElement>(applyFormulaSelector);
+  if (input == null || code == null || apply == null) {
+    throw new Error("The calculated field's editor is not as expected");
+  }
+  typeInto(input, name);
+  code.setValue(formula.formula);
+  if (formula.dataType != null) {
+    await chooseDataType(editor, formula.dataType);
+  }
+  // The button is off until the editor has read the formula.
+  await waitFor("the formula to be taken", () => {
+    return !(apply as HTMLButtonElement).disabled;
+  });
+  apply.click();
+  // The field joins the list once the editor has checked the formula. Its
+  // own editor stays open over the list, and shut before then it takes the
+  // field with it.
+  await waitFor(`field ${name} to be made`, () =>
+    elements(document, listedNameSelector).some(
+      (listed) => textOf(listed) === name,
+    ),
+  );
+  pressEscape();
+  await waitFor("the calculated field's editor to close", () => {
+    return document.querySelector(formulaEditorSelector) == null;
   });
 }
 
@@ -173,6 +251,12 @@ function fieldName(chip: HTMLElement): string {
   return name == null ? "" : textOf(name);
 }
 
+const calculatedFieldButton = "button.action-button";
+const formulaEditorSelector = "ng2-concept-menu .with-formula";
+// The editor has a second button, out of sight, for a field it already has.
+const applyFormulaSelector = ".apply-button-container button";
+const listWait = 1500;
+const listedNameSelector = "article.property-panel .common-chip .display-name";
 const pickerAttempts = 3;
 const pickerWait = 2500;
 const addButtonWait = 4000;

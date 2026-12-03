@@ -394,6 +394,50 @@ describe("a group", () => {
   });
 });
 
+describe("a calculated field", () => {
+  it("goes with the list of fields that names it", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "margins",
+              type: "table",
+              rect: { x: 50, y: 50, width: 500, height: 300 },
+              dataSource: "orders",
+              dimensions: ["Category"],
+              metrics: ["Sales", "Margin"],
+              calculatedFields: [
+                {
+                  name: "Margin",
+                  formula: "SUM(Profit) / SUM(Sales)",
+                  dataType: "percent",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps;
+
+    expect(steps).toContainEqual({
+      kind: "setFields",
+      slot: "metric",
+      fields: ["Sales", "Margin"],
+      formulas: {
+        Margin: { formula: "SUM(Profit) / SUM(Sales)", dataType: "percent" },
+      },
+    });
+    expect(steps).toContainEqual({
+      kind: "setFields",
+      slot: "dimension",
+      fields: ["Category"],
+    });
+  });
+});
+
 describe("fieldProperties", () => {
   // A property the plan does not know would be validated and then dropped.
   it.each(
@@ -417,6 +461,7 @@ describe("fieldProperties", () => {
       "comparisonDateRange",
       "conditionalFormats",
       "fieldEdits",
+      "calculatedFields",
       "ranges",
       "setup",
       "style",

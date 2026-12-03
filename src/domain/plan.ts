@@ -1,3 +1,4 @@
+import type { Formula } from "./calculated-field";
 import { type ChartFamily, type ChartKind, familyOf } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
@@ -51,7 +52,13 @@ export type ComponentPlan = {
 export type Step =
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setText"; text: string }
-  | { kind: "setFields"; slot: FieldSlot; fields: string[] }
+  | {
+      kind: "setFields";
+      slot: FieldSlot;
+      fields: string[];
+      // Each of the fields that is a calculated one.
+      formulas?: Record<string, Formula>;
+    }
   | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
   | { kind: "setFilters"; filters: PlannedFilter[] }
   | { kind: "setDateRange"; range: DateRange }
@@ -130,6 +137,29 @@ function valueColorSteps(dashboard: Dashboard): ReportStep[] {
 }
 
 function planComponent(component: Component, filters: Filter[]): ComponentPlan {
+  const plan = planSteps(component, filters);
+  const calculated =
+    ("calculatedFields" in component ? component.calculatedFields : null) ?? [];
+  return {
+    ...plan,
+    steps: plan.steps.map((step) => {
+      if (step.kind !== "setFields") {
+        return step;
+      }
+      const used = calculated.filter(({ name }) => step.fields.includes(name));
+      return used.length === 0
+        ? step
+        : {
+            ...step,
+            formulas: Object.fromEntries(
+              used.map(({ name, ...formula }) => [name, formula]),
+            ),
+          };
+    }),
+  };
+}
+
+function planSteps(component: Component, filters: Filter[]): ComponentPlan {
   return {
     id: component.id,
     chart: component.type,

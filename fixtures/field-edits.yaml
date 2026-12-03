@@ -7,7 +7,13 @@ pages:
         rect: { x: 50, y: 50, width: 700, height: 300 }
         dataSource: lsa_orders
         dimensions: [Category]
-        metrics: [Sales, Profit, Quantity, Cost]
+        metrics: [Sales, Profit, Quantity, Cost, Margin]
+        calculatedFields:
+          - {
+              name: Margin,
+              formula: SUM(Profit) / SUM(Sales),
+              dataType: percent,
+            }
         sort:
           - { field: Sales, direction: descending }
         fieldEdits:

@@ -86,7 +86,7 @@ async function choose(
 }
 
 // The type is chosen from a second menu, which the first one's item opens.
-async function chooseDataType(
+export async function chooseDataType(
   editor: HTMLElement,
   dataType: string,
 ): Promise<void> {
@@ -108,8 +108,13 @@ async function chooseDataType(
         items.find((item) => textOf(item).startsWith(`${dataType} - `))
       : items[numeric];
   });
+  // The dropdown shows the chosen type by the label it has in the menu.
+  const label = textOf(chosen);
   chosen.click();
-  await waitFor("the menus to close", () => openMenus().length === 0);
+  await waitFor(`the type to read ${label}`, () => {
+    const shown = button();
+    return shown != null && textOf(shown).includes(label);
+  });
 }
 
 // Opens the dialog for a pattern, writes the pattern and applies it.

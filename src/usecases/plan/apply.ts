@@ -110,6 +110,7 @@ function applyStep(
         component,
         slot: step.slot,
         fields: step.fields,
+        ...(step.formulas == null ? {} : { formulas: step.formulas }),
       });
     case "setSort":
       return editor.setSort({

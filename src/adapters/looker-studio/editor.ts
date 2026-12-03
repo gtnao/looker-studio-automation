@@ -138,7 +138,7 @@ export function createLookerStudioEditor(): Editor {
         await writeText(text);
         return {};
       }),
-    setFields: ({ component, slot, fields }) =>
+    setFields: ({ component, slot, fields, formulas }) =>
       attempt(component.chart, async () => {
         await focus(component, "setup");
         const cells = fieldSlotCells[familyOf(component.chart)][slot];
@@ -151,7 +151,7 @@ export function createLookerStudioEditor(): Editor {
         if (fields.length === 0 && cellNow(first) == null && !moved) {
           return {};
         }
-        await setFieldList(moved ? second : first, fields);
+        await setFieldList(moved ? second : first, fields, formulas);
         return {};
       }),
     setSort: ({ component, target, sorts }) =>

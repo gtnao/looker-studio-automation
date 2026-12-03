@@ -1,3 +1,4 @@
+import type { Formula } from "@/domain/calculated-field";
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
@@ -43,6 +44,8 @@ export interface Editor {
     component: ComponentHandle;
     slot: FieldSlot;
     fields: string[];
+    // Each of the fields that is a calculated one.
+    formulas?: Record<string, Formula>;
   }): Promise<EditorResult>;
   setSort(args: {
     component: ComponentHandle;
