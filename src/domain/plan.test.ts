@@ -271,7 +271,7 @@ describe("planDashboard, for a list of fields an option calls up", () => {
 
     const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps;
 
-    expect(steps?.slice(3)).toEqual([
+    expect(steps?.slice(4)).toEqual([
       { kind: "setOption", path: ["setup", "drillDown"], value: true },
       {
         kind: "setFields",
@@ -285,6 +285,35 @@ describe("planDashboard, for a list of fields an option calls up", () => {
       },
       { kind: "setOption", path: ["setup", "metricSliders"], value: true },
     ]);
+  });
+});
+
+describe("a chart defined without a breakdown", () => {
+  it("is cleared of the one the editor gives it", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "users",
+              type: "area",
+              rect: { x: 50, y: 50, width: 500, height: 300 },
+              dataSource: "traffic",
+              dimension: "Date",
+              metrics: ["Users"],
+            },
+          ],
+        },
+      ],
+    });
+
+    const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps;
+
+    expect(steps).toContainEqual({
+      kind: "setFields",
+      slot: "breakdownDimension",
+      fields: [],
+    });
   });
 });
 

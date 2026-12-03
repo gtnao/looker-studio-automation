@@ -51,6 +51,56 @@ export function fieldCount(): number {
     : elements(panel, "[data-webdriver-cell-key]").filter(isVisible).length;
 }
 
+// The fields of one series (or column) among several are shown one series at
+// a time: a list above them picks the series, after an entry for all of them
+// at once. A field numbered for a series that is not the one shown is brought
+// up by picking its series, by position, in each such list until it appears.
+export async function showItemOf(key: string): Promise<void> {
+  const item = Number(key.match(/(\d+)$/)?.[1]);
+  if (cellNow(key) != null || Number.isNaN(item)) {
+    return;
+  }
+  const panel = propertyPanel();
+  const pickers =
+    panel == null
+      ? []
+      : elements(panel, itemPickerSelector)
+          .filter(isVisible)
+          .map((cell) => cell.getAttribute("data-webdriver-cell-key") ?? "");
+  for (const picker of pickers) {
+    const list = cellNow(picker)?.querySelector<HTMLElement>("mat-select");
+    if (list == null) {
+      continue;
+    }
+    list.click();
+    const options = await waitFor("the list of series", () => {
+      const shown = elements(document, "mat-option").filter(isVisible);
+      return shown.length > 0 ? shown : null;
+    });
+    // A list of one series has no entry for all of them.
+    const option = options[options.length === 1 ? item - 1 : item];
+    // A list without the series is shut by picking what it already shows.
+    const shown =
+      options.find(
+        (candidate) => candidate.getAttribute("aria-selected") === "true",
+      ) ?? options[0];
+    (option ?? shown)?.click();
+    await waitFor(
+      "the list of series to shut",
+      () => elements(document, "mat-option").filter(isVisible).length === 0,
+    );
+    if (option == null) {
+      continue;
+    }
+    try {
+      await waitFor(`the ${key} field`, () => cellNow(key), itemWait);
+      return;
+    } catch {
+      // Not a list of what this field belongs to.
+    }
+  }
+}
+
 // Shows the report's own properties in the panel, in place of a chart's.
 export async function showReportPanel(): Promise<void> {
   if (reportPanelCells.some((key) => cellNow(key) != null)) {
@@ -83,3 +133,6 @@ const reportPanelButton = 'button[aria-label="テーマとレイアウト"]';
 // A field of each of the report's two tabs: one of them is on screen whenever
 // the panel shows the report.
 const reportPanelCells = ["theme", "snapMode"];
+
+const itemPickerSelector = '[data-webdriver-cell-key$="Select"]';
+const itemWait = 1500;

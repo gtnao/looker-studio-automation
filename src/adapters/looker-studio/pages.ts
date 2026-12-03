@@ -24,11 +24,38 @@ export async function namePage(position: number, name: string): Promise<void> {
   if (nameOf(listed) === name) {
     return;
   }
+  // The list can drop a name typed while it is still redrawing after the
+  // page before this one was named, so the name is given again until it
+  // holds.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await rename(page, position, name);
+      return;
+    } catch (error) {
+      if (attempt === attempts) {
+        throw error;
+      }
+    }
+  }
+}
+
+async function rename(
+  page: () => HTMLElement | undefined,
+  position: number,
+  name: string,
+): Promise<void> {
+  const listed = page();
+  if (listed == null) {
+    throw new Error(`The report has no page ${position}`);
+  }
+  if (nameOf(listed) === name) {
+    return;
+  }
   required(listed, "nav-item-action-menu button").click();
-  const rename = await waitFor("the page's menu", () =>
+  const item = await waitFor("the page's menu", () =>
     elements(document, renameItemSelector).find(isVisible),
   );
-  rename.click();
+  item.click();
   const input = await waitFor("the page's name to open", () =>
     page()?.querySelector<HTMLInputElement>("input.name-input"),
   );
@@ -97,3 +124,5 @@ function required(root: HTMLElement, selector: string): HTMLElement {
 
 const renameItemSelector =
   '.mat-mdc-menu-panel [role^=menuitem] mat-icon[data-mat-icon-name="drive_file_rename_outline"]';
+
+const attempts = 3;

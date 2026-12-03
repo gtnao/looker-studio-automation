@@ -16,7 +16,14 @@ export async function setRangeList(ranges: number[]): Promise<void> {
     await click(removeCell(count));
     await waitFor("the range to be removed", () => rangeCount() === count - 1);
   }
-  for (const [index, end] of ranges.entries()) {
+  // The editor drops a range that ends before the one ahead of it, so the
+  // ends are set from the side that keeps them in order on the way: from the
+  // last when they grow, from the first when they shrink.
+  const first = cellNow(endCell(1));
+  const grows =
+    first != null && (ranges[0] ?? 0) > (endControl.read(first) ?? 0);
+  const order = [...ranges.entries()];
+  for (const [index, end] of grows ? order.reverse() : order) {
     const key = endCell(index + 1);
     await endControl.set(await findCell(key), end);
     await waitFor(`range ${index + 1} to end at ${end}`, () => {
@@ -24,6 +31,13 @@ export async function setRangeList(ranges: number[]): Promise<void> {
       return cell != null && endControl.read(cell) === end;
     });
   }
+  // A range the editor dropped on the way is gone by now.
+  await waitFor("the ranges to hold", () =>
+    ranges.every((end, index) => {
+      const cell = cellNow(endCell(index + 1));
+      return cell != null && endControl.read(cell) === end;
+    }),
+  );
 }
 
 async function click(cellKey: string): Promise<void> {

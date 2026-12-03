@@ -1,4 +1,4 @@
-import type { ChartKind } from "./chart/kind";
+import { type ChartFamily, type ChartKind, familyOf } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
 import {
@@ -138,13 +138,14 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
       ...dateRangeSteps(component),
       // Sorting follows the fields: a chart sorts by what it shows.
       ...sortSteps(component),
-      ...rangeSteps(component),
       ...setupSteps(component),
       // A field is renamed once everything that names it has been set.
       ...(("fieldEdits" in component ? component.fieldEdits : null) ?? []).map(
         (edit): Step => ({ kind: "editField", edit }),
       ),
       ...optionSteps(["style"], component.style),
+      // A gauge drops a range that ends past its axis, which the style sets.
+      ...rangeSteps(component),
       // The formats color what the style has laid out.
       ...conditionalFormatSteps(component),
     ],
@@ -174,13 +175,26 @@ function setupSteps(component: Component): Step[] {
   return steps;
 }
 
+const brokenDownFamilies: ChartFamily[] = [
+  "bar",
+  "time_series",
+  "area",
+  "combo",
+  "histogram",
+];
+
 function fieldSteps(
   component: Component,
   { property, slot }: { property: string; slot: FieldSlot },
 ): Step[] {
   const fields = (component as Record<string, unknown>)[property];
   if (fields == null) {
-    return [];
+    // A new chart of some kinds comes broken down by a dimension of the
+    // editor's choosing: a chart defined without one is cleared of it.
+    return property === "breakdownDimension" &&
+      brokenDownFamilies.includes(familyOf(component.type))
+      ? [{ kind: "setFields", slot, fields: [] }]
+      : [];
   }
   return [
     {

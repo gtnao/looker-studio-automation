@@ -21,3 +21,22 @@ export async function waitFor<Value>(
     await sleep(100);
   }
 }
+
+// The browser stops drawing a tab that is not on screen, and the editor then
+// neither lays out its canvas nor redraws its charts: a step would act on a
+// page that is not there. So the steps hold until the tab is shown again.
+export async function onScreen(): Promise<void> {
+  if (document.visibilityState === "visible") {
+    return;
+  }
+  console.warn("Waiting for the editor's tab to be shown again");
+  await new Promise<void>((resolve) => {
+    const shown = () => {
+      if (document.visibilityState === "visible") {
+        document.removeEventListener("visibilitychange", shown);
+        resolve();
+      }
+    };
+    document.addEventListener("visibilitychange", shown);
+  });
+}

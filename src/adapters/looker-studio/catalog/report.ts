@@ -2,6 +2,7 @@ import { themes } from "@/domain/chart/choices";
 import type { Layout } from "@/domain/layout";
 import { type Control, numberControl, radioControl } from "../controls";
 import { elements } from "../dom";
+import { enteredNumberControl } from "../text";
 import { type Bindings, layout } from "./binding";
 
 export type ReportOptions = {
@@ -14,8 +15,8 @@ export const reportBindings: Bindings<ReportOptions> = {
     preset: { tab: "theme", cell: "theme", control: positionControl(themes) },
   },
   layout: {
-    canvasWidth: layout("canvasWidth", numberControl()),
-    canvasHeight: layout("canvasHeight", numberControl()),
+    canvasWidth: layout("canvasWidth", canvasControl("width")),
+    canvasHeight: layout("canvasHeight", canvasControl("height")),
     snapTo: layout(
       "snapMode",
       radioControl({ smart_guides: "snap-guidelines", grid: "snap-grid" }),
@@ -54,5 +55,17 @@ function positionControl<Value extends string>(
     set: async (cell, value) => {
       pictures(cell)[values.indexOf(value)]?.click();
     },
+  };
+}
+
+// A side of the canvas. Its field shows a number the editor has not taken
+// yet, so the size is read from the canvas itself.
+function canvasControl(side: "width" | "height"): Control<number> {
+  return {
+    read: () =>
+      Number.parseFloat(
+        document.querySelector<HTMLElement>(".reportArea")?.style[side] ?? "",
+      ),
+    set: enteredNumberControl().set,
   };
 }

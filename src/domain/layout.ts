@@ -31,6 +31,7 @@ export const placementLayout = {
 // The size of the canvas, where a definition names one. Left out, the canvas
 // keeps the size the report has.
 export const canvasSchema = z.strictObject({
-  width: z.int().min(gridSize).multipleOf(gridSize),
+  // The editor takes no canvas wider than this.
+  width: z.int().min(gridSize).max(2000).multipleOf(gridSize),
   height: z.int().min(gridSize).multipleOf(gridSize),
 });

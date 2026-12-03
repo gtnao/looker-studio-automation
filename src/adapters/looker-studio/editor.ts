@@ -31,6 +31,7 @@ import {
   findCell,
   openTab,
   type PanelTab,
+  showItemOf,
   showReportPanel,
 } from "./panel";
 import { setRangeList } from "./ranges";
@@ -38,7 +39,7 @@ import { watchRequests } from "./requests";
 import { setSorts } from "./sort";
 import { writeText } from "./text";
 import { setValueColorList } from "./value-colors";
-import { sleep, waitFor } from "./wait";
+import { onScreen, sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
   const requests = watchRequests();
@@ -53,6 +54,7 @@ export function createLookerStudioEditor(): Editor {
     chart: ChartKind | null,
     action: () => Promise<Value>,
   ): Promise<EditorResult<Value>> => {
+    await onScreen();
     const waits = chart != null && slowToSave.includes(familyOf(chart));
     if (waits) {
       await requests.idle();
@@ -102,6 +104,10 @@ export function createLookerStudioEditor(): Editor {
         }
         const [first, second] = typeof cells === "string" ? [cells] : cells;
         const moved = second != null && cellNow(first) == null;
+        // A kind without the list has nothing to clear.
+        if (fields.length === 0 && cellNow(first) == null && !moved) {
+          return {};
+        }
         await setFieldList(moved ? second : first, fields);
         return {};
       }),
@@ -253,6 +259,7 @@ async function applyBinding(
   for (let attempt = 1; ; attempt++) {
     try {
       if (!settled()) {
+        await showItemOf(cell);
         await control.set(await findCell(cell), value);
       }
       await waitFor(`${path.join(".")} to read ${value}`, settled, settleWait);

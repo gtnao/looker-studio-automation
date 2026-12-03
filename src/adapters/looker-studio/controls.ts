@@ -180,6 +180,15 @@ export function numberControl(): Control<number> {
     read: (cell) => Number(input(cell).value),
     set: async (cell, value) => {
       typeInto(input(cell), String(value));
+      // The editor takes a number when Enter is pressed in its field: one
+      // only typed is shown, and gone when the chart is next selected.
+      input(cell).dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          keyCode: 13,
+          bubbles: true,
+        }),
+      );
       input(cell).blur();
     },
   };
