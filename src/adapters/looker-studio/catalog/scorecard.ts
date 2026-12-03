@@ -1,5 +1,6 @@
 import {
   type comparisonTypes,
+  type missingDataLines,
   type progressVisuals,
   scorecardFontSizes,
   scorecardLineHeights,
@@ -13,6 +14,7 @@ import {
   numberSelectControl,
   selectControl,
   switchControl,
+  textControl,
 } from "../controls";
 import { type Bindings, setup, style } from "./binding";
 import {
@@ -85,6 +87,31 @@ export const scorecardBindings: Bindings<ScorecardOptions> = {
         none: "なし",
       }),
     ),
+    comparison: {
+      positiveColor: style("positiveDeltaColor", colorControl()),
+      negativeColor: style("negativeDeltaColor", colorControl()),
+      compactNumbers: style("comparisonCompactNumbers", switchControl()),
+      decimalPrecision: style(
+        "comparisonDecimalPrecision",
+        decimalPrecisionControl(),
+      ),
+      absoluteChange: style("absDeltaChange", switchControl()),
+      hideLabel: style("hideCompare", switchControl()),
+      label: style("compareLabel", textControl()),
+    },
+    sparkline: {
+      color: style("sparklineColor", colorControl()),
+      fill: style("sparklineFill", switchControl()),
+      smooth: style("smoothCurve", switchControl()),
+      missingData: style(
+        "sparklineMissingDataDisplayType",
+        selectControl<(typeof missingDataLines)[number]>({
+          zero: "ゼロとして扱う",
+          break: "線を途切れさせる",
+          interpolate: "線形補間",
+        }),
+      ),
+    },
     background: backgroundBindings,
     chartHeader: chartHeaderBindings,
   },

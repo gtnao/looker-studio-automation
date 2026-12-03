@@ -6,6 +6,7 @@ import {
   comparisonTypes,
   decimalPrecisions,
   missingDataDisplays,
+  missingDataLines,
   progressVisuals,
   scorecardFontSizes,
   scorecardLineHeights,
@@ -60,6 +61,25 @@ const styleSchema = options({
     top: choice(scorecardPaddings),
   }),
   progressVisual: z.enum(progressVisuals),
+  // How the change from the comparison is shown. The editor has these once
+  // the scorecard compares against something.
+  comparison: options({
+    positiveColor: colorSchema,
+    negativeColor: colorSchema,
+    compactNumbers: z.boolean(),
+    decimalPrecision: z.enum(decimalPrecisions),
+    absoluteChange: z.boolean(),
+    hideLabel: z.boolean(),
+    // What follows the change in place of the period's name.
+    label: z.string(),
+  }),
+  // The editor has these once the scorecard has a sparkline dimension.
+  sparkline: options({
+    color: colorSchema,
+    fill: z.boolean(),
+    smooth: z.boolean(),
+    missingData: z.enum(missingDataLines),
+  }),
   background: backgroundSchema,
   chartHeader: chartHeaderSchema,
 });
@@ -93,6 +113,11 @@ export const dimensionScorecardSchema = componentBaseSchema.extend({
   sort: sortSchema.optional(),
   conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
   style: styleSchema
-    .omit({ compactNumbers: true, progressVisual: true })
+    .omit({
+      compactNumbers: true,
+      progressVisual: true,
+      comparison: true,
+      sparkline: true,
+    })
     .optional(),
 });

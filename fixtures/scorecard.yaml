@@ -88,3 +88,28 @@ pages:
             metricAlignment: right
           padding:
             top: 24
+
+      # Compared against the period before, with a sparkline: the options for
+      # how the change and the sparkline look appear only then.
+      - id: sessions
+        type: scorecard
+        rect: { x: 50, y: 300, width: 350, height: 200 }
+        dataSource: lsa_web_traffic
+        metric: Sessions
+        sparklineDimension: Date
+        dateRange: { preset: last_28_days }
+        comparisonDateRange: { preset: previous_period }
+        style:
+          comparison:
+            positiveColor: "#1a73e8"
+            negativeColor: "#e37400"
+            compactNumbers: true
+            decimalPrecision: "1"
+            absoluteChange: true
+            hideLabel: false
+            label: vs the 28 days before
+          sparkline:
+            color: "#9c27b0"
+            fill: false
+            smooth: true
+            missingData: zero
