@@ -40,3 +40,4 @@ pages:
         metric: Quantity
         setup:
           metricSliders: true
+          zoomArea: 西ヨーロッパ

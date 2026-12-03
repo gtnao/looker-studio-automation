@@ -19,6 +19,9 @@ const setupSchema = options({
   defaultDrillDownLevel: z.string().min(1),
   optionalMetrics: z.boolean(),
   metricSliders: z.boolean(),
+  // The part of the world the map shows, by the name the editor lists it
+  // under: the world, a continent, a subcontinent or a country.
+  zoomArea: z.string().min(1),
   interactions: options({
     crossFilter: z.boolean(),
   }),

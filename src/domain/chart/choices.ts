@@ -177,6 +177,9 @@ export const axisSides = ["left", "right"] as const;
 
 export const dataLabelPositions = ["top", "bottom"] as const;
 
+// Where along a bar its label sits: at the far end, at the base, or midway.
+export const barLabelPositions = ["end", "start", "center"] as const;
+
 export const bubbleOpacities = [
   10, 20, 30, 40, 50, 60, 70, 80, 90, 100,
 ] as const;

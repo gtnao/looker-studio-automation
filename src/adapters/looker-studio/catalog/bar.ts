@@ -1,7 +1,12 @@
 import type { BarOptions } from "@/domain/chart/bar";
-import { type barColorings, seriesCounts } from "@/domain/chart/choices";
+import {
+  type barColorings,
+  barLabelPositions,
+  seriesCounts,
+} from "@/domain/chart/choices";
 import {
   colorControl,
+  customSelectControl,
   fieldSelectControl,
   numberControl,
   numberSelectControl,
@@ -28,6 +33,21 @@ import {
   rowEndControl,
   titleBindings,
 } from "./style";
+
+// The editor names the positions by the way the bars run: right, left and
+// centre for bars that run across, top, bottom and centre for bars that stand.
+function barLabelPositionControl() {
+  const labels: Record<(typeof barLabelPositions)[number], string[]> = {
+    end: ["右", "上"],
+    start: ["左", "下"],
+    center: ["中央"],
+  };
+  return customSelectControl<(typeof barLabelPositions)[number]>({
+    parse: (label) =>
+      barLabelPositions.find((position) => labels[position].includes(label)),
+    matches: (value, label) => labels[value].includes(label),
+  });
+}
 
 export const barBindings: Bindings<BarOptions> = {
   setup: {
@@ -60,7 +80,10 @@ export const barBindings: Bindings<BarOptions> = {
     stacked: style("showStack", switchControl()),
     percentStacked: style("show100Stack", switchControl()),
     showTotal: style("showTotal", switchControl()),
-    dataLabels: dataLabelsBindings,
+    dataLabels: {
+      ...dataLabelsBindings,
+      position: style("dataLabelPosition", barLabelPositionControl()),
+    },
     coloring: {
       by: style(
         "coordinatedColoring",

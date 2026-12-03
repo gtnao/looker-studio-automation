@@ -13,6 +13,7 @@ import {
 } from "./cartesian";
 import {
   barColorings,
+  barLabelPositions,
   orientations,
   rowEnds,
   seriesCounts,
@@ -65,7 +66,9 @@ const styleSchema = options({
   stacked: z.boolean(),
   percentStacked: z.boolean(),
   showTotal: z.boolean(),
-  dataLabels: dataLabelsSchema,
+  dataLabels: dataLabelsSchema.extend({
+    position: z.enum(barLabelPositions).optional(),
+  }),
   coloring: options({
     by: z.enum(barColorings),
     color: colorSchema,

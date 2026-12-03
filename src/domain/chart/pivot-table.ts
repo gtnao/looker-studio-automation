@@ -29,10 +29,17 @@ const setupSchema = options({
   expandCollapse: z.boolean(),
   defaultExpandLevel: z.string().min(1),
   optionalMetrics: z.boolean(),
+  // A total under each group of rows, where the rows have more than one
+  // dimension.
+  subtotals: z.boolean(),
   rowTotals: z.boolean(),
   columnTotals: z.boolean(),
   rowLimit: z.int().min(1),
   columnLimit: z.int().min(1),
+  // Gathers what a limit leaves out into one row or column. The editor has
+  // these once the limit is set.
+  groupOtherRows: z.boolean(),
+  groupOtherColumns: z.boolean(),
   interactions: options({
     crossFilter: z.boolean(),
     openLinksInNewTab: z.boolean(),
@@ -60,6 +67,7 @@ const styleSchema = options({
     fontSize: choice(fontSizes),
     fontColor: colorSchema,
     grandTotalLabel: z.string(),
+    subtotalLabel: z.string(),
   }),
   missingData: z.enum(missingDataDisplays),
   heatmapTextContrast: z.enum(textContrasts),

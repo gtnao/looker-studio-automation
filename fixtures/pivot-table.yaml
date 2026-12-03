@@ -17,9 +17,12 @@ pages:
           expandCollapse: true
           defaultExpandLevel: Subcategory
           optionalMetrics: true
+          subtotals: true
           rowTotals: true
           rowLimit: 20
           columnLimit: 3
+          groupOtherRows: true
+          groupOtherColumns: true
           interactions:
             crossFilter: false
             openLinksInNewTab: false
@@ -44,6 +47,7 @@ pages:
             fontSize: 11
             fontColor: "#434343"
             grandTotalLabel: All
+            subtotalLabel: Subtotal
           missingData: zero
           metricColumns:
             - type: bar

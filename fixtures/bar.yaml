@@ -152,6 +152,7 @@ pages:
           dataLabels:
             show: true
             format: percent
+            position: center
           coloring:
             by: single
             color: "#e64a19"
