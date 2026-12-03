@@ -64,9 +64,10 @@ pages:
             borderColor: "#666666"
             borderWeight: 2
             borderStyle: dashed
+          # A table that drills down shows one dimension at a time, so it has
+          # the column of the level it is on and no other.
           dimensionColumns:
             - alignment: center
-            - alignment: right
           metricColumns:
             - type: bar
               color: "#0f9d58"
@@ -95,7 +96,7 @@ pages:
         type: table
         rect: { x: 50, y: 500, width: 700, height: 300 }
         dataSource: lsa_orders
-        dimensions: [Segment]
+        dimensions: [Segment, Channel]
         metrics: [Quantity]
         setup:
           metricSliders: true
@@ -113,3 +114,6 @@ pages:
             horizontalScrolling: true
           footer:
             compactPagination: true
+          dimensionColumns:
+            - alignment: center
+            - alignment: right

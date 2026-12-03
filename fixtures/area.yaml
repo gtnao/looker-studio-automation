@@ -95,6 +95,8 @@ pages:
         rect: { x: 750, y: 50, width: 400, height: 300 }
         dataSource: lsa_web_traffic
         dimension: Date
+        # An area chart is always broken down by a dimension.
+        breakdownDimension: Device
         metrics: [Users]
         style:
           yAxis:
