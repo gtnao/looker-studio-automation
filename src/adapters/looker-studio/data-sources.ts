@@ -467,23 +467,22 @@ function fieldRow(field: string): HTMLElement | undefined {
 // Gives a field the name the report knows it by. One that already goes by
 // it, from a run before, is left.
 async function renameField(field: string, label: string): Promise<void> {
+  // The fields are listed again after one of them was changed, and for a
+  // moment none is there.
+  await waitFor(
+    `field ${field} in the list`,
+    () => fieldRow(field) != null || fieldRow(label) != null,
+  );
   const found = fieldRow(field);
-  if (found == null) {
-    if (fieldRow(label) != null) {
-      return;
-    }
-    throw new Error(`The data source has no field named ${field}`);
-  }
-  if (field === label) {
+  if (found == null || field === label) {
     return;
   }
   found.scrollIntoView({ block: "center" });
-  const name = found.querySelector<HTMLElement>(
-    ".ng2-editable-label [contenteditable], .ng2-editable-label",
+  const name = await waitFor(`the name of field ${field}`, () =>
+    fieldRow(field)?.querySelector<HTMLElement>(
+      ".ng2-editable-label [contenteditable], .ng2-editable-label",
+    ),
   );
-  if (name == null) {
-    throw new Error(`Field ${field} has no name to edit`);
-  }
   writeLabel(name, label);
   await waitFor(
     `field ${field} to be named ${label}`,
@@ -493,10 +492,7 @@ async function renameField(field: string, label: string): Promise<void> {
 
 async function setType(field: string, type: string): Promise<void> {
   const row = () => fieldRow(field);
-  const found = row();
-  if (found == null) {
-    throw new Error(`The data source has no field named ${field}`);
-  }
+  const found = await waitFor(`field ${field} in the list`, row);
   const place =
     type in typeLabels
       ? typeLabels[type as keyof typeof typeLabels]
