@@ -1,5 +1,5 @@
 import { pagesMenu } from "./catalog/report";
-import { elements, isVisible, textOf, typeInto } from "./dom";
+import { elements, isVisible, pressEscape, textOf, typeInto } from "./dom";
 import { waitFor } from "./wait";
 
 // Adds a page after the report's last. The editor turns to the new page.
@@ -48,6 +48,10 @@ export async function addNamedPage(name: string): Promise<void> {
 // Names a page, counted from 1, in the report's list of pages. The editor
 // shows the list only for a report of more than one page.
 export async function namePage(position: number, name: string): Promise<void> {
+  if (pages().length === 0 && !(await listOffered())) {
+    await nameOnlyPage(position, name);
+    return;
+  }
   if (pages().length === 0) {
     await openPageList();
   }
@@ -116,6 +120,61 @@ async function rename(
   });
 }
 
+// A report of one page has no list, and a page is named nowhere else: a
+// second page is added for as long as the naming takes.
+async function nameOnlyPage(position: number, name: string): Promise<void> {
+  if (position !== 1) {
+    throw new Error(`The report has no page ${position}`);
+  }
+  await addPage();
+  if (pages().length === 0) {
+    await openPageList();
+  }
+  // The editor turns to the page it adds, which the list marks as shown:
+  // the page to name is the other one.
+  const spareAt = await waitFor("the list of both pages", () => {
+    const shown = pages().findIndex((page) =>
+      page.classList.contains(shownPageClass),
+    );
+    return pages().length === 2 && shown >= 0 ? shown + 1 : null;
+  });
+  await namePage(spareAt === 1 ? 2 : 1, name);
+  const spare = pages()[spareAt - 1];
+  if (spare == null || nameOf(spare) === name) {
+    throw new Error("The page added for the naming is not where it was");
+  }
+  // The menu the other page was named from is still closing, and its items
+  // would be taken for this page's.
+  await waitFor("the menu of the page just named to shut", () => {
+    return !elements(document, ".mat-mdc-menu-panel").some(isVisible);
+  });
+  required(spare, "nav-item-action-menu button").click();
+  const remove = await waitFor("the page's menu", () =>
+    elements(document, removeItemSelector).find(isVisible),
+  );
+  remove.click();
+  // The editor shuts the list once the report is back to one page.
+  await waitFor("the page added for the naming to be removed", () => {
+    return pages().length < 2;
+  });
+}
+
+// Whether the menu of pages offers the list: it is off for a report of one
+// page.
+async function listOffered(): Promise<boolean> {
+  const item = await openPagesMenu(pagesMenu.pageList);
+  const offered = (item as HTMLButtonElement).disabled !== true;
+  pressEscape();
+  await waitFor("the menu of pages to shut", () => {
+    return (
+      elements(document, ".mat-mdc-menu-panel [role=menuitem]").filter(
+        isVisible,
+      ).length === 0
+    );
+  });
+  return offered;
+}
+
 async function openPageList(): Promise<void> {
   await choosePagesMenuItem(pagesMenu.pageList);
   await waitFor(
@@ -125,6 +184,11 @@ async function openPageList(): Promise<void> {
 }
 
 async function choosePagesMenuItem(position: number): Promise<void> {
+  (await openPagesMenu(position)).click();
+}
+
+// Opens the menu of pages and answers with one of its items.
+async function openPagesMenu(position: number): Promise<HTMLElement> {
   const menu = elements(document, "menu-bar button")
     .filter(isVisible)
     .find((button) => textOf(button) === pagesMenu.menu);
@@ -132,12 +196,11 @@ async function choosePagesMenuItem(position: number): Promise<void> {
     throw new Error(`The menu bar has no ${pagesMenu.menu} menu`);
   }
   menu.click();
-  const item = await waitFor("the menu of pages", () => {
+  return waitFor("the menu of pages", () => {
     return elements(document, ".mat-mdc-menu-panel [role=menuitem]").filter(
       isVisible,
     )[position];
   });
-  item.click();
 }
 
 function pages(): HTMLElement[] {
@@ -159,6 +222,9 @@ function required(root: HTMLElement, selector: string): HTMLElement {
 
 const renameItemSelector =
   '.mat-mdc-menu-panel [role^=menuitem] mat-icon[data-mat-icon-name="drive_file_rename_outline"]';
+
+const removeItemSelector =
+  '.mat-mdc-menu-panel [role^=menuitem] mat-icon[data-mat-icon-name="delete"]';
 
 const attempts = 3;
 
