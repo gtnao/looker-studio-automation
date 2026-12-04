@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineCommand } from "citty";
 import { createEsbuildScriptBundler } from "@/adapters/esbuild/script-bundler";
+import type { ScopeProblem } from "@/domain/scope";
 import { buildScript } from "@/usecases/script/build";
 import { readDashboardFile } from "./_helpers/dashboard-file";
 
@@ -23,8 +24,13 @@ export default defineCommand({
       description: "Path of the script to write",
       required: true,
     },
+    only: {
+      type: "string",
+      description:
+        "A part of the definition to build, in place of all of it: settings, or page:<name>. Repeat it to build several",
+    },
   },
-  run: async ({ args }) => {
+  run: async ({ args, rawArgs }) => {
     const file = await readDashboardFile(args.definition);
     if (!file.ok) {
       for (const issue of file.issues) {
@@ -38,12 +44,40 @@ export default defineCommand({
       sourceRoot: fileURLToPath(new URL("..", import.meta.url)),
     });
 
-    const { script } = await buildScript({
+    const built = await buildScript({
       deps: { scriptBundler },
-      input: { dashboard: file.dashboard },
+      input: { dashboard: file.dashboard, only: partsNamed(rawArgs) },
     });
+    if (!built.ok) {
+      console.error(scopeFailureMessage(built.failure));
+      process.exitCode = 1;
+      return;
+    }
 
-    await writeFile(args.output, script, "utf8");
+    await writeFile(args.output, built.script, "utf8");
     console.info(`Wrote ${args.output}`);
   },
 });
+
+// The option may be given several times, and the parser keeps only the last
+// of an option's values, so they are read from the arguments as typed.
+function partsNamed(rawArgs: string[]): string[] {
+  const parts: string[] = [];
+  for (const [index, arg] of rawArgs.entries()) {
+    if (arg === "--only") {
+      parts.push(rawArgs[index + 1] ?? "");
+    } else if (arg.startsWith("--only=")) {
+      parts.push(arg.slice("--only=".length));
+    }
+  }
+  return parts;
+}
+
+function scopeFailureMessage(failure: ScopeProblem): string {
+  switch (failure.kind) {
+    case "unknownPart":
+      return `--only takes settings or page:<name>, not "${failure.part}"`;
+    case "noSuchPage":
+      return `The definition has no page named ${failure.name}`;
+  }
+}

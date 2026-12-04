@@ -25,12 +25,23 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
   }
   const components: ComponentReport[] = [];
   for (const page of input.plan.pages) {
+    let turned = true;
     for (const step of page.steps) {
-      report.push({ step, outcome: await deps.editor.addPage() });
+      const outcome = await deps.editor.addPage(
+        step.name == null ? {} : { name: step.name },
+      );
+      turned &&= outcome.ok;
+      report.push({ step, outcome });
     }
     const applied: Applied[] = [];
     for (const component of page.components) {
-      applied.push(await applyComponent(deps.editor, component));
+      // Without its page, a component would be put on whichever page the
+      // editor shows, among the charts of another page.
+      applied.push(
+        turned
+          ? await applyComponent(deps.editor, component)
+          : { id: component.id, placed: noPage, steps: [], component: null },
+      );
     }
     // The charts are looked at once the page is done, while the editor is
     // still on it: a chart redraws after each step, and what counts is what
@@ -137,7 +148,7 @@ function applyStep(
     case "setValueColors":
       return editor.setValueColors({ colors: step.colors });
     case "addPage":
-      return editor.addPage();
+      return editor.addPage(step.name == null ? {} : { name: step.name });
     case "namePage":
       return editor.namePage({ page: step.page, name: step.name });
     case "setOption":
@@ -154,4 +165,5 @@ const notGrouped = {
   ok: false,
   message: "A group is made of a page's components, not of one",
 } as const;
+const noPage = { ok: false, message: "The page was not added" } as const;
 const notPlaced = { ok: false, message: "The chart was not placed" } as const;

@@ -10,6 +10,30 @@ export async function addPage(): Promise<void> {
   await waitFor("the new page", () => location.pathname !== before);
 }
 
+// Adds a page after the report's last and names it, for a report that has
+// pages already. A report that has a page of the name is left as it is: the
+// page was added before.
+export async function addNamedPage(name: string): Promise<void> {
+  if (pages().length === 0) {
+    // The names can only be read from the list. A report of one page has no
+    // list to open, and its one page then goes unread.
+    await openPageList().catch(() => undefined);
+  }
+  if (pages().some((page) => nameOf(page) === name)) {
+    throw new Error(`The report already has a page named ${name}`);
+  }
+  await addPage();
+  if (pages().length === 0) {
+    await openPageList();
+  }
+  // The new page is the last of the list.
+  const last = await waitFor("the new page in the list of pages", () => {
+    const count = pages().length;
+    return count > 1 ? count : null;
+  });
+  await namePage(last, name);
+}
+
 // Names a page, counted from 1, in the report's list of pages. The editor
 // shows the list only for a report of more than one page.
 export async function namePage(position: number, name: string): Promise<void> {

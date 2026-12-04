@@ -473,3 +473,65 @@ describe("fieldProperties", () => {
     expect(planned).toContain(property);
   });
 });
+
+describe("planDashboard, for a part of the definition", () => {
+  const dashboard = dashboardSchema.parse({
+    theme: "simple",
+    canvas: { width: 1200, height: 900 },
+    valueColors: { Online: "#1a73e8" },
+    pages: [
+      { name: "Sales", components: [] },
+      {
+        name: "Targets",
+        components: [
+          {
+            id: "note",
+            type: "text",
+            rect: { x: 50, y: 50, width: 500, height: 100 },
+            text: "Targets",
+          },
+        ],
+      },
+    ],
+  });
+
+  it("plans the settings as the whole definition does, and no page", () => {
+    const plan = planDashboard(dashboard, [{ kind: "settings" }]);
+
+    expect(plan.report).toEqual(planDashboard(dashboard).report);
+    expect(plan.pages).toEqual([]);
+    expect(plan.names).toEqual([]);
+  });
+
+  it("adds a page under its name, with only the layout it is placed under", () => {
+    const plan = planDashboard(dashboard, [{ kind: "page", name: "Targets" }]);
+
+    expect(plan.report).toEqual([
+      { kind: "setOption", path: ["layout", "snapTo"], value: "grid" },
+      { kind: "setOption", path: ["layout", "gridSize"], value: 50 },
+      { kind: "setOption", path: ["layout", "gridPadding"], value: 0 },
+      { kind: "setOption", path: ["layout", "gridOffsetX"], value: 0 },
+      { kind: "setOption", path: ["layout", "gridOffsetY"], value: 0 },
+    ]);
+    expect(plan.pages).toEqual([
+      {
+        steps: [{ kind: "addPage", name: "Targets" }],
+        components: planDashboard(dashboard).pages[1]?.components,
+      },
+    ]);
+    // A page added to a report is named as it is added.
+    expect(plan.names).toEqual([]);
+  });
+
+  it("adds the first page too: the report's own first page is left alone", () => {
+    const plan = planDashboard(dashboard, [
+      { kind: "settings" },
+      { kind: "page", name: "Sales" },
+    ]);
+
+    expect(plan.report).toEqual(planDashboard(dashboard).report);
+    expect(plan.pages).toEqual([
+      { steps: [{ kind: "addPage", name: "Sales" }], components: [] },
+    ]);
+  });
+});
