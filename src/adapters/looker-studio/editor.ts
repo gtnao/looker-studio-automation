@@ -58,6 +58,8 @@ import { onScreen, sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
   const requests = watchRequests();
+  // When the last step that changes the report ended.
+  let lastChange = Date.now();
   // For a chart whose changes the editor is slow to save, a step starts once
   // the editor has finished with the step before it, and answers once the
   // editor has saved what the step changed: a change made while the last one
@@ -78,6 +80,7 @@ export function createLookerStudioEditor(): Editor {
     if (waits) {
       await requests.idle();
     }
+    lastChange = Date.now();
     const failures = requests.takeFailures();
     if (result.ok && failures.length > 0) {
       return {
@@ -227,7 +230,9 @@ export function createLookerStudioEditor(): Editor {
       tryTo(async () => {
         await requests.idle();
         // The chart draws what the last request brought a moment after it.
-        await sleep(drawWait);
+        // A page's charts are looked at one after another, once all of them
+        // have their steps, so only the first has that moment left to wait.
+        await sleep(Math.max(0, drawWait - (Date.now() - lastChange)));
         const error = componentError(component.id);
         if (error != null) {
           throw new Error(`The chart shows an error: ${error}`);
