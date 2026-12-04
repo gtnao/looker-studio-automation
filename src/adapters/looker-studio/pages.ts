@@ -22,16 +22,27 @@ export async function addNamedPage(name: string): Promise<void> {
   if (pages().some((page) => nameOf(page) === name)) {
     throw new Error(`The report already has a page named ${name}`);
   }
+  // The editor adds a page after the one it shows, so it is turned to the
+  // report's last first.
+  const last = pages().at(-1);
+  if (last != null && !last.classList.contains(shownPageClass)) {
+    const before = location.pathname;
+    required(last, ".row-container").click();
+    await waitFor("the report's last page", () => location.pathname !== before);
+  }
   await addPage();
   if (pages().length === 0) {
     await openPageList();
   }
-  // The new page is the last of the list.
-  const last = await waitFor("the new page in the list of pages", () => {
-    const count = pages().length;
-    return count > 1 ? count : null;
+  // The editor turns to the page it adds: the new page is the one the list
+  // marks as shown.
+  const added = await waitFor("the new page in the list of pages", () => {
+    const position = pages().findIndex((page) =>
+      page.classList.contains(shownPageClass),
+    );
+    return pages().length > 1 && position >= 0 ? position + 1 : null;
   });
-  await namePage(last, name);
+  await namePage(added, name);
 }
 
 // Names a page, counted from 1, in the report's list of pages. The editor
@@ -150,3 +161,5 @@ const renameItemSelector =
   '.mat-mdc-menu-panel [role^=menuitem] mat-icon[data-mat-icon-name="drive_file_rename_outline"]';
 
 const attempts = 3;
+
+const shownPageClass = "active-page";
