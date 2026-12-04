@@ -136,13 +136,21 @@ function positionControl<Value extends string>(
 }
 
 // A side of the canvas. Its field shows a number the editor has not taken
-// yet, so the size is read from the canvas itself.
+// yet, so the size is read from the canvas itself. The page shown may have a
+// size of its own, though, and its canvas then says nothing of the report's:
+// the field is all there is to read.
 function canvasControl(side: "width" | "height"): Control<number> {
+  const entered = enteredNumberControl();
+  const drawn = () =>
+    Number.parseFloat(
+      document.querySelector<HTMLElement>(".reportArea")?.style[side] ?? "",
+    );
+  let pageHasItsOwn = false;
   return {
-    read: () =>
-      Number.parseFloat(
-        document.querySelector<HTMLElement>(".reportArea")?.style[side] ?? "",
-      ),
-    set: enteredNumberControl().set,
+    read: (cell) => (pageHasItsOwn ? entered.read(cell) : drawn()),
+    set: async (cell, value) => {
+      pageHasItsOwn = entered.read(cell) !== drawn();
+      await entered.set(cell, value);
+    },
   };
 }
