@@ -1,6 +1,7 @@
 import { gridSize } from "@/domain/grid";
 import type { Rect } from "@/domain/rect";
 import type { MenuEntry } from "./catalog/chart-menu";
+import { editMenu } from "./catalog/edit-menu";
 import { dispatchMouse, elements, isVisible, textOf, typeInto } from "./dom";
 import { sleep, waitFor } from "./wait";
 
@@ -133,35 +134,27 @@ function ownPoint(id: string): {
 }
 
 async function selectNothing(): Promise<void> {
-  const canvas = document.querySelector<HTMLElement>(canvasSelector);
-  if (canvas == null) {
-    throw new Error("The report has no canvas");
+  const selected = () =>
+    document.querySelector(`${componentSelector}.selected`) != null;
+  if (!selected()) {
+    return;
   }
-  const box = canvas.getBoundingClientRect();
-  const right = Math.min(box.right, window.innerWidth);
-  const bottom = Math.min(box.bottom, window.innerHeight);
-  const left = Math.max(box.left, 0);
-  const top = Math.max(box.top, 0);
-  // A click on the canvas where it is bare selects nothing.
-  const bare = [
-    { x: right - blankInset, y: bottom - blankInset },
-    { x: left + blankInset, y: bottom - blankInset },
-    { x: right - blankInset, y: top + blankInset },
-    { x: left + blankInset, y: top + blankInset },
-  ].find((point) => {
-    const target = document.elementFromPoint(point.x, point.y);
-    return target != null && target.closest(frameSelector) == null;
-  });
-  if (bare == null) {
-    throw new Error("No part of the canvas on screen is bare");
+  // The canvas may have no bare part to click (a panel can cover all of
+  // it), so the selection is let go from the menu.
+  const menu = elements(document, "menu-bar button")
+    .filter(isVisible)
+    .find((button) => textOf(button) === editMenu.menu);
+  if (menu == null) {
+    throw new Error(`The menu bar has no ${editMenu.menu} menu`);
   }
-  const target = document.elementFromPoint(bare.x, bare.y) as Element;
-  dispatchMouse(target, "mousedown", bare);
-  dispatchMouse(target, "mouseup", bare);
-  dispatchMouse(target, "click", bare);
-  await waitFor("the selection to be let go", () => {
-    return document.querySelector(`${componentSelector}.selected`) == null;
+  menu.click();
+  const item = await waitFor("the edit menu", () => {
+    return elements(document, ".mat-mdc-menu-panel [role=menuitem]").filter(
+      isVisible,
+    )[editMenu.selectNothing];
   });
+  item.click();
+  await waitFor("the selection to be let go", () => !selected());
 }
 
 // Drags a selected component to a rect: its far corner first, to size it,
@@ -462,7 +455,6 @@ const inset = gridSize / 4;
 const dragSteps = 6;
 
 const scrollWait = 300;
-const blankInset = 30;
 const dragWait = 800;
 const dialogSelector = "mat-dialog-container";
 const insertSelector = ".insert-button";
