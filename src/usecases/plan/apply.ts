@@ -24,6 +24,12 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
           ? await deps.editor.setReportOption(step)
           : await deps.editor.setValueColors({ colors: step.colors });
     report.push({ step, outcome });
+    // Without one of its data sources the report's charts would be made on
+    // whichever data the editor gives them, and nearly every step after
+    // would fail: the plan stops here, with the report as it was.
+    if (step.kind === "addDataSource" && !outcome.ok) {
+      return { ok: true, report: { report, components: [] } };
+    }
   }
   const components: ComponentReport[] = [];
   for (const page of input.plan.pages) {

@@ -61,6 +61,27 @@ describe("applyPlan", () => {
     });
   });
 
+  it("places nothing when a data source cannot be added", async () => {
+    const { editor, calls } = createFakeEditor({ refuse: ["addDataSource"] });
+    const source = {
+      name: "orders",
+      sheets: { url: "https://example.com/sheet", worksheet: "orders" },
+    };
+
+    const result = await applyPlan({
+      deps: { editor },
+      input: {
+        plan: { ...plan, report: [{ kind: "addDataSource", source }] },
+      },
+    });
+
+    expect(result.report.components).toEqual([]);
+    expect(result.report.report.map(({ outcome }) => outcome.ok)).toEqual([
+      false,
+    ]);
+    expect(calls.map((call) => call.method)).toEqual(["addDataSource"]);
+  });
+
   it("goes on to the next step when the editor refuses one", async () => {
     const { editor, calls } = createFakeEditor({ refuse: ["bindDataSource"] });
 

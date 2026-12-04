@@ -228,7 +228,7 @@ async function abandonAdding(): Promise<void> {
   await sleep(listWait);
   const view = connectorView();
   if (view != null) {
-    elements(view, "button").filter(isVisible).at(1)?.click();
+    view.querySelector<HTMLElement>(closeConnector)?.click();
     await waitFor("the connector to close", () => connectorView() == null);
   }
   await sleep(listWait);
@@ -251,14 +251,27 @@ async function chooseWorksheet(
       "input[formcontrolname=urlOrSheetIDControl]",
     ),
   );
-  typeInto(address, sheets.url);
+  // The connector keeps the spreadsheet it was last given, with its
+  // worksheets listed. Typing an address makes it list them again, a moment
+  // later: a worksheet chosen from the list that is about to go is not
+  // chosen, and the data is then not added. So the address is typed only
+  // when it differs, and the worksheets are then those listed after it.
+  const listed = () => elements(view, ".display-property");
+  if (address.value !== sheets.url) {
+    const before = listed();
+    typeInto(address, sheets.url);
+    if (before.length > 0) {
+      await waitFor(
+        "the worksheets to be listed again",
+        () => before.every((item) => !item.isConnected),
+        connectorWait,
+      );
+    }
+  }
   // A spreadsheet the account cannot open is looked for without end.
   const worksheet = await waitFor(
     `worksheet ${sheets.worksheet} of the spreadsheet`,
-    () =>
-      elements(view, ".display-property").find(
-        (item) => textOf(item) === sheets.worksheet,
-      ),
+    () => listed().find((item) => textOf(item) === sheets.worksheet),
     connectorWait,
   );
   worksheet.click();
@@ -462,6 +475,8 @@ function fieldRows(): HTMLElement[] {
 const toolbarAddDataSelector =
   "icon-action-button.toolbar-lego-add_data button";
 const addButton = 'button[aria-label="追加"]';
+
+const closeConnector = 'button[aria-label="閉じる"]';
 
 const listWait = 1000;
 const saveWait = 2500;
