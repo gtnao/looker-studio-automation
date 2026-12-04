@@ -37,8 +37,11 @@ async function setSortField(cellKey: string, field: string): Promise<void> {
   if (shown() === field) {
     return;
   }
-  const cell = await findCell(cellKey);
-  const swap = cell.querySelector<HTMLElement>(".common-chip .right-half");
+  // The field is redrawn after the chart's other fields change, and is for
+  // a moment without the one it holds.
+  const swap = await waitFor(`the field the chart sorts by`, () =>
+    cellNow(cellKey)?.querySelector<HTMLElement>(".common-chip .right-half"),
+  ).catch(() => null);
   if (swap == null) {
     await addField(cellKey, field);
   } else {
