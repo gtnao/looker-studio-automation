@@ -38,6 +38,27 @@ export const runningCalculations = [
 // the editor's menu.
 export const numericTypes = ["number", "percent", "duration"] as const;
 
+// What a date can be shown as: the whole of it, or a part. In the order of
+// the editor's menu.
+export const dateTypes = [
+  "date",
+  "date_time",
+  "year",
+  "year_quarter",
+  "year_month",
+  "iso_year_week",
+  "date_hour",
+  "date_hour_minute",
+  "quarter",
+  "month",
+  "iso_week",
+  "month_day",
+  "day_of_week",
+  "day_of_month",
+  "hour",
+  "minute",
+] as const;
+
 export const numberFormats = [
   "default",
   "number_0",

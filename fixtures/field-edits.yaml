@@ -1,5 +1,5 @@
-# Fields changed as a chart uses them: the name it shows, and for a metric
-# how it is added up, compared and formatted.
+# Fields changed as a chart uses them: the name it shows, for a metric how it
+# is added up, compared and formatted, and for a date the part of it shown.
 pages:
   - components:
       - id: edited_table
@@ -75,3 +75,11 @@ pages:
             formula: MIN(CASE Category WHEN "Grocery" THEN 1 WHEN "Furniture" THEN 2 ELSE 3 END)
         sort:
           - { field: Category order, direction: ascending }
+      - id: edited_dates
+        type: table
+        rect: { x: 800, y: 300, width: 300, height: 300 }
+        dataSource: lsa_orders
+        dimensions: [Order Date]
+        metrics: [Sales]
+        fieldEdits:
+          - { field: Order Date, dataType: year_month, name: Month }

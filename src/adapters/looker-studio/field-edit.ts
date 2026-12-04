@@ -1,8 +1,9 @@
 import type { FieldEdit } from "@/domain/field-edit";
-import { numericTypes } from "@/domain/field-edit-choice";
+import { dateTypes, numericTypes } from "@/domain/field-edit-choice";
 import {
   customFormat,
   dataTypeDropdown,
+  dimensionTypeMenu,
   fieldEditDropdowns,
   metricDropdownCount,
 } from "./catalog/field-edit";
@@ -113,16 +114,29 @@ export async function chooseDataType(
   const button = () =>
     elements(editor, "button.dropdown-button")[dataTypeDropdown.dropdown];
   const numeric = (numericTypes as readonly string[]).indexOf(dataType);
+  const date = (dateTypes as readonly string[]).indexOf(dataType);
   await waitFor("the last menu to close", () => openMenus().length === 0);
   button()?.click();
-  const group = await waitFor("the kinds of type", () => {
-    return openMenus()[0]?.[
-      numeric === -1 ? dataTypeDropdown.currency : dataTypeDropdown.numeric
-    ];
+  const kinds = await waitFor("the kinds of type", () => {
+    const shown = openMenus()[0];
+    return shown == null || shown.length === 0 ? null : shown;
   });
-  group.click();
+  if (date !== -1 && kinds.length !== dimensionTypeMenu.items) {
+    pressEscape();
+    throw new Error("The field is not used as a dimension, and is no date");
+  }
+  const group =
+    date !== -1
+      ? kinds[dimensionTypeMenu.date]
+      : kinds[
+          numeric === -1 ? dataTypeDropdown.currency : dataTypeDropdown.numeric
+        ];
+  group?.click();
   const chosen = await waitFor(`type ${dataType}`, () => {
     const items = openMenus()[1] ?? [];
+    if (date !== -1) {
+      return items[date];
+    }
     return numeric === -1
       ? // A currency reads as its code, a dash and its name.
         items.find((item) => textOf(item).startsWith(`${dataType} - `))

@@ -35,6 +35,10 @@ export const metricDropdownCount = 5;
 // numeric types or of the currencies.
 export const dataTypeDropdown = { dropdown: 0, numeric: 0, currency: 1 };
 
+// A dimension's menu of types is longer, and lists the kinds a date is
+// shown as third.
+export const dimensionTypeMenu = { items: 7, date: 2 };
+
 // The format dropdown, whose last item opens the dialog for a pattern, and
 // the dialog's parts.
 export const customFormat = {
