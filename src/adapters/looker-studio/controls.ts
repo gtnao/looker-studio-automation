@@ -177,7 +177,10 @@ export function textControl(): Control<string> {
 
 export function numberControl(): Control<number> {
   return {
-    read: (cell) => Number(input(cell).value),
+    // An empty field leaves the number to the editor, which is not the
+    // same as zero: an axis left to the editor does not start at zero.
+    read: (cell) =>
+      input(cell).value.trim() === "" ? Number.NaN : Number(input(cell).value),
     set: async (cell, value) => {
       typeInto(input(cell), String(value));
       // The editor takes a number when Enter is pressed in its field: one
