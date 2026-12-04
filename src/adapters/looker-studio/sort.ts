@@ -1,8 +1,10 @@
 import type { sortDirections } from "@/domain/chart/choices";
 import type { Sort } from "@/domain/chart/sort";
+import { unnamedFieldLabel } from "./catalog/edit-menu";
 import type { SortLayout } from "./catalog/field-slots";
 import { radioControl } from "./controls";
-import { addField, removeLastField, setFieldList } from "./fields";
+import { textOf } from "./dom";
+import { addField, pickField, removeLastField, setFieldList } from "./fields";
 import { cellNow, findCell } from "./panel";
 import { waitFor } from "./wait";
 
@@ -20,8 +22,32 @@ export async function setSorts(
   if (sort == null || sorts.length > 1) {
     throw new Error("This chart sorts by exactly one field");
   }
-  await setFieldList(layout.field, [sort.field]);
+  await setSortField(layout.field, sort.field);
   await setDirection(layout.direction, 1, sort.direction);
+}
+
+// A chart with one sort always has a field in it, which is swapped for the
+// one asked for. A field the chart made from a formula is taken without its
+// name, so the name the sort then shows says nothing against it.
+async function setSortField(cellKey: string, field: string): Promise<void> {
+  const shown = () => {
+    const name = cellNow(cellKey)?.querySelector(".common-chip .display-name");
+    return name == null ? null : textOf(name);
+  };
+  if (shown() === field) {
+    return;
+  }
+  const cell = await findCell(cellKey);
+  const swap = cell.querySelector<HTMLElement>(".common-chip .right-half");
+  if (swap == null) {
+    await addField(cellKey, field);
+  } else {
+    await pickField(swap, field);
+  }
+  await waitFor(`the chart to sort by ${field}`, () => {
+    const name = shown();
+    return name === field || name === unnamedFieldLabel;
+  });
 }
 
 // The editor numbers these sorts from 1, and offers the next one through a
