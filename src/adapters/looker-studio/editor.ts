@@ -6,7 +6,7 @@ import {
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Rect } from "@/domain/rect";
 import type { ComponentHandle, Editor, EditorResult } from "@/ports/editor";
-import { groupSelected, makeReportLevel } from "./arrange";
+import { groupSelected, makeReportLevel, resizeColumns } from "./arrange";
 import {
   componentError,
   componentRect,
@@ -209,6 +209,13 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "style");
         await setConditionalFormatList(formats);
+        return {};
+      }),
+    resizeColumns: ({ component, widths }) =>
+      attempt(component.chart, async () => {
+        await dismissOverlays();
+        await selectComponent(component.id);
+        await resizeColumns(component.id, widths);
         return {};
       }),
     makeReportLevel: ({ component }) =>

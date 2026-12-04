@@ -27,6 +27,10 @@ import {
 
 export type Table = z.infer<typeof tableSchema>;
 
+export const columnWidthChoices = ["fit_to_data", "even"] as const;
+
+export type ColumnWidths = (typeof columnWidthChoices)[number];
+
 export type TableOptions = Pick<Table, "setup" | "style">;
 
 // Within a group, an option that makes others appear comes before them: the
@@ -128,6 +132,8 @@ export const tableSchema = componentBaseSchema.extend({
   comparisonDateRange: comparisonDateRangeSchema.optional(),
   sort: z.array(sortSchema).min(1).optional(),
   conditionalFormats: z.array(conditionalFormatSchema).min(1).optional(),
+  // How wide the columns are: as wide as what they hold, or all the same.
+  columnWidths: z.enum(columnWidthChoices).optional(),
   setup: setupSchema.optional(),
   style: styleSchema.optional(),
 });

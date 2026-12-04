@@ -109,6 +109,13 @@ export const arrangeMenu = {
   ungroup: 7,
 };
 
+// A table's own menu, which a right click on it opens, sizes its columns from
+// a menu within it.
+export const columnMenu = {
+  item: "列のサイズを変更",
+  widths: { fit_to_data: "データに合わせる", even: "均等に揃える" },
+};
+
 // The theme is chosen from a row of pictures, which carry only the theme's
 // name in the editor's language: they are told apart by their order.
 function positionControl<Value extends string>(

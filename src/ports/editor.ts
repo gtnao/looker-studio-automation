@@ -2,6 +2,7 @@ import type { Formula } from "@/domain/calculated-field";
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
+import type { ColumnWidths } from "@/domain/chart/table";
 import type { DataSource } from "@/domain/data-source";
 import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
 import type { FieldEdit } from "@/domain/field-edit";
@@ -96,6 +97,11 @@ export interface Editor {
   setConditionalFormats(args: {
     component: ComponentHandle;
     formats: PlannedFormat[];
+  }): Promise<EditorResult>;
+  // Sizes the columns of a table.
+  resizeColumns(args: {
+    component: ComponentHandle;
+    widths: ColumnWidths;
   }): Promise<EditorResult>;
   // Puts the component on every page of the report.
   makeReportLevel(args: { component: ComponentHandle }): Promise<EditorResult>;

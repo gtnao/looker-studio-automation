@@ -1,4 +1,5 @@
-import { arrangeMenu } from "./catalog/report";
+import type { ColumnWidths } from "@/domain/chart/table";
+import { arrangeMenu, columnMenu } from "./catalog/report";
 import { elements, isVisible, pressEscape, textOf } from "./dom";
 import { sleep, waitFor } from "./wait";
 
@@ -46,6 +47,37 @@ export async function groupSelected(): Promise<void> {
   if (!done) {
     throw new Error("The components were not grouped");
   }
+}
+
+// Sizes the columns of the table selected, from the menu a right click opens.
+export async function resizeColumns(
+  component: string,
+  widths: ColumnWidths,
+): Promise<void> {
+  const table = document.querySelector<HTMLElement>(`.${component}`);
+  if (table == null) {
+    throw new Error("The table is not on the page");
+  }
+  const box = table.getBoundingClientRect();
+  table.dispatchEvent(
+    new MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: box.x + box.width / 2,
+      clientY: box.y + box.height / 2,
+      button: 2,
+    }),
+  );
+  const named = (name: string) => () =>
+    items().find((item) => textOf(item).startsWith(name)) ?? null;
+  const item = await waitFor("the table's menu", named(columnMenu.item));
+  item.click();
+  const choice = await waitFor(
+    "the column widths",
+    named(columnMenu.widths[widths]),
+  );
+  choice.click();
+  await waitFor("the menu to shut", () => items().length === 0);
 }
 
 async function openArrangeMenu(): Promise<HTMLElement[]> {

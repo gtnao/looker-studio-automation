@@ -158,6 +158,8 @@ function applyStep(
       return editor.setConditionalFormats({ component, formats: step.formats });
     case "group":
       return Promise.resolve(notGrouped);
+    case "resizeColumns":
+      return editor.resizeColumns({ component, widths: step.widths });
     case "makeReportLevel":
       return editor.makeReportLevel({ component });
     case "setPageOption":

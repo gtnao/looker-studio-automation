@@ -2,6 +2,7 @@ import type { Formula } from "./calculated-field";
 import { type ChartFamily, type ChartKind, familyOf } from "./chart/kind";
 import type { OptionPath, OptionValue } from "./chart/options";
 import type { Sort, SortTarget } from "./chart/sort";
+import type { ColumnWidths } from "./chart/table";
 import {
   type ConditionalFormat,
   type FormatExpression,
@@ -85,6 +86,7 @@ export type Step =
   | { kind: "setValueColors"; colors: ValueColor[] }
   // An option of the page shown, as against one of the report.
   | { kind: "setPageOption"; path: OptionPath; value: OptionValue }
+  | { kind: "resizeColumns"; widths: ColumnWidths }
   | { kind: "makeReportLevel" }
   | { kind: "group"; components: string[] }
   // With a name, the page is named as it is added, and is not added to a
@@ -296,6 +298,10 @@ function planSteps(component: Component, filters: Filter[]): ComponentPlan {
       ...rangeSteps(component),
       // The formats color what the style has laid out.
       ...conditionalFormatSteps(component),
+      // The columns are sized once they hold what they will show.
+      ...("columnWidths" in component && component.columnWidths != null
+        ? [{ kind: "resizeColumns", widths: component.columnWidths } as const]
+        : []),
       // Last, so that everything else is set with the component on its page.
       ...(component.reportLevel === true
         ? [{ kind: "makeReportLevel" } as const]

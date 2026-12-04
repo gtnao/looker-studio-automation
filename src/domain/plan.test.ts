@@ -331,6 +331,36 @@ describe("a chart defined without a breakdown", () => {
   });
 });
 
+describe("a table told how wide its columns are", () => {
+  it("is sized after its fields and style, which decide what the columns hold", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "orders",
+              type: "table",
+              rect: { x: 50, y: 50, width: 400, height: 300 },
+              dataSource: "orders",
+              dimensions: ["Category"],
+              metrics: ["Sales"],
+              columnWidths: "fit_to_data",
+              style: { header: { wrapText: true } },
+            },
+          ],
+        },
+      ],
+    });
+
+    const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps ?? [];
+
+    expect(steps.at(-1)).toEqual({
+      kind: "resizeColumns",
+      widths: "fit_to_data",
+    });
+  });
+});
+
 describe("an image", () => {
   it("carries its address to where it is placed", () => {
     const dashboard = dashboardSchema.parse({
@@ -486,6 +516,7 @@ describe("fieldProperties", () => {
       "text",
       "url",
       "reportLevel",
+      "columnWidths",
       "filters",
       "dateRange",
       "comparisonDateRange",

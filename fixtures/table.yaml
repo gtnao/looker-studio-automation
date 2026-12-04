@@ -10,6 +10,7 @@ pages:
         metrics: [Sales, Profit]
         optionalMetrics: [Quantity, Cost]
         dateRangeDimension: Order Datetime
+        columnWidths: fit_to_data
         sort:
           - { field: Profit, direction: ascending }
           - { field: Category, direction: descending }
