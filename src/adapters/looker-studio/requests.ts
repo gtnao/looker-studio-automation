@@ -26,6 +26,7 @@ export function watchRequests(): RequestWatch {
   ) {
     // Only what the editor sends counts as its work: what it fetches (icons,
     // scripts) can be dropped by the browser without anything being wrong.
+    urls.set(this, `${method} ${String(url).replace(/[?#].*$/, "")}`);
     if (method.toUpperCase() !== "GET") {
       names.set(this, nameOf(String(url)));
     }
@@ -40,8 +41,14 @@ export function watchRequests(): RequestWatch {
     this: XMLHttpRequest,
     ...args: unknown[]
   ) {
+    // The list of connectors is asked for when data is added and can take
+    // minutes to come: nothing on the report waits for it.
+    if (unrelated.some((name) => urls.get(this)?.endsWith(name))) {
+      return (send as (...args: unknown[]) => void).apply(this, args);
+    }
     pending++;
     lastChange = Date.now();
+    inFlight.add(this);
     // The editor drops a save of its own when a newer change replaces it:
     // nothing is lost, the newer save carries both.
     let dropped = false;
@@ -51,6 +58,7 @@ export function watchRequests(): RequestWatch {
     this.addEventListener("loadend", () => {
       pending--;
       lastChange = Date.now();
+      inFlight.delete(this);
       const name = names.get(this);
       if (
         name != null &&
@@ -75,6 +83,14 @@ export function watchRequests(): RequestWatch {
           await pause(50);
         }
       });
+      if (busy()) {
+        // What the step went on without, so that a slow build can be traced
+        // to the request that held it.
+        const held = [...inFlight].map((request) => urls.get(request) ?? "?");
+        const what = `requests it went on without: ${held.join(", ")}`;
+        console.warn(`The step went on without the editor's ${what}`);
+        await waiting(what, () => Promise.resolve());
+      }
     },
     takeFailures: () => {
       const taken = failures;
@@ -96,6 +112,14 @@ function nameOf(url: string): string {
 }
 
 const names = new WeakMap<XMLHttpRequest, string>();
+
+const urls = new WeakMap<XMLHttpRequest, string>();
+
+// Requests that are no part of a change to the report.
+const unrelated = ["getAppsScriptAddonGallery"];
+
+// The requests on their way.
+const inFlight = new Set<XMLHttpRequest>();
 
 // A request the editor makes in answer to a change starts within this long of
 // it, or of the request before it.
