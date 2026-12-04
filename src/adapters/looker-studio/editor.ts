@@ -368,7 +368,11 @@ async function applyBinding(
         await showItemOf(cell);
         await control.set(await findCell(cell), value);
       }
-      await waitFor(`${path.join(".")} to read ${value}`, settled, settleWait);
+      await waitFor(
+        `${path.join(".")} to read ${value}`,
+        settled,
+        attempt === 1 ? firstSettleWait : settleWait,
+      );
       return;
     } catch (error) {
       // A field can be redrawn under the click when the option before it
@@ -429,6 +433,10 @@ function expectRect(id: string, rect: Rect): void {
 const attempts = 3;
 const maxAddedItems = 10;
 const settleWait = 3000;
+
+// A value that took shows within a few frames, so a click that was lost is
+// made again soon, and only the clicks after it are given the full wait.
+const firstSettleWait = 700;
 
 const drawWait = 1500;
 

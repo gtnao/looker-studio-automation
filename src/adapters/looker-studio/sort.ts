@@ -39,8 +39,11 @@ async function setSortField(cellKey: string, field: string): Promise<void> {
   }
   // The field is redrawn after the chart's other fields change, and is for
   // a moment without the one it holds.
-  const swap = await waitFor(`the field the chart sorts by`, () =>
-    cellNow(cellKey)?.querySelector<HTMLElement>(".common-chip .right-half"),
+  const swap = await waitFor(
+    `the field the chart sorts by`,
+    () =>
+      cellNow(cellKey)?.querySelector<HTMLElement>(".common-chip .right-half"),
+    redrawWait,
   ).catch(() => null);
   if (swap == null) {
     await addField(cellKey, field);
@@ -111,3 +114,7 @@ const directionControl = radioControl<(typeof sortDirections)[number]>({
   descending: "1",
   ascending: "0",
 });
+
+// How long a sort's field is given to be redrawn. A sort that holds no field
+// never shows one, and is then given its first.
+const redrawWait = 1500;
