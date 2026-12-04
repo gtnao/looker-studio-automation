@@ -229,3 +229,28 @@ const removeItemSelector =
 const attempts = 3;
 
 const shownPageClass = "active-page";
+
+// Gives the report its name, in the label at the top of the editor. The
+// label takes what is typed into it the way a person types it, and keeps it
+// once Enter is pressed.
+export async function nameReport(name: string): Promise<void> {
+  const label = await waitFor("the report's name", () =>
+    elements(document, reportNameSelector).find(isVisible),
+  );
+  if (textOf(label) === name) {
+    return;
+  }
+  label.focus();
+  document.execCommand("selectAll");
+  document.execCommand("insertText", false, name);
+  label.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }),
+  );
+  label.blur();
+  await waitFor(`the report to be named ${name}`, () => {
+    const now = elements(document, reportNameSelector).find(isVisible);
+    return now != null && textOf(now) === name;
+  });
+}
+
+const reportNameSelector = "ng2-editable-label [contenteditable]";

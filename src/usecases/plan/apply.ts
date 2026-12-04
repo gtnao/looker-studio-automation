@@ -20,9 +20,11 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
     const outcome =
       step.kind === "addDataSource"
         ? await deps.editor.addDataSource({ source: step.source })
-        : step.kind === "setOption"
-          ? await deps.editor.setReportOption(step)
-          : await deps.editor.setValueColors({ colors: step.colors });
+        : step.kind === "nameReport"
+          ? await deps.editor.nameReport({ name: step.name })
+          : step.kind === "setOption"
+            ? await deps.editor.setReportOption(step)
+            : await deps.editor.setValueColors({ colors: step.colors });
     report.push({ step, outcome });
     // Without one of its data sources the report's charts would be made on
     // whichever data the editor gives them, and nearly every step after
@@ -126,6 +128,8 @@ function applyStep(
   switch (step.kind) {
     case "addDataSource":
       return editor.addDataSource({ source: step.source });
+    case "nameReport":
+      return editor.nameReport({ name: step.name });
     case "bindDataSource":
       return editor.bindDataSource({ component, dataSource: step.dataSource });
     case "setText":

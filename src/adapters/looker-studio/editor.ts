@@ -38,7 +38,7 @@ import { editField } from "./field-edit";
 import { setFieldList } from "./fields";
 import { setFilterList } from "./filters";
 import { closeUnexpectedDialog, dismissOverlays } from "./overlay";
-import { addNamedPage, addPage, namePage } from "./pages";
+import { addNamedPage, addPage, namePage, nameReport } from "./pages";
 import {
   cellNow,
   fieldCount,
@@ -309,6 +309,12 @@ export function createLookerStudioEditor(): Editor {
       attempt(null, async () => {
         await dismissOverlays();
         await namePage(page, name);
+        return {};
+      }),
+    nameReport: ({ name }) =>
+      attempt(null, async () => {
+        await dismissOverlays();
+        await nameReport(name);
         return {};
       }),
     addDataSource: ({ source }) =>

@@ -91,6 +91,8 @@ const pageSchema = z.strictObject({
 
 export const dashboardSchema = z
   .strictObject({
+    // The name the report goes by. Left out, the report keeps its name.
+    title: z.string().min(1).optional(),
     // One of the editor's ready-made themes. It is set before anything is
     // placed, so what the charts are given after it stands.
     theme: z.enum(themes).optional(),

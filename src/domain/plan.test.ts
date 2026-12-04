@@ -57,6 +57,19 @@ describe("planDashboard", () => {
     ]);
   });
 
+  it("names the report before anything else of its settings", () => {
+    const dashboard = dashboardSchema.parse({
+      title: "Sales",
+      theme: "simple",
+      pages: [{ components: [] }],
+    });
+
+    expect(planDashboard(dashboard).report[0]).toEqual({
+      kind: "nameReport",
+      name: "Sales",
+    });
+  });
+
   it("sets how the report looks to a viewer after the layout", () => {
     const plan = planDashboard(
       dashboardSchema.parse({

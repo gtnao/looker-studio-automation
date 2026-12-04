@@ -55,6 +55,7 @@ definition can say, with every option set, and is the reference for what is
 supported.
 
 ```yaml
+title: Sales report # the name the report goes by
 theme: simple # one of the editor's ready-made themes
 canvas: { width: 1200, height: 900 }
 dataSources: # added to the report before anything is placed

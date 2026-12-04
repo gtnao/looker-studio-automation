@@ -20,6 +20,8 @@ export interface Editor {
   // Makes the report hold the data source under its name, with its fields
   // of the types given. A report that holds one of the name keeps it.
   addDataSource(args: { source: DataSource }): Promise<EditorResult>;
+  // Gives the report its name.
+  nameReport(args: { name: string }): Promise<EditorResult>;
   setReportOption(args: {
     path: OptionPath;
     value: OptionValue;

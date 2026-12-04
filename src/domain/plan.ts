@@ -28,7 +28,7 @@ export type Plan = {
 // A step on the report as a whole, taken before any page is drawn.
 export type ReportStep = Extract<
   Step,
-  { kind: "addDataSource" | "setOption" | "setValueColors" }
+  { kind: "addDataSource" | "nameReport" | "setOption" | "setValueColors" }
 >;
 
 export type ValueColor = { value: string; color: string };
@@ -93,7 +93,8 @@ export type Step =
   // report that already has a page of that name.
   | { kind: "addPage"; name?: string }
   // `page` counts from 1.
-  | { kind: "namePage"; page: number; name: string };
+  | { kind: "namePage"; page: number; name: string }
+  | { kind: "nameReport"; name: string };
 
 // A filter as the rows of expressions the editor lays it out in: a row passes
 // when one of its expressions holds, the filter when every row passes.
@@ -190,6 +191,9 @@ function sourceSteps(dashboard: Dashboard): ReportStep[] {
 
 function reportSteps(dashboard: Dashboard): ReportStep[] {
   return [
+    ...(dashboard.title == null
+      ? []
+      : [{ kind: "nameReport", name: dashboard.title } as const]),
     ...optionSteps(["theme"], { preset: dashboard.theme }),
     // The canvas is sized before anything is placed on it.
     ...optionSteps(["layout"], {
