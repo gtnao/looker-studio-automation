@@ -16,7 +16,12 @@ import { sleep, waitFor } from "./wait";
 // Makes the report hold the data source under its name, with its fields of
 // the types given. A report that holds one of the name keeps it: only its
 // fields are looked at again.
-export async function ensureDataSource(source: DataSource): Promise<void> {
+export async function ensureDataSource(
+  source: DataSource,
+  // Called when an adding that came to nothing is left for another: what the
+  // editor refused of it says nothing of the one that follows.
+  abandoned: () => void = () => {},
+): Promise<void> {
   // A report without a data source has no resource menu, and so no list.
   const listed = resourceMenuButton() != null;
   if (listed) {
@@ -31,6 +36,7 @@ export async function ensureDataSource(source: DataSource): Promise<void> {
       // new: the connector is shut and the data added once more.
       console.warn(`Adding ${source.name} again: ${String(error)}`);
       await abandonAdding();
+      abandoned();
       if (resourceMenuButton() != null) {
         await openManager();
       }

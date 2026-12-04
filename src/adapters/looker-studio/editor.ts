@@ -332,7 +332,7 @@ export function createLookerStudioEditor(): Editor {
     addDataSource: ({ source }) =>
       attempt(null, async () => {
         await dismissOverlays();
-        await ensureDataSource(source);
+        await ensureDataSource(source, () => requests.takeFailures());
         return {};
       }),
     setValueColors: ({ colors }) =>
