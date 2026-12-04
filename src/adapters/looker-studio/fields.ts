@@ -11,6 +11,9 @@ export async function setFieldList(
   cellKey: string,
   fields: string[],
   formulas: Record<string, Formula> = {},
+  // With chosenAgain, a field the list shows is not taken to be in its place
+  // until this call has put it there.
+  { chosenAgain = false }: { chosenAgain?: boolean } = {},
 ): Promise<void> {
   // The editor can change the list under a field just added (it puts the
   // levels of a date ahead of a second date), so the list is brought to the
@@ -19,7 +22,7 @@ export async function setFieldList(
   // data source may carry the name of one, and the list shows the two alike.
   const made = new Set<string>();
   for (let pass = 1; ; pass++) {
-    await arrange(cellKey, fields, formulas, made);
+    await arrange(cellKey, fields, formulas, made, chosenAgain);
     const cell = await findCell(cellKey);
     const arranged =
       chips(cell).length === fields.length &&
@@ -40,11 +43,13 @@ async function arrange(
   fields: string[],
   formulas: Record<string, Formula>,
   made: Set<string>,
+  chosenAgain: boolean,
 ): Promise<void> {
   // A calculated field is in its place once this call has put it there: a
   // chip of its name may be the data source's column.
   const inPlace = (cell: HTMLElement, index: number, field: string) =>
-    holds(cell, index, field) && (formulas[field] == null || made.has(field));
+    holds(cell, index, field) &&
+    ((formulas[field] == null && !chosenAgain) || made.has(field));
   // The editor redraws the list when the chart's data source or one of its
   // options has just changed, so the list is looked up again at every turn,
   // not held on to.
@@ -245,12 +250,14 @@ async function writeCalculatedField(
     return !(apply as HTMLButtonElement).disabled;
   });
   // A sort shows a field made for it without its name, so there the field
-  // is known by the unnamed one that was not there before.
+  // is known by there being one more unnamed than before. The lists are
+  // drawn again as the field is made, so the unnamed are counted, not told
+  // apart.
   const unnamed = () =>
     elements(document, listedNameSelector).filter(
       (listed) => textOf(listed) === unnamedFieldLabel,
-    );
-  const before = new Set(unnamed());
+    ).length;
+  const before = unnamed();
   apply.click();
   // The field joins the list once the editor has checked the formula. Its
   // own editor stays open over the list, and shut before then it takes the
@@ -260,8 +267,13 @@ async function writeCalculatedField(
     () =>
       elements(document, listedNameSelector).some(
         (listed) => textOf(listed) === name,
-      ) || unnamed().some((listed) => !before.has(listed)),
+      ) || unnamed() > before,
   );
+  // A field made for a sort is shown before the chart has taken it, and the
+  // editor shut at once takes it back out of the sort.
+  if (unnamed() > before) {
+    await sleep(sortFieldWait);
+  }
   pressEscape();
   await waitFor("the calculated field's editor to close", () => {
     return document.querySelector(formulaEditorSelector) == null;
@@ -319,6 +331,8 @@ function fieldName(chip: HTMLElement): string {
   return name == null ? "" : textOf(name);
 }
 
+// How long the chart takes to sort by a field just made for its sort.
+const sortFieldWait = 2000;
 const calculatedFieldButton = "button.action-button";
 const groupLabelSelector = ".group-label";
 // The heading the picker lists a chart's own fields under.

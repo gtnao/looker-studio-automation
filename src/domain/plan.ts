@@ -291,7 +291,7 @@ function planSteps(component: Component, filters: Filter[]): ComponentPlan {
       ...filterSteps(component, filters),
       ...dateRangeSteps(component),
       // Sorting follows the fields: a chart sorts by what it shows.
-      ...sortSteps(component),
+      ...(sortsAfterEdits(component) ? [] : sortSteps(component)),
       ...setupSteps(component),
       // A field is renamed once everything that names it has been set.
       ...(("fieldEdits" in component ? component.fieldEdits : null) ?? []).map(
@@ -302,6 +302,9 @@ function planSteps(component: Component, filters: Filter[]): ComponentPlan {
       ...rangeSteps(component),
       // The formats color what the style has laid out.
       ...conditionalFormatSteps(component),
+      // A field made for a sort has no name, and the formats' list of fields
+      // comes up empty once the table holds one: the sorts come last.
+      ...(sortsAfterEdits(component) ? sortSteps(component) : []),
       // The columns are sized once they hold what they will show.
       ...("columnWidths" in component && component.columnWidths != null
         ? [{ kind: "resizeColumns", widths: component.columnWidths } as const]
@@ -368,14 +371,29 @@ function fieldSteps(
 }
 
 function sortSteps(component: Component): Step[] {
+  const edits =
+    (sortsAfterEdits(component) && "fieldEdits" in component
+      ? component.fieldEdits
+      : null) ?? [];
+  // Past its edits, a field goes by the name an edit gave it.
+  const named = (field: string) =>
+    edits.find((edit) => edit.field === field)?.name ?? field;
   return sortProperties.flatMap(({ property, target }) => {
     const sort = (component as Record<string, unknown>)[property];
     if (sort == null) {
       return [];
     }
-    const sorts = (Array.isArray(sort) ? sort : [sort]) as Sort[];
+    const sorts = ((Array.isArray(sort) ? sort : [sort]) as Sort[]).map(
+      (one) => ({ ...one, field: named(one.field) }),
+    );
     return [{ kind: "setSort", target, sorts }];
   });
+}
+
+// A pivot table goes back to the editor's own sorts when one of its fields
+// is edited, so its sorts are set once its fields have been.
+function sortsAfterEdits(component: Component): boolean {
+  return component.type === "pivot_table";
 }
 
 // A step carries the filters whole: the editor makes the ones the report does

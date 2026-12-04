@@ -58,6 +58,8 @@ import { onScreen, sleep, waitFor } from "./wait";
 
 export function createLookerStudioEditor(): Editor {
   const requests = watchRequests();
+  // The pivot tables given another data source than the one they came with.
+  const rebound = new Set<string>();
   // When the last step that changes the report ended.
   let lastChange = Date.now();
   // For a chart whose changes the editor is slow to save, a step starts once
@@ -177,6 +179,7 @@ export function createLookerStudioEditor(): Editor {
         await chooseDataSource(dataSource);
         if (familyOf(component.chart) === "pivot_table") {
           await passUnsavedPivot();
+          rebound.add(component.id);
         }
         return {};
       }),
@@ -199,7 +202,12 @@ export function createLookerStudioEditor(): Editor {
         if (fields.length === 0 && cellNow(first) == null && !moved) {
           return {};
         }
-        await setFieldList(moved ? second : first, fields, formulas);
+        // A pivot table given another data source goes on showing the
+        // fields of the one before, which it no longer holds: a field of the
+        // same name is chosen again, not taken to be in its place.
+        await setFieldList(moved ? second : first, fields, formulas, {
+          chosenAgain: rebound.has(component.id),
+        });
         return {};
       }),
     setSort: ({ component, target, sorts, formulas }) =>
@@ -252,6 +260,10 @@ export function createLookerStudioEditor(): Editor {
     resizeColumns: ({ component, widths }) =>
       attempt(component.chart, async () => {
         await dismissOverlays();
+        // The columns are sized to what the table shows at that moment: a
+        // table still waiting for its rows would be sized to its headers.
+        await requests.idle();
+        await sleep(Math.max(0, drawWait - (Date.now() - lastChange)));
         await selectComponent(component.id);
         await resizeColumns(component.id, widths);
         return {};
