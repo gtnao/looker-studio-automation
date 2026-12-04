@@ -90,6 +90,33 @@ export function createLookerStudioEditor(): Editor {
     }
     return result;
   };
+  // A pivot table moved to a data source the editor finds no dimension in is
+  // left without one, which the editor will not save: it says so in a dialog
+  // a moment later, over the step that gives the table its fields. The fields
+  // make the table one the editor saves, so the refusal is let pass here, and
+  // the dialog is shut before that step starts.
+  const passUnsavedPivot = async () => {
+    await requests.idle();
+    const failures = requests.takeFailures();
+    if (failures.length === 0) {
+      return;
+    }
+    if (failures.some((failure) => !failure.startsWith(saveRequest))) {
+      throw new Error(`The editor's request failed: ${failures.join(", ")}`);
+    }
+    await waitFor(
+      "the editor to say the table was not saved",
+      () => closeUnexpectedDialog() != null,
+      refusalWait,
+    ).catch(() => {});
+    // The dialog takes a moment to go, and would be shut a second time.
+    await waitFor(
+      "the editor's dialog to shut",
+      () => closeUnexpectedDialog() == null,
+    );
+    await requests.idle();
+    requests.takeFailures();
+  };
   return {
     addChart: ({ chart, rect, imageUrl }) =>
       attempt(chart, async () => {
@@ -140,6 +167,9 @@ export function createLookerStudioEditor(): Editor {
       attempt(component.chart, async () => {
         await focus(component, "setup");
         await chooseDataSource(dataSource);
+        if (familyOf(component.chart) === "pivot_table") {
+          await passUnsavedPivot();
+        }
         return {};
       }),
     setText: ({ component, text }) =>
@@ -455,3 +485,8 @@ const drawWait = 1500;
 // The families whose charts the editor checks on its server at every change,
 // and saves slowly enough for the next change to overtake the save.
 const slowToSave: ChartFamily[] = ["pivot_table"];
+
+// The request that saves a page, and how long the editor takes to say it was
+// refused.
+const saveRequest = "updatePage";
+const refusalWait = 15000;
