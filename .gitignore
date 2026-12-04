@@ -11,3 +11,6 @@ dataset/*.xlsx
 
 # The script the README's example command writes.
 /dashboard.js
+
+# Work on a particular report, kept out of the repository.
+/scratch/
