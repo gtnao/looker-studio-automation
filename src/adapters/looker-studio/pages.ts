@@ -1,5 +1,12 @@
 import { pagesMenu } from "./catalog/report";
-import { elements, isVisible, pressEscape, textOf, typeInto } from "./dom";
+import {
+  elements,
+  isVisible,
+  pressEscape,
+  textOf,
+  typeInto,
+  writeLabel,
+} from "./dom";
 import { waitFor } from "./wait";
 
 // Adds a page after the report's last. The editor turns to the new page.
@@ -240,13 +247,7 @@ export async function nameReport(name: string): Promise<void> {
   if (textOf(label) === name) {
     return;
   }
-  label.focus();
-  document.execCommand("selectAll");
-  document.execCommand("insertText", false, name);
-  label.dispatchEvent(
-    new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }),
-  );
-  label.blur();
+  writeLabel(label, name);
   await waitFor(`the report to be named ${name}`, () => {
     const now = elements(document, reportNameSelector).find(isVisible);
     return now != null && textOf(now) === name;

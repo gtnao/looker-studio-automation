@@ -53,6 +53,28 @@ export function typeInto(input: HTMLInputElement, value: string): void {
   input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
+// Writes a label that is edited in place, and leaves it so that the editor
+// keeps what was written. A script pasted into the console runs while the
+// page is out of focus, where the browser types nothing and tells no element
+// that it was entered or left: the text is set, and the events are sent.
+export function writeLabel(label: HTMLElement, text: string): void {
+  label.dispatchEvent(new FocusEvent("focus"));
+  label.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  label.textContent = text;
+  label.dispatchEvent(
+    new InputEvent("input", {
+      bubbles: true,
+      inputType: "insertText",
+      data: text,
+    }),
+  );
+  label.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }),
+  );
+  label.dispatchEvent(new FocusEvent("blur"));
+  label.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+}
+
 export function pressEscape(): void {
   document.body.dispatchEvent(
     new KeyboardEvent("keydown", { key: "Escape", keyCode: 27, bubbles: true }),

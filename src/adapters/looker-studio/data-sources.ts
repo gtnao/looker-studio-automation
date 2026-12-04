@@ -10,7 +10,7 @@ import {
   typeLabels,
   untitledDataSource,
 } from "./catalog/data-source";
-import { elements, isVisible, textOf, typeInto } from "./dom";
+import { elements, isVisible, textOf, typeInto, writeLabel } from "./dom";
 import { sleep, waitFor } from "./wait";
 
 // Makes the report hold the data source under its name, with its fields of
@@ -441,14 +441,7 @@ async function renameField(field: string, label: string): Promise<void> {
   if (name == null) {
     throw new Error(`Field ${field} has no name to edit`);
   }
-  name.click();
-  name.focus();
-  document.execCommand("selectAll");
-  document.execCommand("insertText", false, label);
-  name.dispatchEvent(
-    new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }),
-  );
-  name.blur();
+  writeLabel(name, label);
   await waitFor(
     `field ${field} to be named ${label}`,
     () => fieldRow(label) != null,
