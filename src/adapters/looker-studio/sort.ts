@@ -22,8 +22,23 @@ export async function setSorts(
   if (sort == null || sorts.length > 1) {
     throw new Error("This chart sorts by exactly one field");
   }
-  await setSortField(layout.field, sort.field);
-  await setDirection(layout.direction, 1, sort.direction);
+  if (layout.kind === "single") {
+    await setSortField(layout.field, sort.field);
+    await setDirection(layout.direction, 1, sort.direction);
+    return;
+  }
+  // Every dimension on the side has a sort of its own, and a dimension left
+  // at the editor's sort keeps its rows in an order nobody asked for: the
+  // sort is given to each.
+  await findCell(`${layout.field}0`);
+  for (let level = 0; cellNow(`${layout.field}${level}`) != null; level++) {
+    await setSortField(`${layout.field}${level}`, sort.field);
+    await setDirection(
+      `${layout.direction}${level}`,
+      level + 1,
+      sort.direction,
+    );
+  }
 }
 
 // A chart with one sort always has a field in it, which is swapped for the

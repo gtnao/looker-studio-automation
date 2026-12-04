@@ -128,7 +128,10 @@ export const fieldSlotCells: Record<ChartFamily, SlotCells> = {
 // sort alone in the two fields named.
 export type SortLayout =
   | { kind: "numbered" }
-  | { kind: "single"; field: string; direction: string };
+  | { kind: "single"; field: string; direction: string }
+  // One sort for each of the chart's dimensions on that side, in fields named
+  // by a number counted from 0 after these.
+  | { kind: "levels"; field: string; direction: string };
 
 export const sortLayouts: Record<
   ChartFamily,
@@ -158,11 +161,11 @@ export const sortLayouts: Record<
   sankey: {},
   timeline: { primary: singleSort },
   pivot_table: {
-    row: { kind: "single", field: "rowSortColumn0", direction: "rowSortDir0" },
+    row: { kind: "levels", field: "rowSortColumn", direction: "rowSortDir" },
     column: {
-      kind: "single",
-      field: "columnSortColumn0",
-      direction: "columnSortDir0",
+      kind: "levels",
+      field: "columnSortColumn",
+      direction: "columnSortDir",
     },
   },
   geo_chart: {},
