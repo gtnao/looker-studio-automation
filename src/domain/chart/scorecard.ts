@@ -72,7 +72,14 @@ const styleSchema = options({
     hideLabel: z.boolean(),
     // What follows the change in place of the period's name.
     label: z.string(),
-  }),
+  }).transform(({ label, ...rest }) =>
+    // Against a metric the editor hides the label, and with it the field
+    // the label is written in: a label that is given is one to show, and
+    // the switch is set before the label is written.
+    label == null
+      ? rest
+      : { ...rest, hideLabel: rest.hideLabel ?? false, label },
+  ),
   // The editor has these once the scorecard has a sparkline dimension.
   sparkline: options({
     color: colorSchema,

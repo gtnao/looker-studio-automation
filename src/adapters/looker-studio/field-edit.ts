@@ -43,6 +43,7 @@ export async function editField(
     if (edit.name != null) {
       typeInto(required(editor, "input") as HTMLInputElement, edit.name);
     }
+    await applyFormula(editor);
   } finally {
     pressEscape();
     await waitFor("the field's editor to close", () => {
@@ -57,6 +58,25 @@ export async function editField(
       return chip != null && nameOf(chip) === name;
     });
   }
+}
+
+// A field worked out by a formula keeps what its editor was given only once
+// the button under the formula is pressed: closed without it, the editor
+// drops the name and the format, and says nothing. The button is off until
+// something has changed.
+async function applyFormula(editor: HTMLElement): Promise<void> {
+  const apply = () =>
+    elements(editor, formulaApplySelector).find(isVisible) as
+      | HTMLButtonElement
+      | undefined;
+  const button = apply();
+  if (button == null || button.disabled) {
+    return;
+  }
+  button.click();
+  await waitFor("the field's formula to be applied", () => {
+    return apply()?.disabled !== false;
+  });
 }
 
 async function choose(
@@ -186,3 +206,5 @@ function required(root: HTMLElement, selector: string): HTMLElement {
 }
 
 const editorSelector = "ng2-concept-menu";
+// The editor of a plain field has no button of this kind.
+const formulaApplySelector = "button.mat-primary";
