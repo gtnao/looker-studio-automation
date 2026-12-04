@@ -63,7 +63,12 @@ export async function ensureDataSource(
     await openForEditing(rowNamed(source.name));
   }
   for (const field of source.fields ?? []) {
-    await setType(field.name, field.type);
+    if (field.label != null) {
+      await renameField(field.name, field.label);
+    }
+    if (field.type != null) {
+      await setType(field.label ?? field.name, field.type);
+    }
   }
   await finishEditing();
   await waitFor(`the data source to be listed as ${source.name}`, () =>
@@ -407,14 +412,51 @@ async function rename(name: string): Promise<void> {
   title.blur();
 }
 
+function fieldRow(field: string): HTMLElement | undefined {
+  return fieldRows().find(
+    (candidate) =>
+      candidate
+        .querySelector(".ng2-editable-label")
+        ?.getAttribute("aria-label") === field,
+  );
+}
+
+// Gives a field the name the report knows it by. One that already goes by
+// it, from a run before, is left.
+async function renameField(field: string, label: string): Promise<void> {
+  const found = fieldRow(field);
+  if (found == null) {
+    if (fieldRow(label) != null) {
+      return;
+    }
+    throw new Error(`The data source has no field named ${field}`);
+  }
+  if (field === label) {
+    return;
+  }
+  found.scrollIntoView({ block: "center" });
+  const name = found.querySelector<HTMLElement>(
+    ".ng2-editable-label [contenteditable], .ng2-editable-label",
+  );
+  if (name == null) {
+    throw new Error(`Field ${field} has no name to edit`);
+  }
+  name.click();
+  name.focus();
+  document.execCommand("selectAll");
+  document.execCommand("insertText", false, label);
+  name.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Enter", keyCode: 13, bubbles: true }),
+  );
+  name.blur();
+  await waitFor(
+    `field ${field} to be named ${label}`,
+    () => fieldRow(label) != null,
+  );
+}
+
 async function setType(field: string, type: string): Promise<void> {
-  const row = () =>
-    fieldRows().find(
-      (candidate) =>
-        candidate
-          .querySelector(".ng2-editable-label")
-          ?.getAttribute("aria-label") === field,
-    );
+  const row = () => fieldRow(field);
   const found = row();
   if (found == null) {
     throw new Error(`The data source has no field named ${field}`);

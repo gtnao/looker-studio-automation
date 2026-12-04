@@ -36,11 +36,21 @@ export const fieldTypes = [
 
 export type FieldType = (typeof fieldTypes)[number] | string;
 
-const sourceFieldSchema = z.strictObject({
-  // The field, by the name the table or the sheet gives it.
-  name: z.string().min(1),
-  type: z.union([z.enum(fieldTypes), z.string().regex(/^[A-Z]{3}$/)]),
-});
+const sourceFieldSchema = z
+  .strictObject({
+    // The field, by the name the table or the sheet gives it.
+    name: z.string().min(1),
+    // The name the report gives it, which the components then name it by. A
+    // BigQuery column keeps to plain letters, and is named for its readers
+    // here: the connector reads no column named in another script.
+    label: z.string().min(1).optional(),
+    type: z
+      .union([z.enum(fieldTypes), z.string().regex(/^[A-Z]{3}$/)])
+      .optional(),
+  })
+  .refine((field) => field.label != null || field.type != null, {
+    message: "A field is listed for its label, its type, or both",
+  });
 
 const sheetsSchema = z.strictObject({
   // The address of the spreadsheet, as the browser shows it.
@@ -62,7 +72,7 @@ const bigQuerySchema = z.strictObject({
 const shared = {
   // The name the data source has in the report, which the components use.
   name: z.string().min(1),
-  // The fields whose type is not the one the connector guessed.
+  // The fields the report names or types otherwise than the connector did.
   fields: z.array(sourceFieldSchema).optional(),
 };
 

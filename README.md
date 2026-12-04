@@ -61,8 +61,9 @@ canvas: { width: 1200, height: 900 }
 dataSources: # added to the report before anything is placed
   - name: lsa_orders # what the report calls it, and the components name
     bigquery: { project: my-project, dataset: mart, table: orders }
-    fields: # the fields whose type is not the one the connector guessed
+    fields: # the fields the report names or types otherwise than the connector
       - { name: Margin, type: percent }
+      - { name: order_count, label: Orders } # the components name it Orders
   - name: lsa_targets
     sheets:
       url: https://docs.google.com/spreadsheets/d/…/edit
@@ -102,6 +103,11 @@ fields worked out by a formula, which its lists of fields name like any other
 (`fixtures/field-edits.yaml`). `viewMode` sets what a viewer sees around the
 pages (`fixtures/view-mode.yaml`). A page takes a `backgroundColor`, and a
 `canvas` of its own where its size is not the report's.
+
+Looker Studio reads no BigQuery column whose name holds other than plain
+letters, digits and underscores: a chart on one draws an "invalid field name"
+error. Such a table keeps plain column names, and the data source's `fields`
+give each the `label` its readers know it by.
 
 A data source a component names is one of the definition's `dataSources`, or
 one already added to the report. A table of Google's public datasets is named
