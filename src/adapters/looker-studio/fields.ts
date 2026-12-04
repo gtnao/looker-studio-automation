@@ -3,7 +3,7 @@ import { unnamedFieldLabel } from "./catalog/edit-menu";
 import { elements, pressEscape, textOf, typeInto } from "./dom";
 import { chooseDataType } from "./field-edit";
 import { cellNow, findCell } from "./panel";
-import { waitFor } from "./wait";
+import { sleep, waitFor } from "./wait";
 
 // Makes a field list of the selected chart hold exactly these fields, in this
 // order. The setup tab must be open.
@@ -182,7 +182,26 @@ export async function pickField(
     });
     return;
   }
-  const row = await waitFor(`field ${field} in the picker`, listed);
+  // The picker now and then searches before it has its fields, and then
+  // goes on saying there is none of the name: the search is typed again.
+  for (let again = 0; again < searchAttempts && listed() == null; again++) {
+    await waitFor(`field ${field} in the picker`, listed, searchWait).catch(
+      () => {
+        typeInto(search, "");
+        typeInto(search, field);
+      },
+    );
+  }
+  const row = await waitFor(`field ${field} in the picker`, listed).catch(
+    async (error) => {
+      // What the picker offers instead says why: another data source's
+      // fields, or a name spelled differently.
+      typeInto(search, "");
+      await sleep(listWait);
+      const offered = chips(picker).map(fieldName).join(", ");
+      throw new Error(`${(error as Error).message} (it lists: ${offered})`);
+    },
+  );
   row.click();
   await waitFor("the field picker to close", () => {
     return document.querySelector("ng2-selector-dialog") == null;
@@ -313,3 +332,7 @@ const pickerAttempts = 3;
 const pickerWait = 2500;
 const addButtonWait = 4000;
 const passes = 3;
+
+// How long a search is given before it is typed again, and how many times.
+const searchWait = 1500;
+const searchAttempts = 3;
