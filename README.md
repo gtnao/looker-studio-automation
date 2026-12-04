@@ -33,7 +33,8 @@ pnpm dev build dashboard.yaml -o dashboard.js --only sources
 # The report's settings: theme, canvas, view mode and value colors.
 pnpm dev build dashboard.yaml -o dashboard.js --only settings
 # One page, added after the report's last. A report that already has a page
-# of that name is left as it is.
+# of that name is left as it is. A component of the page marked reportLevel
+# is put on every page, so it should come with one page only.
 pnpm dev build dashboard.yaml -o dashboard.js --only page:Sales
 ```
 
