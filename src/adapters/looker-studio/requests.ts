@@ -48,6 +48,7 @@ export function watchRequests(): RequestWatch {
     }
     pending++;
     lastChange = Date.now();
+    const sent = lastChange;
     inFlight.add(this);
     // The editor drops a save of its own when a newer change replaces it:
     // nothing is lost, the newer save carries both.
@@ -66,6 +67,16 @@ export function watchRequests(): RequestWatch {
         (this.status === 0 || this.status >= 400)
       ) {
         failures.push(`${name} ${this.status}`);
+        // What the server said of it, for whoever reads the console.
+        let said = "";
+        try {
+          said = String(this.responseText).slice(0, saidLength);
+        } catch {
+          // The answer is not text.
+        }
+        console.warn(
+          `${name} ${this.status}, ${Date.now() - sent} ms after it was sent: ${said}`,
+        );
       }
     });
     return (send as (...args: unknown[]) => void).apply(this, args);
@@ -128,3 +139,4 @@ const quietTime = 100;
 // A chart's data can take long to come. Past this the step goes on, and what
 // it reads back tells whether the change took.
 const idleLimit = 15000;
+const saidLength = 400;
