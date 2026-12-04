@@ -21,6 +21,11 @@ export async function ensureDataSource(
   // Called when an adding that came to nothing is left for another: what the
   // editor refused of it says nothing of the one that follows.
   abandoned: () => void = () => {},
+  // Resolves once the editor's requests have gone quiet. The editor is still
+  // laying its claim to a data source just added while the fields are shown,
+  // and a field named meanwhile has the claim refused: each change to the
+  // fields waits for what was sent before it.
+  settled: () => Promise<void> = async () => {},
 ): Promise<void> {
   // A report without a data source has no resource menu, and so no list.
   const listed = resourceMenuButton() != null;
@@ -62,12 +67,15 @@ export async function ensureDataSource(
   } else {
     await openForEditing(rowNamed(source.name));
   }
+  await settled();
   for (const field of source.fields ?? []) {
     if (field.label != null) {
       await renameField(field.name, field.label);
+      await settled();
     }
     if (field.type != null) {
       await setType(field.label ?? field.name, field.type);
+      await settled();
     }
   }
   await finishEditing();

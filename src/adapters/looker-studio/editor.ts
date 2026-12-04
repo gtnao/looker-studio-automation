@@ -335,7 +335,11 @@ export function createLookerStudioEditor(): Editor {
         await dismissOverlays();
         // A refusal told late, of the data source before, stands over this one.
         closeSystemError();
-        await ensureDataSource(source, () => requests.takeFailures());
+        await ensureDataSource(
+          source,
+          () => requests.takeFailures(),
+          () => requests.idle(),
+        );
         // Now and then the editor is refused the claim it lays to a data
         // source for the report, and says so in a dialog. The report holds
         // the data source all the same, with its fields as they were given:
