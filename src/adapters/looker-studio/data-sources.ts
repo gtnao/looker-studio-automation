@@ -178,10 +178,15 @@ async function addToReport(
   } else {
     await chooseTable(view, source.bigquery);
   }
-  const confirm = await waitFor("the button that adds the data", () => {
-    const button = view.querySelector<HTMLButtonElement>(addButton);
-    return button != null && !button.disabled ? button : null;
-  });
+  // The connector reads the table before it lets it be added.
+  const confirm = await waitFor(
+    "the button that adds the data",
+    () => {
+      const button = view.querySelector<HTMLButtonElement>(addButton);
+      return button != null && !button.disabled ? button : null;
+    },
+    connectorWait,
+  );
   confirm.click();
   // The editor asks before it adds data to a report, unless it was told not
   // to ask again.
@@ -340,7 +345,12 @@ async function chooseTable(
         textOf(candidate).toLowerCase() === table.project.toLowerCase(),
     );
     if (named != null) {
-      named.click();
+      // The connector comes back with the project it was last given: one
+      // chosen again lists its datasets again, a moment later, and what is
+      // chosen from the lists meanwhile is then no longer chosen.
+      if (named.closest(".list-option.selected") == null) {
+        named.click();
+      }
     } else {
       typeInto(project, table.project);
       // The connector takes the id when the field is left.
@@ -349,6 +359,27 @@ async function chooseTable(
   }
   await pickInColumn(view, 1, table.dataset);
   await pickInColumn(view, 2, table.table);
+  // A list drawn again late drops the choice made from it, and the data can
+  // then not be added: the table is chosen until it stays chosen.
+  for (let again = 0; again < choosings; again++) {
+    await sleep(listWait);
+    if (chosenIn(view, 2) === table.table) {
+      return;
+    }
+    await pickInColumn(view, 1, table.dataset);
+    await pickInColumn(view, 2, table.table);
+  }
+}
+
+// The item chosen in one of the connector's columns.
+function chosenIn(view: HTMLElement, position: number): string | undefined {
+  const column = elements(view, "ng2-config-column").filter(isVisible)[
+    position
+  ];
+  const chosen = column?.querySelector(
+    ".list-option.selected .display-property",
+  );
+  return chosen == null ? undefined : textOf(chosen);
 }
 
 // Chooses an item in one of the connector's columns, which follow each other
@@ -378,7 +409,11 @@ async function pickInColumn(
       ),
     connectorWait,
   );
-  item.click();
+  // One that is chosen already is left: choosing it again lists what it
+  // holds again.
+  if (item.closest(".list-option.selected") == null) {
+    item.click();
+  }
   await waitFor(`${name} to be chosen`, () =>
     elements(column, ".list-option.selected .display-property").some(
       (candidate) => textOf(candidate) === name,
@@ -535,6 +570,7 @@ const addButton = 'button[aria-label="追加"]';
 const closeConnector = 'button[aria-label="閉じる"]';
 
 const listWait = 1000;
+const choosings = 3;
 const saveWait = 2500;
 // The connectors read the spreadsheet or the project before they list it.
 const connectorWait = 30000;
