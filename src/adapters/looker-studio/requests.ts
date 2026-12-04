@@ -1,4 +1,4 @@
-import { sleep } from "./wait";
+import { pause, waiting } from "./wait";
 
 // The editor saves every change, and asks for a chart's data again, with a
 // request of its own, and shows nothing while one is on its way. So the
@@ -65,13 +65,16 @@ export function watchRequests(): RequestWatch {
 
   return {
     idle: async () => {
-      const deadline = Date.now() + idleLimit;
-      while (
-        Date.now() < deadline &&
-        (pending > 0 || Date.now() - lastChange < quietTime)
-      ) {
-        await sleep(50);
+      const busy = () => pending > 0 || Date.now() - lastChange < quietTime;
+      if (!busy()) {
+        return;
       }
+      await waiting("the editor's requests to end", async () => {
+        const deadline = Date.now() + idleLimit;
+        while (Date.now() < deadline && busy()) {
+          await pause(50);
+        }
+      });
     },
     takeFailures: () => {
       const taken = failures;
