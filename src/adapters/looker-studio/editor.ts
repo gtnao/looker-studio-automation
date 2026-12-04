@@ -91,18 +91,23 @@ export function createLookerStudioEditor(): Editor {
     return result;
   };
   // A pivot table moved to a data source the editor finds no dimension in is
-  // left without one, which the editor will not save: it says so in a dialog
-  // a moment later, over the step that gives the table its fields. The fields
-  // make the table one the editor saves, so the refusal is let pass here, and
-  // the dialog is shut before that step starts.
+  // left without a row dimension, which the editor will not save: it says so
+  // in a dialog some seconds later, over the steps that give the table its
+  // fields. Those fields make the table one the editor saves, so the refusal
+  // is let pass here, and the dialog is shut before the next step starts.
+  // The refusal can come after the editor's requests have gone quiet, so it
+  // is the empty list that tells, not a request that has failed already.
   const passUnsavedPivot = async () => {
+    // The lists follow the new data source a moment after its name does.
     await requests.idle();
-    const failures = requests.takeFailures();
-    if (failures.length === 0) {
-      return;
+    const refused = requests.takeFailures();
+    if (refused.some((failure) => !failure.startsWith(saveRequest))) {
+      throw new Error(`The editor's request failed: ${refused.join(", ")}`);
     }
-    if (failures.some((failure) => !failure.startsWith(saveRequest))) {
-      throw new Error(`The editor's request failed: ${failures.join(", ")}`);
+    const rows = cellNow(pivotRowsCell);
+    const left = rows == null || rows.querySelector(".common-chip") != null;
+    if (left && refused.length === 0) {
+      return;
     }
     await waitFor(
       "the editor to say the table was not saved",
@@ -115,7 +120,10 @@ export function createLookerStudioEditor(): Editor {
       () => closeUnexpectedDialog() == null,
     );
     await requests.idle();
-    requests.takeFailures();
+    const failures = requests.takeFailures();
+    if (failures.some((failure) => !failure.startsWith(saveRequest))) {
+      throw new Error(`The editor's request failed: ${failures.join(", ")}`);
+    }
   };
   return {
     addChart: ({ chart, rect, imageUrl }) =>
@@ -489,4 +497,5 @@ const slowToSave: ChartFamily[] = ["pivot_table"];
 // The request that saves a page, and how long the editor takes to say it was
 // refused.
 const saveRequest = "updatePage";
+const pivotRowsCell = "pivotTableRowDimensions";
 const refusalWait = 15000;
