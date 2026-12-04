@@ -8,6 +8,7 @@ import {
   resourceMenu,
   sheetsByUrl,
   typeLabels,
+  untitledDataSource,
 } from "./catalog/data-source";
 import { elements, isVisible, textOf, typeInto } from "./dom";
 import { sleep, waitFor } from "./wait";
@@ -16,10 +17,28 @@ import { sleep, waitFor } from "./wait";
 // the types given. A report that holds one of the name keeps it: only its
 // fields are looked at again.
 export async function ensureDataSource(source: DataSource): Promise<void> {
-  await openManager();
+  // A report without a data source has no resource menu, and so no list.
+  const listed = resourceMenuButton() != null;
+  if (listed) {
+    await openManager();
+  }
   if (!names().includes(source.name)) {
     const before = names();
-    await addToReport(source);
+    try {
+      await addToReport(source, listed);
+    } catch (error) {
+      // Now and then the editor never finishes adding, and holds nothing
+      // new: the connector is shut and the data added once more.
+      console.warn(`Adding ${source.name} again: ${String(error)}`);
+      await abandonAdding();
+      if (resourceMenuButton() != null) {
+        await openManager();
+      }
+      if (names().length !== before.length) {
+        throw error;
+      }
+      await addToReport(source, resourceMenuButton() != null);
+    }
     // Adding one leaves the list, which is opened again to find the new one:
     // the connector names it after the table, and the report may hold
     // another of that name.
@@ -51,9 +70,7 @@ async function openManager(): Promise<void> {
   if (manager() != null) {
     return;
   }
-  const menu = elements(document, "menu-bar button")
-    .filter(isVisible)
-    .find((button) => textOf(button) === resourceMenu.menu);
+  const menu = resourceMenuButton();
   if (menu == null) {
     throw new Error(`The menu bar has no ${resourceMenu.menu} menu`);
   }
@@ -76,6 +93,12 @@ function addButtonOf(): HTMLElement | undefined {
   return elements(manager()?.closest(".shade") ?? document.body, "button")
     .filter(isVisible)
     .find((button) => textOf(button) === addDataSourceLabel);
+}
+
+function resourceMenuButton(): HTMLElement | undefined {
+  return elements(document, "menu-bar button")
+    .filter(isVisible)
+    .find((button) => textOf(button) === resourceMenu.menu);
 }
 
 async function closeManager(): Promise<void> {
@@ -121,8 +144,15 @@ function rowNamed(name: string): HTMLElement {
   return row;
 }
 
-async function addToReport(source: DataSource): Promise<void> {
-  const add = await waitFor("the button that adds a data source", addButtonOf);
+async function addToReport(
+  source: DataSource,
+  fromList: boolean,
+): Promise<void> {
+  const add = await waitFor("the button that adds a data source", () =>
+    fromList
+      ? addButtonOf()
+      : elements(document, toolbarAddDataSelector).find(isVisible),
+  );
   add.click();
   const view = await waitFor("the connectors", connectorView);
   const title = connectorTitles["sheets" in source ? "sheets" : "bigquery"];
@@ -145,24 +175,63 @@ async function addToReport(source: DataSource): Promise<void> {
   // The editor asks before it adds data to a report, unless it was told not
   // to ask again.
   const asked = await waitFor(
-    "the data to be added",
-    () => answerButton() ?? connectorView() == null,
+    "the editor to ask before it adds the data",
+    () =>
+      answerButton() ??
+      (connectorView() == null &&
+        !elements(document, "md-dialog").some(isVisible)),
     addWait,
-  );
+  ).catch((error: unknown) => {
+    throw new Error(`${String(error)} (${addingState(view)})`);
+  });
   if (asked !== true) {
     asked.click();
   }
   await waitFor(
     "the data to be added",
-    () => connectorView() == null && answerButton() == null,
+    () =>
+      connectorView() == null &&
+      !elements(document, "md-dialog").some(isVisible),
     addWait,
-  );
+  ).catch((error: unknown) => {
+    throw new Error(`${String(error)} (${addingState(view)})`);
+  });
+}
+
+// What the editor shows while data is being added, for the message of a
+// step that never saw it finish.
+function addingState(view: HTMLElement): string {
+  const dialog = elements(document, "md-dialog").find(isVisible);
+  const add = view.querySelector<HTMLButtonElement>(addButton);
+  return [
+    dialog == null
+      ? "no confirmation"
+      : `confirmation: ${textOf(dialog).slice(0, 80)}`,
+    connectorView() == null ? "connector closed" : "connector open",
+    add == null ? "" : `add button ${add.disabled ? "off" : "on"}`,
+  ].join(", ");
 }
 
 function answerButton(): HTMLElement | undefined {
-  return elements(document, "md-dialog md-dialog-actions button")
+  const dialog = elements(document, "md-dialog").find(isVisible);
+  return dialog == null || textOf(dialog).includes(untitledDataSource)
+    ? undefined
+    : elements(dialog, "md-dialog-actions button").at(-1);
+}
+
+// Shuts the confirmation and the connector, whichever are open.
+async function abandonAdding(): Promise<void> {
+  elements(document, "md-dialog md-dialog-actions button")
     .filter(isVisible)
-    .at(-1);
+    .at(0)
+    ?.click();
+  await sleep(listWait);
+  const view = connectorView();
+  if (view != null) {
+    elements(view, "button").filter(isVisible).at(1)?.click();
+    await waitFor("the connector to close", () => connectorView() == null);
+  }
+  await sleep(listWait);
 }
 
 function connectorView(): HTMLElement | null {
@@ -389,6 +458,9 @@ function fieldRows(): HTMLElement[] {
   return elements(document, "concept-field-entry").filter(isVisible);
 }
 
+// The toolbar's button that adds data, for a report that has no list yet.
+const toolbarAddDataSelector =
+  "icon-action-button.toolbar-lego-add_data button";
 const addButton = 'button[aria-label="追加"]';
 
 const listWait = 1000;

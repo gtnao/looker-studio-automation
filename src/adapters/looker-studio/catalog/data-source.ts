@@ -61,3 +61,6 @@ export const typeLabels: Record<
 // The group the currencies are under. Each is listed by its code, a dash and
 // its name.
 export const currencyGroup = "通貨";
+
+// What the confirmation calls a data source the connector is still reading.
+export const untitledDataSource = "無題のデータソース";
