@@ -7,12 +7,13 @@ import {
   type FormatExpression,
   formatRows,
 } from "./conditional-format";
-import type { Component, Dashboard } from "./dashboard";
+import type { Component, Dashboard, Page } from "./dashboard";
 import type { ComparisonDateRange, DateRange } from "./date-range";
 import type { FieldEdit } from "./field-edit";
 import { type Filter, type FilterExpression, filterRows } from "./filter";
 import { placementLayout } from "./layout";
 import type { Rect } from "./rect";
+import type { Scope } from "./scope";
 
 // `names` run last: a page is named in the report's list of pages, which the
 // editor only shows once the report has more than one.
@@ -70,7 +71,9 @@ export type Step =
   | { kind: "setValueColors"; colors: ValueColor[] }
   | { kind: "makeReportLevel" }
   | { kind: "group"; components: string[] }
-  | { kind: "addPage" }
+  // With a name, the page is named as it is added, and is not added to a
+  // report that already has a page of that name.
+  | { kind: "addPage"; name?: string }
   // `page` counts from 1.
   | { kind: "namePage"; page: number; name: string };
 
@@ -88,41 +91,85 @@ export type FieldSlot = (
   | (typeof gatedFieldProperties)[number]
 )["slot"];
 
-export function planDashboard(dashboard: Dashboard): Plan {
-  return {
-    report: [
-      ...optionSteps(["theme"], { preset: dashboard.theme }),
-      // The canvas is sized before anything is placed on it.
-      ...optionSteps(["layout"], {
-        ...(dashboard.canvas == null
-          ? {}
-          : {
-              canvasWidth: dashboard.canvas.width,
-              canvasHeight: dashboard.canvas.height,
-            }),
-        ...placementLayout,
-      }),
-      ...optionSteps(["viewMode"], dashboard.viewMode ?? {}),
-      ...valueColorSteps(dashboard),
-    ],
-    pages: dashboard.pages.map((page, index) => ({
-      steps: index === 0 ? [] : [{ kind: "addPage" } as const],
-      components: page.components.map((component) =>
-        planComponent(component, dashboard.filters ?? []),
+// With no scope, the plan is for an empty report: its one page becomes the
+// definition's first. With a scope, it is for a report that already has
+// pages, and holds only the parts the scope names.
+export function planDashboard(dashboard: Dashboard, scope: Scope = []): Plan {
+  if (scope.length === 0) {
+    return {
+      report: reportSteps(dashboard),
+      pages: dashboard.pages.map((page, index) => ({
+        steps: index === 0 ? [] : [{ kind: "addPage" } as const],
+        ...planPage(page, dashboard),
+      })),
+      names: dashboard.pages.flatMap((page, index) =>
+        page.name == null
+          ? []
+          : [{ kind: "namePage", page: index + 1, name: page.name } as const],
       ),
-      ...(page.groups == null
+    };
+  }
+  const pages = scope.flatMap((part) => {
+    if (part.kind !== "page") {
+      return [];
+    }
+    const page = dashboard.pages.find(
+      (candidate) => candidate.name === part.name,
+    );
+    return page == null ? [] : [{ name: part.name, page }];
+  });
+  return {
+    report: scope.some((part) => part.kind === "settings")
+      ? reportSteps(dashboard)
+      : pages.length === 0
+        ? []
+        : // Components are placed under this layout, whatever else the
+          // report is left as.
+          optionSteps(["layout"], placementLayout),
+    // Each page is new to the report. Where it will stand among the report's
+    // pages is not known here, so it is named as it is added and not, as the
+    // pages of a whole definition are, by its position afterwards.
+    pages: pages.map(({ name, page }) => ({
+      steps: [{ kind: "addPage", name } as const],
+      ...planPage(page, dashboard),
+    })),
+    names: [],
+  };
+}
+
+function reportSteps(dashboard: Dashboard): ReportStep[] {
+  return [
+    ...optionSteps(["theme"], { preset: dashboard.theme }),
+    // The canvas is sized before anything is placed on it.
+    ...optionSteps(["layout"], {
+      ...(dashboard.canvas == null
         ? {}
         : {
-            groups: page.groups.map(
-              (components) => ({ kind: "group", components }) as const,
-            ),
+            canvasWidth: dashboard.canvas.width,
+            canvasHeight: dashboard.canvas.height,
           }),
-    })),
-    names: dashboard.pages.flatMap((page, index) =>
-      page.name == null
-        ? []
-        : [{ kind: "namePage", page: index + 1, name: page.name } as const],
+      ...placementLayout,
+    }),
+    ...optionSteps(["viewMode"], dashboard.viewMode ?? {}),
+    ...valueColorSteps(dashboard),
+  ];
+}
+
+function planPage(
+  page: Page,
+  dashboard: Dashboard,
+): Pick<PagePlan, "components" | "groups"> {
+  return {
+    components: page.components.map((component) =>
+      planComponent(component, dashboard.filters ?? []),
     ),
+    ...(page.groups == null
+      ? {}
+      : {
+          groups: page.groups.map(
+            (components) => ({ kind: "group", components }) as const,
+          ),
+        }),
   };
 }
 

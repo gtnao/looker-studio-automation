@@ -107,4 +107,42 @@ describe("applyPlan", () => {
       message: "checkDrawn refused",
     });
   });
+
+  it("adds a named page under its name, and leaves its charts out when it is refused", async () => {
+    const paged: Plan = {
+      ...plan,
+      pages: plan.pages.map((page) => ({
+        ...page,
+        steps: [{ kind: "addPage", name: "Sales" }],
+      })),
+    };
+    const added = createFakeEditor();
+
+    await applyPlan({ deps: { editor: added.editor }, input: { plan: paged } });
+
+    expect(added.calls[1]).toEqual({
+      method: "addPage",
+      args: { name: "Sales" },
+    });
+
+    const refused = createFakeEditor({ refuse: ["addPage"] });
+
+    const result = await applyPlan({
+      deps: { editor: refused.editor },
+      input: { plan: paged },
+    });
+
+    expect(refused.calls.map((call) => call.method)).toEqual([
+      "setReportOption",
+      "addPage",
+    ]);
+    expect(result.report.components).toEqual([
+      {
+        id: "sales",
+        placed: { ok: false, message: "The page was not added" },
+        steps: [],
+        drawn: { ok: false, message: "The chart was not placed" },
+      },
+    ]);
+  });
 });

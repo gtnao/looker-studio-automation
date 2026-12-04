@@ -21,6 +21,19 @@ pnpm dev build fixtures/table.yaml -o dashboard.js
 Open the report in the editor, paste the contents of `dashboard.js` into the
 DevTools console, and read the outcome from `lookerStudioAutomationReport`.
 
+Without `--only`, the script builds the whole definition in an empty report.
+With it, the script applies a part of the definition to a report that already
+has pages; the option repeats, and the parts are applied in the definition's
+order.
+
+```sh
+# The report's settings: theme, canvas, view mode and value colors.
+pnpm dev build dashboard.yaml -o dashboard.js --only settings
+# One page, added after the report's last. A report that already has a page
+# of that name is left as it is.
+pnpm dev build dashboard.yaml -o dashboard.js --only page:Sales
+```
+
 ## Definition
 
 A definition is one YAML file. `fixtures/` holds one for each kind of thing a
