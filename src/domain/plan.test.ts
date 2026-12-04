@@ -50,7 +50,7 @@ describe("planDashboard", () => {
 
     expect(plan.report).toEqual([
       { kind: "setOption", path: ["layout", "snapTo"], value: "grid" },
-      { kind: "setOption", path: ["layout", "gridSize"], value: 50 },
+      { kind: "setOption", path: ["layout", "gridSize"], value: 10 },
       { kind: "setOption", path: ["layout", "gridPadding"], value: 0 },
       { kind: "setOption", path: ["layout", "gridOffsetX"], value: 0 },
       { kind: "setOption", path: ["layout", "gridOffsetY"], value: 0 },
@@ -508,7 +508,7 @@ describe("planDashboard, for a part of the definition", () => {
 
     expect(plan.report).toEqual([
       { kind: "setOption", path: ["layout", "snapTo"], value: "grid" },
-      { kind: "setOption", path: ["layout", "gridSize"], value: 50 },
+      { kind: "setOption", path: ["layout", "gridSize"], value: 10 },
       { kind: "setOption", path: ["layout", "gridPadding"], value: 0 },
       { kind: "setOption", path: ["layout", "gridOffsetX"], value: 0 },
       { kind: "setOption", path: ["layout", "gridOffsetY"], value: 0 },

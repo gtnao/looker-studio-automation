@@ -80,7 +80,7 @@ pages:
 A component's `type` is a chart (49 kinds, `fixtures/table.yaml` to
 `fixtures/google-map.yaml`), a control (`fixtures/controls.yaml`), a text
 (`fixtures/text.yaml`), a shape (`fixtures/shapes.yaml`) or an image
-(`fixtures/image.yaml`). Rects lie on a grid of 50 pixels.
+(`fixtures/image.yaml`). Rects lie on a grid of 10 pixels.
 
 A component marked `reportLevel: true` is shown on every page
 (`fixtures/report-level.yaml`), and a page's `groups` name the components the
