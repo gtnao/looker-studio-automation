@@ -9,7 +9,7 @@ type Config = {
 
 export function createEsbuildScriptBundler(config: Config): ScriptBundler {
   return {
-    async bundle({ plan }) {
+    async bundle({ plan, log }) {
       const result = await build({
         entryPoints: [config.entry],
         alias: { "@": config.sourceRoot },
@@ -23,7 +23,9 @@ export function createEsbuildScriptBundler(config: Config): ScriptBundler {
         charset: "utf8",
         // `void`, so a console the script is pasted into prints nothing for
         // the call, and a tool that evaluates it does not wait out the run.
-        footer: { js: `void ${runtimeGlobal}.run(${JSON.stringify(plan)});` },
+        footer: {
+          js: `void ${runtimeGlobal}.run(${JSON.stringify(plan)}, ${JSON.stringify({ log })});`,
+        },
       });
       const output = result.outputFiles[0];
       if (output == null) {

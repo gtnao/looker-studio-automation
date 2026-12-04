@@ -38,6 +38,16 @@ pnpm dev build dashboard.yaml -o dashboard.js --only settings
 pnpm dev build dashboard.yaml -o dashboard.js --only page:Sales
 ```
 
+While it runs, the script shows in a corner of the page the step it is on,
+how many steps are left, and what the step waits for. Every step is kept in
+`lookerStudioAutomationSteps` with how long it took and what it waited for.
+With `--log`, the script also writes each step to the console as it ends; a
+step that fails, or takes more than three seconds, is written either way.
+
+```sh
+pnpm dev build dashboard.yaml -o dashboard.js --log
+```
+
 ## Definition
 
 A definition is one YAML file. `fixtures/` holds one for each kind of thing a

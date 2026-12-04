@@ -29,6 +29,11 @@ export default defineCommand({
       description:
         "A part of the definition to build, in place of all of it: sources, settings, or page:<name>. Repeat it to build several",
     },
+    log: {
+      type: "boolean",
+      description:
+        "Have the script write every step to the console as it ends, with how long it took and what it waited for",
+    },
   },
   run: async ({ args, rawArgs }) => {
     const file = await readDashboardFile(args.definition);
@@ -46,7 +51,11 @@ export default defineCommand({
 
     const built = await buildScript({
       deps: { scriptBundler },
-      input: { dashboard: file.dashboard, only: partsNamed(rawArgs) },
+      input: {
+        dashboard: file.dashboard,
+        only: partsNamed(rawArgs),
+        log: args.log === true,
+      },
     });
     if (!built.ok) {
       console.error(scopeFailureMessage(built.failure));

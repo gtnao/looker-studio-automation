@@ -8,7 +8,8 @@ type Args = {
   deps: { scriptBundler: ScriptBundler };
   // `only` names the parts of the definition to build, as they are written
   // on the command line. Empty, the whole definition is built.
-  input: { dashboard: Dashboard; only: string[] };
+  // With `log`, the script writes every step to the console as it ends.
+  input: { dashboard: Dashboard; only: string[]; log?: boolean };
 };
 
 type Result = UsecaseResult<ScopeProblem, { script: string }>;
@@ -19,6 +20,9 @@ export async function buildScript({ deps, input }: Args): Promise<Result> {
     return { ok: false, failure: read.problem };
   }
   const plan = planDashboard(input.dashboard, read.scope);
-  const script = await deps.scriptBundler.bundle({ plan });
+  const script = await deps.scriptBundler.bundle({
+    plan,
+    log: input.log ?? false,
+  });
   return { ok: true, script };
 }

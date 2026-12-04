@@ -65,7 +65,7 @@ function aboutOf(args: Record<string, unknown>): string {
     .join(" ");
 }
 
-function traced(editor: Editor, total: number): Editor {
+function traced(editor: Editor, total: number, log: boolean): Editor {
   const steps: StepTrace[] = [];
   const timings: Timings = {};
   globalThis.lookerStudioAutomationSteps = steps;
@@ -139,7 +139,7 @@ function traced(editor: Editor, total: number): Editor {
           if (!result.ok) {
             failures++;
             console.warn(
-              `Step ${step.number} ${method} ${step.about}: ${result.message}`,
+              `${step.number}/${total} ${method} ${step.about} failed: ${result.message}`,
             );
           }
           return result;
@@ -150,10 +150,12 @@ function traced(editor: Editor, total: number): Editor {
             calls: before.calls + 1,
             milliseconds: before.milliseconds + step.milliseconds,
           };
-          if (step.milliseconds >= slowStep) {
+          if (log || step.milliseconds >= slowStep) {
+            const waits = Object.entries(step.waits)
+              .map(([what, waited]) => `${what} ${seconds(waited)}s`)
+              .join(", ");
             console.info(
-              `Step ${step.number} ${method} ${step.about} took ${seconds(step.milliseconds)}s`,
-              step.waits,
+              `[${seconds(performance.now() - began)}s] ${step.number}/${total} ${method} ${step.about}: ${seconds(step.milliseconds)}s${waits === "" ? "" : ` (waited for ${waits})`}`,
             );
           }
         }
@@ -172,9 +174,16 @@ function traced(editor: Editor, total: number): Editor {
 
 let finish: () => void = () => {};
 
-export async function run(plan: Plan): Promise<BuildReport> {
+export async function run(
+  plan: Plan,
+  options: { log?: boolean } = {},
+): Promise<BuildReport> {
   globalThis.lookerStudioAutomationReport = undefined;
-  const editor = traced(createLookerStudioEditor(), callCount(plan));
+  const editor = traced(
+    createLookerStudioEditor(),
+    callCount(plan),
+    options.log === true,
+  );
 
   try {
     const { report } = await applyPlan({ deps: { editor }, input: { plan } });
