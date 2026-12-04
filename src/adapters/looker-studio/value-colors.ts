@@ -27,13 +27,27 @@ export async function setValueColorList(colors: ValueColor[]): Promise<void> {
       });
     }
   } finally {
-    required(
-      manager.closest("shade") ?? document.body,
-      "button.cancel",
-    ).click();
-    await waitFor("the list of colors to close", () => {
-      return document.querySelector(managerSelector) == null;
-    });
+    await closeManager(manager);
+  }
+}
+
+// The list ignores its button while it is still coming up, which it is when
+// every color was already as asked: the button is pressed until the list goes.
+async function closeManager(manager: HTMLElement): Promise<void> {
+  const gone = () => document.querySelector(managerSelector) == null;
+  for (let attempt = 1; !gone(); attempt++) {
+    // The editor keeps the lists it has shown before in the document, each
+    // with a button of this kind: the one to press is this list's own.
+    elements(manager.closest(".shade") ?? document.body, "button.cancel")
+      .find(isVisible)
+      ?.click();
+    try {
+      await waitFor("the list of colors to close", gone, closeWait);
+    } catch (error) {
+      if (attempt === closeAttempts) {
+        throw error;
+      }
+    }
   }
 }
 
@@ -112,3 +126,6 @@ function required(root: Element, selector: string): HTMLElement {
 
 const managerSelector = "ng2-manage-color-mapping";
 const dialogSelector = ".add-a-value-dialog";
+
+const closeWait = 1500;
+const closeAttempts = 6;
