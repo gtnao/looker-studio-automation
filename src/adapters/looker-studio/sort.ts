@@ -1,3 +1,4 @@
+import type { Formula } from "@/domain/calculated-field";
 import type { sortDirections } from "@/domain/chart/choices";
 import type { Sort } from "@/domain/chart/sort";
 import { unnamedFieldLabel } from "./catalog/edit-menu";
@@ -13,9 +14,10 @@ import { waitFor } from "./wait";
 export async function setSorts(
   layout: SortLayout,
   sorts: Sort[],
+  formulas: Record<string, Formula> = {},
 ): Promise<void> {
   if (layout.kind === "numbered") {
-    await setNumberedSorts(sorts);
+    await setNumberedSorts(sorts, formulas);
     return;
   }
   const [sort] = sorts;
@@ -23,7 +25,7 @@ export async function setSorts(
     throw new Error("This chart sorts by exactly one field");
   }
   if (layout.kind === "single") {
-    await setSortField(layout.field, sort.field);
+    await setSortField(layout.field, sort.field, formulas[sort.field]);
     await setDirection(layout.direction, 1, sort.direction);
     return;
   }
@@ -32,7 +34,11 @@ export async function setSorts(
   // sort is given to each.
   await findCell(`${layout.field}0`);
   for (let level = 0; cellNow(`${layout.field}${level}`) != null; level++) {
-    await setSortField(`${layout.field}${level}`, sort.field);
+    await setSortField(
+      `${layout.field}${level}`,
+      sort.field,
+      formulas[sort.field],
+    );
     await setDirection(
       `${layout.direction}${level}`,
       level + 1,
@@ -44,7 +50,11 @@ export async function setSorts(
 // A chart with one sort always has a field in it, which is swapped for the
 // one asked for. A field the chart made from a formula is taken without its
 // name, so the name the sort then shows says nothing against it.
-async function setSortField(cellKey: string, field: string): Promise<void> {
+async function setSortField(
+  cellKey: string,
+  field: string,
+  formula?: Formula,
+): Promise<void> {
   const shown = () => {
     const name = cellNow(cellKey)?.querySelector(".common-chip .display-name");
     return name == null ? null : textOf(name);
@@ -61,9 +71,9 @@ async function setSortField(cellKey: string, field: string): Promise<void> {
     redrawWait,
   ).catch(() => null);
   if (swap == null) {
-    await addField(cellKey, field);
+    await addField(cellKey, field, formula);
   } else {
-    await pickField(swap, field);
+    await pickField(swap, field, formula);
   }
   await waitFor(`the chart to sort by ${field}`, () => {
     const name = shown();
@@ -73,13 +83,23 @@ async function setSortField(cellKey: string, field: string): Promise<void> {
 
 // The editor numbers these sorts from 1, and offers the next one through a
 // field of its own that holds nothing but an add button.
-async function setNumberedSorts(sorts: Sort[]): Promise<void> {
+async function setNumberedSorts(
+  sorts: Sort[],
+  formulas: Record<string, Formula>,
+): Promise<void> {
   for (const [index, sort] of sorts.entries()) {
     const position = index + 1;
+    const formula = formulas[sort.field];
     if (cellNow(fieldCell(position)) == null) {
-      await addField(addCell(position), sort.field);
+      await addField(addCell(position), sort.field, formula);
+    } else if (formula != null) {
+      // A field made for the sort is shown without its name, which a list
+      // of fields would take for another field.
+      await setSortField(fieldCell(position), sort.field, formula);
     }
-    await setFieldList(fieldCell(position), [sort.field]);
+    if (formula == null) {
+      await setFieldList(fieldCell(position), [sort.field]);
+    }
     await setDirection(directionCell(position), position, sort.direction);
   }
   for (let position = sortCount(); position > sorts.length; position--) {

@@ -1,4 +1,5 @@
 import type { Formula } from "@/domain/calculated-field";
+import { unnamedFieldLabel } from "./catalog/edit-menu";
 import { elements, pressEscape, textOf, typeInto } from "./dom";
 import { chooseDataType } from "./field-edit";
 import { cellNow, findCell } from "./panel";
@@ -216,14 +217,23 @@ async function writeCalculatedField(
   await waitFor("the formula to be taken", () => {
     return !(apply as HTMLButtonElement).disabled;
   });
+  // A sort shows a field made for it without its name, so there the field
+  // is known by the unnamed one that was not there before.
+  const unnamed = () =>
+    elements(document, listedNameSelector).filter(
+      (listed) => textOf(listed) === unnamedFieldLabel,
+    );
+  const before = new Set(unnamed());
   apply.click();
   // The field joins the list once the editor has checked the formula. Its
   // own editor stays open over the list, and shut before then it takes the
   // field with it.
-  await waitFor(`field ${name} to be made`, () =>
-    elements(document, listedNameSelector).some(
-      (listed) => textOf(listed) === name,
-    ),
+  await waitFor(
+    `field ${name} to be made`,
+    () =>
+      elements(document, listedNameSelector).some(
+        (listed) => textOf(listed) === name,
+      ) || unnamed().some((listed) => !before.has(listed)),
   );
   pressEscape();
   await waitFor("the calculated field's editor to close", () => {

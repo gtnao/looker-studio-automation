@@ -436,6 +436,36 @@ describe("a calculated field", () => {
       fields: ["Category"],
     });
   });
+
+  it("goes with the sort that names it", () => {
+    const dashboard = dashboardSchema.parse({
+      pages: [
+        {
+          components: [
+            {
+              id: "categories",
+              type: "pie",
+              rect: { x: 50, y: 50, width: 500, height: 300 },
+              dataSource: "orders",
+              dimension: "Category",
+              metric: "Sales",
+              calculatedFields: [{ name: "Order", formula: "MIN(Rank)" }],
+              sort: { field: "Order", direction: "ascending" },
+            },
+          ],
+        },
+      ],
+    });
+
+    const steps = planDashboard(dashboard).pages[0]?.components[0]?.steps;
+
+    expect(steps).toContainEqual({
+      kind: "setSort",
+      target: "primary",
+      sorts: [{ field: "Order", direction: "ascending" }],
+      formulas: { Order: { formula: "MIN(Rank)" } },
+    });
+  });
 });
 
 describe("fieldProperties", () => {

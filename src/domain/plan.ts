@@ -66,7 +66,15 @@ export type Step =
       // Each of the fields that is a calculated one.
       formulas?: Record<string, Formula>;
     }
-  | { kind: "setSort"; target: SortTarget; sorts: Sort[] }
+  | {
+      kind: "setSort";
+      target: SortTarget;
+      sorts: Sort[];
+      // The formulas of the calculated fields among the sorts' fields: a
+      // chart may sort by a field it does not show, which is then made where
+      // the sort is set.
+      formulas?: Record<string, Formula>;
+    }
   | { kind: "setFilters"; filters: PlannedFilter[] }
   | { kind: "setDateRange"; range: DateRange }
   | { kind: "setComparisonDateRange"; range: ComparisonDateRange }
@@ -233,10 +241,14 @@ function planComponent(component: Component, filters: Filter[]): ComponentPlan {
   return {
     ...plan,
     steps: plan.steps.map((step) => {
-      if (step.kind !== "setFields") {
+      if (step.kind !== "setFields" && step.kind !== "setSort") {
         return step;
       }
-      const used = calculated.filter(({ name }) => step.fields.includes(name));
+      const names =
+        step.kind === "setFields"
+          ? step.fields
+          : step.sorts.map((sort) => sort.field);
+      const used = calculated.filter(({ name }) => names.includes(name));
       return used.length === 0
         ? step
         : {

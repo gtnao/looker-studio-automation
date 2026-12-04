@@ -62,6 +62,8 @@ export interface Editor {
     component: ComponentHandle;
     target: SortTarget;
     sorts: Sort[];
+    // The formulas of the calculated fields among the sorts' fields.
+    formulas?: Record<string, Formula>;
   }): Promise<EditorResult>;
   // Makes the chart use exactly these filters, making the ones the report
   // does not have yet. A filter is known by its name.

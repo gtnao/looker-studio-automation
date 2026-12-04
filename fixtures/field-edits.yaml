@@ -52,3 +52,26 @@ pages:
               aggregation: median,
               dataType: percent,
             }
+      # A sort by a calculated field the chart does not show: the field is
+      # made where the sort is set.
+      - id: pie_sorted_by_hidden_field
+        type: pie
+        rect: { x: 50, y: 700, width: 340, height: 250 }
+        dataSource: lsa_orders
+        dimension: Category
+        metric: Sales
+        calculatedFields:
+          - name: Category order
+            formula: MIN(CASE Category WHEN "Grocery" THEN 1 WHEN "Furniture" THEN 2 ELSE 3 END)
+        sort: { field: Category order, direction: ascending }
+      - id: table_sorted_by_hidden_field
+        type: table
+        rect: { x: 410, y: 700, width: 340, height: 250 }
+        dataSource: lsa_orders
+        dimensions: [Category]
+        metrics: [Sales]
+        calculatedFields:
+          - name: Category order
+            formula: MIN(CASE Category WHEN "Grocery" THEN 1 WHEN "Furniture" THEN 2 ELSE 3 END)
+        sort:
+          - { field: Category order, direction: ascending }

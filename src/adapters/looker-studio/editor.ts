@@ -161,14 +161,14 @@ export function createLookerStudioEditor(): Editor {
         await setFieldList(moved ? second : first, fields, formulas);
         return {};
       }),
-    setSort: ({ component, target, sorts }) =>
+    setSort: ({ component, target, sorts, formulas }) =>
       attempt(component.chart, async () => {
         const layout = sortLayouts[familyOf(component.chart)][target];
         if (layout == null) {
           throw new Error(`A ${component.chart} has no ${target} sort`);
         }
         await focus(component, "setup");
-        await setSorts(layout, sorts);
+        await setSorts(layout, sorts, formulas);
         return {};
       }),
     setFilters: ({ component, filters }) =>

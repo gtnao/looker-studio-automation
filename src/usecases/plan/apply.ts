@@ -136,6 +136,7 @@ function applyStep(
         component,
         target: step.target,
         sorts: step.sorts,
+        ...(step.formulas == null ? {} : { formulas: step.formulas }),
       });
     case "setFilters":
       return editor.setFilters({ component, filters: step.filters });
