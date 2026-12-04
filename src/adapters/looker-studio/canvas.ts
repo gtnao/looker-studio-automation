@@ -86,13 +86,21 @@ export async function reselectComponent(id: string): Promise<void> {
 // Selects exactly these components, together.
 export async function selectComponents(ids: string[]): Promise<void> {
   await selectNothing();
+  const canvas = document.querySelector<HTMLElement>(canvasSelector);
   for (const [index, id] of ids.entries()) {
+    // On a page taller than the window the components are not all on
+    // screen at once: each is scrolled to, and what is selected stays so.
+    if (canvas != null) {
+      bringIntoView(canvas, componentRect(id));
+      await sleep(scrollWait);
+    }
     const { target, point: center } = ownPoint(id);
-    // A click with Shift held adds to what is selected.
+    // A press with Shift held adds to what is selected. The press alone
+    // selects: the click that would follow it opens a control's list, which
+    // then lies over the components below the control.
     const keys = { shift: index > 0 };
     dispatchMouse(target, "mousedown", center, keys);
     dispatchMouse(target, "mouseup", center, keys);
-    dispatchMouse(target, "click", center, keys);
     await waitFor(`chart ${id} to be selected`, () => isSelected(id));
   }
   await waitFor("the components to be selected together", () =>
