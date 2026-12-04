@@ -75,6 +75,10 @@ const styleSchema = options({
     barBorderColor: colorSchema,
     othersColor: colorSchema,
   }),
+  // The color of each series, in the order the chart draws them: its
+  // metrics, or the values of its breakdown dimension while the chart colors
+  // them by their order.
+  series: z.array(options({ color: colorSchema })),
   axes: axesSchema,
   yAxis: yAxisSchema,
   xAxis: xAxisSchema,

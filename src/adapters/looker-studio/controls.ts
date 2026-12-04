@@ -203,43 +203,83 @@ export function colorControl(): Control<string> {
     },
     set: async (cell, value) => {
       required(cell, "color-picker-input button").click();
-      const palette = await waitFor("the color palette", () =>
-        document.querySelector<HTMLElement>("color-dialog"),
-      );
-      // The palette's last button opens the picker that takes any color.
-      elements(palette, "button").at(-1)?.click();
-      const picker = await waitFor("the color picker", () =>
-        document.querySelector<HTMLElement>("custom-color-picker"),
-      );
-      // Hex, then red, green, blue and alpha, ahead of two sliders. They are
-      // drawn a moment after the picker itself.
-      const [hex, , , , alpha] = await waitFor(
-        "the color picker's inputs",
-        () => {
-          const inputs = elements(picker, "input:not([type=range])");
-          return inputs.length >= 5 ? (inputs as HTMLInputElement[]) : null;
-        },
-      );
-      if (hex == null || alpha == null) {
-        throw new Error("The color picker has no hex and alpha inputs");
-      }
-      if (value === "transparent") {
-        typeInto(alpha, "0");
-      } else {
-        typeInto(hex, value);
-        typeInto(alpha, "100");
-      }
-      // Cancel comes first and done last.
-      elements(picker, "button").filter(isVisible).at(-1)?.click();
-      // Both go: a picker still closing would be taken for the next color's.
-      await waitFor("the color picker to close", () => {
-        return (
-          document.querySelector("color-dialog") == null &&
-          document.querySelector("custom-color-picker") == null
-        );
-      });
+      await pickColor(value);
     },
   };
+}
+
+// The color of one of a chart's series. A chart that draws several has a row
+// of swatches, one for each series in their order, counted from 1, of which
+// only as many as the chart has series are live. A chart of one series has
+// an ordinary color field in the row's place.
+export function swatchColorControl(position: number): Control<string> {
+  const swatch = (cell: HTMLElement) => {
+    const found = elements(cell, ".swatch")[position - 1];
+    return found?.style.cursor === "pointer" ? found : undefined;
+  };
+  const single = (cell: HTMLElement) =>
+    position === 1 && cell.querySelector(".color-preview-cell") != null;
+  return {
+    read: (cell) => {
+      if (single(cell)) {
+        return colorControl().read(cell);
+      }
+      const found = swatch(cell);
+      return found == null ? undefined : colorOf(found.style.backgroundColor);
+    },
+    set: async (cell, value) => {
+      // The row follows the chart's fields a moment after they change.
+      const found = await waitFor(
+        `the color of series ${position}`,
+        () => (single(cell) ? true : swatch(cell)),
+        swatchWait,
+      );
+      if (found === true) {
+        await colorControl().set(cell, value);
+        return;
+      }
+      found.click();
+      await pickColor(value);
+    },
+  };
+}
+
+const swatchWait = 2500;
+
+// Takes a color in the palette a color field has just opened.
+async function pickColor(value: string): Promise<void> {
+  const palette = await waitFor("the color palette", () =>
+    document.querySelector<HTMLElement>("color-dialog"),
+  );
+  // The palette's last button opens the picker that takes any color.
+  elements(palette, "button").at(-1)?.click();
+  const picker = await waitFor("the color picker", () =>
+    document.querySelector<HTMLElement>("custom-color-picker"),
+  );
+  // Hex, then red, green, blue and alpha, ahead of two sliders. They are
+  // drawn a moment after the picker itself.
+  const [hex, , , , alpha] = await waitFor("the color picker's inputs", () => {
+    const inputs = elements(picker, "input:not([type=range])");
+    return inputs.length >= 5 ? (inputs as HTMLInputElement[]) : null;
+  });
+  if (hex == null || alpha == null) {
+    throw new Error("The color picker has no hex and alpha inputs");
+  }
+  if (value === "transparent") {
+    typeInto(alpha, "0");
+  } else {
+    typeInto(hex, value);
+    typeInto(alpha, "100");
+  }
+  // Cancel comes first and done last.
+  elements(picker, "button").filter(isVisible).at(-1)?.click();
+  // Both go: a picker still closing would be taken for the next color's.
+  await waitFor("the color picker to close", () => {
+    return (
+      document.querySelector("color-dialog") == null &&
+      document.querySelector("custom-color-picker") == null
+    );
+  });
 }
 
 function required(cell: HTMLElement, selector: string): HTMLElement {

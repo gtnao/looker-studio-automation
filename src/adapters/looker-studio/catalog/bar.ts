@@ -12,6 +12,7 @@ import {
   numberSelectControl,
   pressControl,
   radioControl,
+  swatchColorControl,
   switchControl,
 } from "../controls";
 import { type Bindings, setup, style } from "./binding";
@@ -97,6 +98,9 @@ export const barBindings: Bindings<BarOptions> = {
       barBorderColor: style("barBorderColor", colorControl()),
       othersColor: style("othersColor", colorControl()),
     },
+    series: (position) => ({
+      color: style("multiColor", swatchColorControl(position)),
+    }),
     axes: axesBindings,
     yAxis: yAxisBindings("left"),
     xAxis: xAxisBindings,

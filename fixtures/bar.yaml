@@ -50,6 +50,12 @@ pages:
           coloring:
             by: position
             barBorderColor: "#ffffff"
+          # The series a breakdown dimension makes, while the chart colors
+          # them by their order.
+          series:
+            - color: "#4285f4"
+            - color: "#0f9d58"
+            - color: "#f4b400"
           axes:
             lineColor: "#666666"
             reverseX: true
@@ -116,7 +122,7 @@ pages:
       # choose its colors by. Here also: every bar, no axes and no legend.
       - id: profit_by_segment
         type: bar
-        rect: { x: 650, y: 50, width: 500, height: 400 }
+        rect: { x: 650, y: 50, width: 500, height: 190 }
         dataSource: lsa_orders
         dimension: Segment
         metrics: [Profit]
@@ -136,6 +142,18 @@ pages:
             showYLines: false
           legend:
             show: false
+
+      # A color for each metric.
+      - id: sales_and_profit
+        type: bar
+        rect: { x: 650, y: 260, width: 500, height: 190 }
+        dataSource: lsa_orders
+        dimension: Region
+        metrics: [Sales, Profit]
+        style:
+          series:
+            - color: "#4285f4"
+            - color: "#9aa0a6"
 
       # A stacked chart turned into one that is not, and back to percentages.
       - id: quantity_share
