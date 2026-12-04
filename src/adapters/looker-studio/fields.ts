@@ -161,9 +161,17 @@ export async function pickField(
         (candidate) =>
           fieldName(candidate) === field && isChartField(picker, candidate),
       );
-    const row = await waitFor(`field ${field}`, own, listWait).catch(
-      () => null,
-    );
+    // The list is narrowed to the search a moment after it is typed: once
+    // every field listed carries the name, a field that is not among them
+    // is not going to be.
+    const narrowed = () =>
+      chips(picker).every((candidate) => fieldName(candidate).includes(field));
+    const found = await waitFor(
+      `field ${field}`,
+      () => own() ?? (narrowed() ? "none" : null),
+      listWait,
+    ).catch(() => "none" as const);
+    const row = found === "none" ? null : found;
     if (row == null) {
       await writeCalculatedField(picker, field, formula);
       return;
