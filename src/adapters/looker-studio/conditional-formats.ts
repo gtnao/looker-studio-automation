@@ -35,6 +35,19 @@ async function createFormat(format: PlannedFormat): Promise<void> {
   const editor = await waitFor("the conditional format editor", () =>
     document.querySelector<HTMLElement>(editorSelector),
   );
+  // The editor goes on drawing itself for a moment after it shows, and a
+  // field picked before it is done takes away its choice of what to color:
+  // the rule can then not be saved.
+  let drawn = editor.innerHTML.length;
+  let since = Date.now();
+  await waitFor("the conditional format editor to be drawn", () => {
+    const now = editor.innerHTML.length;
+    if (now !== drawn) {
+      drawn = now;
+      since = Date.now();
+    }
+    return Date.now() - since >= drawnFor;
+  });
   try {
     // The rule is filled in from its first expression to its last, so the
     // one being filled in is always the last the editor shows. How the
@@ -184,5 +197,8 @@ function required(root: HTMLElement, selector: string): HTMLElement {
 }
 
 const editorSelector = "conditions-editor";
+
+// How long the editor's markup stays as it is once it is drawn.
+const drawnFor = 600;
 const expressionSelector = "conditions-expression-editor";
 const addButton = "button.add-button";
