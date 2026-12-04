@@ -6,7 +6,8 @@ import { pause, waiting } from "./wait";
 // request the server refused is a step that failed, whatever the panel shows.
 export type RequestWatch = {
   // Resolves once no request has been on its way for a moment.
-  idle(): Promise<void>;
+  // A limit is given by whoever knows the requests to be many and slow.
+  idle(limit?: number): Promise<void>;
   // The requests that failed since this was last asked, each as its name and
   // status ("updatePage 400").
   takeFailures(): string[];
@@ -83,13 +84,13 @@ export function watchRequests(): RequestWatch {
   };
 
   return {
-    idle: async () => {
+    idle: async (limit = idleLimit) => {
       const busy = () => pending > 0 || Date.now() - lastChange < quietTime;
       if (!busy()) {
         return;
       }
       await waiting("the editor's requests to end", async () => {
-        const deadline = Date.now() + idleLimit;
+        const deadline = Date.now() + limit;
         while (Date.now() < deadline && busy()) {
           await pause(50);
         }

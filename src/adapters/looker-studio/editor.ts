@@ -335,12 +335,19 @@ export function createLookerStudioEditor(): Editor {
         await dismissOverlays();
         // A refusal told late, of the data source before, stands over this one.
         closeSystemError();
-        await ensureDataSource(source, () => requests.takeFailures());
+        await ensureDataSource(
+          source,
+          () => requests.takeFailures(),
+          // Each field named is saved with a request of its own, one after
+          // the other, a second or two apiece. A data source added before
+          // they have ended has the editor's claim to it refused.
+          () => requests.idle(fieldSavesLimit),
+        );
         // Now and then the editor is refused the claim it lays to a data
         // source for the report, and says so in a dialog. The report holds
         // the data source all the same, with its fields as they were given:
         // the refusal is told and let pass, and the dialog is shut.
-        await requests.idle();
+        await requests.idle(fieldSavesLimit);
         const refused = requests.takeFailures();
         const others = refused.filter(
           (failure) => !failure.startsWith(claimRequest),
@@ -538,6 +545,7 @@ const slowToSave: ChartFamily[] = ["pivot_table"];
 // refused.
 const saveRequest = "updatePage";
 const claimRequest = "claimDatasourceForReport";
+const fieldSavesLimit = 180000;
 // The dialog comes a moment after the request it tells of.
 const dialogWait = 1500;
 

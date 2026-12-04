@@ -21,6 +21,8 @@ export async function ensureDataSource(
   // Called when an adding that came to nothing is left for another: what the
   // editor refused of it says nothing of the one that follows.
   abandoned: () => void = () => {},
+  // Resolves once the editor's requests have gone quiet.
+  settled: () => Promise<void> = async () => {},
 ): Promise<void> {
   // A report without a data source has no resource menu, and so no list.
   const listed = resourceMenuButton() != null;
@@ -62,18 +64,38 @@ export async function ensureDataSource(
   } else {
     await openForEditing(rowNamed(source.name));
   }
-  // The editor now and then leaves a data source's fields for the list
-  // while they are being changed: the data source is opened again, and the
-  // fields not yet changed are.
+  // The editor can leave a data source's fields for the list once a change
+  // to them is saved. So the names are all written at once, before the first
+  // of them is saved, and whenever the fields are gone the data source is
+  // opened again and what is not yet as asked is done again.
+  const fields = source.fields ?? [];
+  const unnamed = () =>
+    fields.filter(
+      (field) => field.label != null && fieldRow(field.label) == null,
+    );
   for (let opening = 0; ; opening++) {
-    const began = Date.now();
     try {
-      for (const field of source.fields ?? []) {
-        if (field.label != null) {
-          await renameField(field.name, field.label);
-        }
+      await waitFor("the data source's fields", () => fieldRows().length > 0);
+      for (const field of unnamed()) {
+        writeFieldName(field.name, field.label ?? field.name);
+      }
+      // The editor sends a change a moment after it is made.
+      await sleep(sendWait);
+      await settled();
+      if (fieldRows().length === 0) {
+        throw new Error("The editor left the fields after they were named");
+      }
+      await waitFor(
+        `the fields to be named (${unnamed()
+          .map((field) => field.name)
+          .join(", ")})`,
+        () => unnamed().length === 0,
+        namesWait,
+      );
+      for (const field of fields) {
         if (field.type != null) {
           await setType(field.label ?? field.name, field.type);
+          await settled();
         }
       }
       await finishEditing();
@@ -81,7 +103,7 @@ export async function ensureDataSource(
     } catch (error) {
       const left = fieldRows().length === 0 && addButtonOf() != null;
       console.warn(
-        `Changing the fields of ${source.name} stopped after ${Date.now() - began} ms, ${left ? "back at the list of data sources" : "with the fields still shown"}: ${String(error)}`,
+        `Changing the fields of ${source.name} stopped, ${left ? "back at the list of data sources" : "with the fields still shown"}: ${String(error)}`,
       );
       if (!left || opening >= reopenings) {
         throw error;
@@ -478,30 +500,15 @@ function fieldRow(field: string): HTMLElement | undefined {
   );
 }
 
-// Gives a field the name the report knows it by. One that already goes by
-// it, from a run before, is left.
-async function renameField(field: string, label: string): Promise<void> {
-  // The fields are listed again after one of them was changed, and for a
-  // moment none is there.
-  await waitFor(
-    `field ${field} in the list`,
-    () => fieldRow(field) != null || fieldRow(label) != null,
+// Writes the name the report knows a field by, without waiting for it. One
+// that already goes by it, from a run before, has no row under its own name.
+function writeFieldName(field: string, label: string): void {
+  const name = fieldRow(field)?.querySelector<HTMLElement>(
+    ".ng2-editable-label [contenteditable], .ng2-editable-label",
   );
-  const found = fieldRow(field);
-  if (found == null || field === label) {
-    return;
+  if (name != null) {
+    writeLabel(name, label);
   }
-  found.scrollIntoView({ block: "center" });
-  const name = await waitFor(`the name of field ${field}`, () =>
-    fieldRow(field)?.querySelector<HTMLElement>(
-      ".ng2-editable-label [contenteditable], .ng2-editable-label",
-    ),
-  );
-  writeLabel(name, label);
-  await waitFor(
-    `field ${field} to be named ${label}`,
-    () => fieldRow(label) != null,
-  );
 }
 
 async function setType(field: string, type: string): Promise<void> {
@@ -589,7 +596,9 @@ const closeConnector = 'button[aria-label="閉じる"]';
 
 const listWait = 1000;
 const choosings = 3;
-const reopenings = 2;
+const reopenings = 6;
+const sendWait = 300;
+const namesWait = 30000;
 const saveWait = 2500;
 // The connectors read the spreadsheet or the project before they list it.
 const connectorWait = 30000;
