@@ -278,12 +278,17 @@ async function pickKind(menu: MenuEntry): Promise<void> {
   if ("toolbarIcon" in menu) {
     // What is not a chart or a control has a button of its own on the
     // toolbar, told from the others by its icon.
-    const button = await waitFor(`the ${menu.toolbarIcon} button`, () =>
+    const shown = () =>
       elements(
         document,
-        `button mat-icon[data-mat-icon-name="${menu.toolbarIcon}"]`,
-      ).find(isVisible),
-    );
+        `${toolbarButtonSelector} mat-icon[data-mat-icon-name="${menu.toolbarIcon}"]`,
+      ).find(isVisible);
+    if (shown() == null) {
+      // A window too narrow for the toolbar folds its last buttons into a
+      // second row, which the overflow button unfolds.
+      elements(document, overflowSelector).find(isVisible)?.click();
+    }
+    const button = await waitFor(`the ${menu.toolbarIcon} button`, shown);
     button.click();
     for (const [depth, icon] of (menu.menuIcons ?? []).entries()) {
       // Each choice opens the next menu, over the ones before it.
@@ -433,6 +438,10 @@ function isSelected(id: string): boolean {
 }
 
 const addChartSelector = 'button[aria-label="グラフを追加"]';
+// Other parts of the editor carry the same icons, so the toolbar's own buttons
+// are told by their wrapper.
+const toolbarButtonSelector = "icon-action-button button";
+const overflowSelector = ".overflow-button button";
 const drawingRegionSelector = ".add-by-drawing-region";
 const canvasSelector = ".reportArea";
 const scrollerSelector = ".mainBlock";
