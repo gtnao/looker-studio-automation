@@ -27,7 +27,7 @@ export default defineCommand({
     only: {
       type: "string",
       description:
-        "A part of the definition to build, in place of all of it: settings, or page:<name>. Repeat it to build several",
+        "A part of the definition to build, in place of all of it: sources, settings, or page:<name>. Repeat it to build several",
     },
   },
   run: async ({ args, rawArgs }) => {
@@ -76,7 +76,7 @@ function partsNamed(rawArgs: string[]): string[] {
 function scopeFailureMessage(failure: ScopeProblem): string {
   switch (failure.kind) {
     case "unknownPart":
-      return `--only takes settings or page:<name>, not "${failure.part}"`;
+      return `--only takes sources, settings or page:<name>, not "${failure.part}"`;
     case "noSuchPage":
       return `The definition has no page named ${failure.name}`;
   }

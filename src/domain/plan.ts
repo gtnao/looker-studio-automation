@@ -8,6 +8,7 @@ import {
   formatRows,
 } from "./conditional-format";
 import type { Component, Dashboard, Page } from "./dashboard";
+import type { DataSource } from "./data-source";
 import type { ComparisonDateRange, DateRange } from "./date-range";
 import type { FieldEdit } from "./field-edit";
 import { type Filter, type FilterExpression, filterRows } from "./filter";
@@ -26,7 +27,7 @@ export type Plan = {
 // A step on the report as a whole, taken before any page is drawn.
 export type ReportStep = Extract<
   Step,
-  { kind: "setOption" | "setValueColors" }
+  { kind: "addDataSource" | "setOption" | "setValueColors" }
 >;
 
 export type ValueColor = { value: string; color: string };
@@ -51,6 +52,9 @@ export type ComponentPlan = {
 };
 
 export type Step =
+  // Gives the report the data source, unless it holds one of the name, and
+  // sets the types of its fields either way.
+  | { kind: "addDataSource"; source: DataSource }
   | { kind: "bindDataSource"; dataSource: string }
   | { kind: "setText"; text: string }
   | {
@@ -97,7 +101,7 @@ export type FieldSlot = (
 export function planDashboard(dashboard: Dashboard, scope: Scope = []): Plan {
   if (scope.length === 0) {
     return {
-      report: reportSteps(dashboard),
+      report: [...sourceSteps(dashboard), ...reportSteps(dashboard)],
       pages: dashboard.pages.map((page, index) => ({
         steps: index === 0 ? [] : [{ kind: "addPage" } as const],
         ...planPage(page, dashboard),
@@ -119,13 +123,18 @@ export function planDashboard(dashboard: Dashboard, scope: Scope = []): Plan {
     return page == null ? [] : [{ name: part.name, page }];
   });
   return {
-    report: scope.some((part) => part.kind === "settings")
-      ? reportSteps(dashboard)
-      : pages.length === 0
-        ? []
-        : // Components are placed under this layout, whatever else the
-          // report is left as.
-          optionSteps(["layout"], placementLayout),
+    report: [
+      ...(scope.some((part) => part.kind === "sources")
+        ? sourceSteps(dashboard)
+        : []),
+      ...(scope.some((part) => part.kind === "settings")
+        ? reportSteps(dashboard)
+        : pages.length === 0
+          ? []
+          : // Components are placed under this layout, whatever else the
+            // report is left as.
+            optionSteps(["layout"], placementLayout)),
+    ],
     // Each page is new to the report. Where it will stand among the report's
     // pages is not known here, so it is named as it is added and not, as the
     // pages of a whole definition are, by its position afterwards.
@@ -135,6 +144,12 @@ export function planDashboard(dashboard: Dashboard, scope: Scope = []): Plan {
     })),
     names: [],
   };
+}
+
+function sourceSteps(dashboard: Dashboard): ReportStep[] {
+  return (dashboard.dataSources ?? []).map(
+    (source) => ({ kind: "addDataSource", source }) as const,
+  );
 }
 
 function reportSteps(dashboard: Dashboard): ReportStep[] {

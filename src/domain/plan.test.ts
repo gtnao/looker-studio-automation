@@ -535,3 +535,60 @@ describe("planDashboard, for a part of the definition", () => {
     ]);
   });
 });
+
+describe("the definition's data sources", () => {
+  const source = {
+    name: "orders",
+    bigquery: { project: "my-project", dataset: "mart", table: "orders" },
+    fields: [{ name: "Margin", type: "percent" }],
+  };
+  const dashboard = dashboardSchema.parse({
+    theme: "simple",
+    dataSources: [source],
+    pages: [{ name: "Sales", components: [] }],
+  });
+
+  it("are added before anything else of a whole definition", () => {
+    expect(planDashboard(dashboard).report[0]).toEqual({
+      kind: "addDataSource",
+      source,
+    });
+  });
+
+  it("are a part of their own, left out of the others", () => {
+    expect(planDashboard(dashboard, [{ kind: "sources" }])).toEqual({
+      report: [{ kind: "addDataSource", source }],
+      pages: [],
+      names: [],
+    });
+    expect(
+      planDashboard(dashboard, [{ kind: "settings" }]).report.map(
+        (step) => step.kind,
+      ),
+    ).not.toContain("addDataSource");
+  });
+
+  it("are refused when two share a name, or a public table has no project to charge", () => {
+    expect(
+      dashboardSchema.safeParse({
+        dataSources: [source, source],
+        pages: [{ components: [] }],
+      }).success,
+    ).toBe(false);
+    expect(
+      dashboardSchema.safeParse({
+        dataSources: [
+          {
+            name: "names",
+            bigquery: {
+              project: "bigquery-public-data",
+              dataset: "usa_names",
+              table: "usa_1910_current",
+            },
+          },
+        ],
+        pages: [{ components: [] }],
+      }).success,
+    ).toBe(false);
+  });
+});

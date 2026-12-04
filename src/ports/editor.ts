@@ -2,6 +2,7 @@ import type { Formula } from "@/domain/calculated-field";
 import type { ChartKind } from "@/domain/chart/kind";
 import type { OptionPath, OptionValue } from "@/domain/chart/options";
 import type { Sort, SortTarget } from "@/domain/chart/sort";
+import type { DataSource } from "@/domain/data-source";
 import type { ComparisonDateRange, DateRange } from "@/domain/date-range";
 import type { FieldEdit } from "@/domain/field-edit";
 import type {
@@ -15,6 +16,9 @@ import type { Rect } from "@/domain/rect";
 // The report editor, as the steps of a plan see it. A method answers ok only
 // after it has read the editor back and found the state it was asked for.
 export interface Editor {
+  // Makes the report hold the data source under its name, with its fields
+  // of the types given. A report that holds one of the name keeps it.
+  addDataSource(args: { source: DataSource }): Promise<EditorResult>;
   setReportOption(args: {
     path: OptionPath;
     value: OptionValue;

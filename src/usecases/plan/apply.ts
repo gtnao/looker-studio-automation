@@ -18,9 +18,11 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
   const report: StepReport[] = [];
   for (const step of input.plan.report) {
     const outcome =
-      step.kind === "setOption"
-        ? await deps.editor.setReportOption(step)
-        : await deps.editor.setValueColors({ colors: step.colors });
+      step.kind === "addDataSource"
+        ? await deps.editor.addDataSource({ source: step.source })
+        : step.kind === "setOption"
+          ? await deps.editor.setReportOption(step)
+          : await deps.editor.setValueColors({ colors: step.colors });
     report.push({ step, outcome });
   }
   const components: ComponentReport[] = [];
@@ -112,6 +114,8 @@ function applyStep(
   step: Step,
 ): Promise<EditorResult> {
   switch (step.kind) {
+    case "addDataSource":
+      return editor.addDataSource({ source: step.source });
     case "bindDataSource":
       return editor.bindDataSource({ component, dataSource: step.dataSource });
     case "setText":

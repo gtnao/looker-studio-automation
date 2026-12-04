@@ -42,11 +42,21 @@ export function watchRequests(): RequestWatch {
   ) {
     pending++;
     lastChange = Date.now();
+    // The editor drops a save of its own when a newer change replaces it:
+    // nothing is lost, the newer save carries both.
+    let dropped = false;
+    this.addEventListener("abort", () => {
+      dropped = true;
+    });
     this.addEventListener("loadend", () => {
       pending--;
       lastChange = Date.now();
       const name = names.get(this);
-      if (name != null && (this.status === 0 || this.status >= 400)) {
+      if (
+        name != null &&
+        !dropped &&
+        (this.status === 0 || this.status >= 400)
+      ) {
         failures.push(`${name} ${this.status}`);
       }
     });

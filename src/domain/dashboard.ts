@@ -34,6 +34,7 @@ import { timeSeriesSchema } from "./chart/time-series";
 import { timelineSchema } from "./chart/timeline";
 import { treemapSchema } from "./chart/treemap";
 import { waterfallSchema } from "./chart/waterfall";
+import { dataSourceSchema } from "./data-source";
 import { filterSchema } from "./filter";
 import { canvasSchema, viewModeSchema } from "./layout";
 
@@ -91,6 +92,9 @@ export const dashboardSchema = z
     theme: z.enum(themes).optional(),
     canvas: canvasSchema.optional(),
     viewMode: viewModeSchema.optional(),
+    // The data sources the report is given before anything is placed. One
+    // the report already holds, by its name, is not added again.
+    dataSources: z.array(dataSourceSchema).optional(),
     filters: z.array(filterSchema).optional(),
     // The color each value of a dimension is drawn in, wherever a chart
     // colors by the values of a dimension.
@@ -98,6 +102,16 @@ export const dashboardSchema = z
     pages: z.array(pageSchema).min(1),
   })
   .superRefine((dashboard, context) => {
+    const sources = (dashboard.dataSources ?? []).map((source) => source.name);
+    for (const [index, name] of sources.entries()) {
+      if (sources.indexOf(name) !== index) {
+        context.addIssue({
+          code: "custom",
+          path: ["dataSources", index, "name"],
+          message: `Two data sources are named ${name}`,
+        });
+      }
+    }
     const names = (dashboard.filters ?? []).map((filter) => filter.name);
     for (const [index, name] of names.entries()) {
       if (names.indexOf(name) !== index) {

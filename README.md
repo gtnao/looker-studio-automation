@@ -27,6 +27,9 @@ has pages; the option repeats, and the parts are applied in the definition's
 order.
 
 ```sh
+# The data sources the definition lists: each is added to the report, named
+# and given its fields' types. One the report already holds is not added again.
+pnpm dev build dashboard.yaml -o dashboard.js --only sources
 # The report's settings: theme, canvas, view mode and value colors.
 pnpm dev build dashboard.yaml -o dashboard.js --only settings
 # One page, added after the report's last. A report that already has a page
@@ -43,6 +46,15 @@ supported.
 ```yaml
 theme: simple # one of the editor's ready-made themes
 canvas: { width: 1200, height: 900 }
+dataSources: # added to the report before anything is placed
+  - name: lsa_orders # what the report calls it, and the components name
+    bigquery: { project: my-project, dataset: mart, table: orders }
+    fields: # the fields whose type is not the one the connector guessed
+      - { name: Margin, type: percent }
+  - name: lsa_targets
+    sheets:
+      url: https://docs.google.com/spreadsheets/d/…/edit
+      worksheet: targets
 filters: # the report's filters, which components take by name
   - name: Online only
     all:
@@ -77,8 +89,13 @@ fields worked out by a formula, which its lists of fields name like any other
 (`fixtures/field-edits.yaml`). `viewMode` sets what a viewer sees around the
 pages (`fixtures/view-mode.yaml`).
 
-The data sources a definition names must already be added to the report. The
-script changes the report it is run in and nothing else.
+A data source a component names is one of the definition's `dataSources`, or
+one already added to the report. A table of Google's public datasets is named
+with `project: bigquery-public-data` and the `billingProject` its queries are
+charged to. The BigQuery connector asks the account for its leave the first
+time it is used, in a window a script cannot answer: add one table by hand
+before the first build. The script changes the report it is run in and nothing
+else.
 
 ## Dataset
 

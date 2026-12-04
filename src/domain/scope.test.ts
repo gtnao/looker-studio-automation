@@ -17,12 +17,13 @@ describe("readScope", () => {
   it("puts the parts in the definition's order, each once", () => {
     expect(
       readScope(
-        ["page:Targets", "settings", "page:Sales", "page:Targets"],
+        ["page:Targets", "settings", "page:Sales", "sources", "page:Targets"],
         dashboard,
       ),
     ).toEqual({
       ok: true,
       scope: [
+        { kind: "sources" },
         { kind: "settings" },
         { kind: "page", name: "Sales" },
         { kind: "page", name: "Targets" },

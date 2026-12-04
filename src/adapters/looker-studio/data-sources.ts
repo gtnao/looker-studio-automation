@@ -1,0 +1,398 @@
+import type { DataSource } from "@/domain/data-source";
+import { publicProject } from "@/domain/data-source";
+import {
+  addDataSourceLabel,
+  bigQueryWays,
+  connectorTitles,
+  currencyGroup,
+  resourceMenu,
+  sheetsByUrl,
+  typeLabels,
+} from "./catalog/data-source";
+import { elements, isVisible, textOf, typeInto } from "./dom";
+import { sleep, waitFor } from "./wait";
+
+// Makes the report hold the data source under its name, with its fields of
+// the types given. A report that holds one of the name keeps it: only its
+// fields are looked at again.
+export async function ensureDataSource(source: DataSource): Promise<void> {
+  await openManager();
+  if (!names().includes(source.name)) {
+    const before = names();
+    await addToReport(source);
+    // Adding one leaves the list, which is opened again to find the new one:
+    // the connector names it after the table, and the report may hold
+    // another of that name.
+    await openManager();
+    const added = await waitFor("the new data source in the list", () =>
+      rows().find((row) => {
+        const name = nameOf(row);
+        const count = (list: string[]) =>
+          list.filter((listed) => listed === name).length;
+        return count(names()) > count(before);
+      }),
+    );
+    await openForEditing(added);
+    await rename(source.name);
+  } else {
+    await openForEditing(rowNamed(source.name));
+  }
+  for (const field of source.fields ?? []) {
+    await setType(field.name, field.type);
+  }
+  await finishEditing();
+  await waitFor(`the data source to be listed as ${source.name}`, () =>
+    names().includes(source.name),
+  );
+  await closeManager();
+}
+
+async function openManager(): Promise<void> {
+  if (manager() != null) {
+    return;
+  }
+  const menu = elements(document, "menu-bar button")
+    .filter(isVisible)
+    .find((button) => textOf(button) === resourceMenu.menu);
+  if (menu == null) {
+    throw new Error(`The menu bar has no ${resourceMenu.menu} menu`);
+  }
+  menu.click();
+  const items = await waitFor("the resource menu", () => {
+    const shown = elements(
+      document,
+      ".mat-mdc-menu-panel [role=menuitem]",
+    ).filter(isVisible);
+    return shown.length > resourceMenu.manageDataSources ? shown : null;
+  });
+  items[resourceMenu.manageDataSources]?.click();
+  // The list is drawn empty first: its rows and the button under it come
+  // once the editor has read the report's data sources.
+  await waitFor("the list of data sources", addButtonOf);
+  await sleep(listWait);
+}
+
+function addButtonOf(): HTMLElement | undefined {
+  return elements(manager()?.closest(".shade") ?? document.body, "button")
+    .filter(isVisible)
+    .find((button) => textOf(button) === addDataSourceLabel);
+}
+
+async function closeManager(): Promise<void> {
+  const shown = manager();
+  if (shown == null) {
+    return;
+  }
+  const close = shown
+    .closest(".shade")
+    ?.querySelector<HTMLElement>("button.cancel");
+  if (close == null) {
+    throw new Error("The list of data sources has no button to close it");
+  }
+  close.click();
+  await waitFor("the list of data sources to close", () => manager() == null);
+}
+
+function manager(): HTMLElement | null {
+  return elements(document, "ng2-manage-datasource").find(isVisible) ?? null;
+}
+
+function rows(): HTMLElement[] {
+  const shown = manager();
+  return shown == null
+    ? []
+    : elements(shown, ".ng2-manage-datasource-resource-table-body [role=row]");
+}
+
+function nameOf(row: HTMLElement): string {
+  const cell = row.querySelector(".ng2-manage-datasource-first-col");
+  return cell == null ? "" : textOf(cell);
+}
+
+function names(): string[] {
+  return rows().map(nameOf);
+}
+
+function rowNamed(name: string): HTMLElement {
+  const row = rows().find((candidate) => nameOf(candidate) === name);
+  if (row == null) {
+    throw new Error(`The report has no data source named ${name}`);
+  }
+  return row;
+}
+
+async function addToReport(source: DataSource): Promise<void> {
+  const add = await waitFor("the button that adds a data source", addButtonOf);
+  add.click();
+  const view = await waitFor("the connectors", connectorView);
+  const title = connectorTitles["sheets" in source ? "sheets" : "bigquery"];
+  const card = await waitFor(`the ${title} connector`, () =>
+    elements(view, "connector-gallery-card .title-text")
+      .find((candidate) => textOf(candidate) === title)
+      ?.closest<HTMLElement>("mat-card"),
+  );
+  card.click();
+  if ("sheets" in source) {
+    await chooseWorksheet(view, source.sheets);
+  } else {
+    await chooseTable(view, source.bigquery);
+  }
+  const confirm = await waitFor("the button that adds the data", () => {
+    const button = view.querySelector<HTMLButtonElement>(addButton);
+    return button != null && !button.disabled ? button : null;
+  });
+  confirm.click();
+  // The editor asks before it adds data to a report, unless it was told not
+  // to ask again.
+  const asked = await waitFor(
+    "the data to be added",
+    () => answerButton() ?? connectorView() == null,
+    addWait,
+  );
+  if (asked !== true) {
+    asked.click();
+  }
+  await waitFor(
+    "the data to be added",
+    () => connectorView() == null && answerButton() == null,
+    addWait,
+  );
+}
+
+function answerButton(): HTMLElement | undefined {
+  return elements(document, "md-dialog md-dialog-actions button")
+    .filter(isVisible)
+    .at(-1);
+}
+
+function connectorView(): HTMLElement | null {
+  return elements(document, "add-data-view").find(isVisible) ?? null;
+}
+
+async function chooseWorksheet(
+  view: HTMLElement,
+  sheets: { url: string; worksheet: string },
+): Promise<void> {
+  const byUrl = await waitFor("the Sheets connector", () =>
+    ways(view).find((way) => textOf(way) === sheetsByUrl),
+  );
+  byUrl.click();
+  const address = await waitFor("the field for the spreadsheet's address", () =>
+    view.querySelector<HTMLInputElement>(
+      "input[formcontrolname=urlOrSheetIDControl]",
+    ),
+  );
+  typeInto(address, sheets.url);
+  // A spreadsheet the account cannot open is looked for without end.
+  const worksheet = await waitFor(
+    `worksheet ${sheets.worksheet} of the spreadsheet`,
+    () =>
+      elements(view, ".display-property").find(
+        (item) => textOf(item) === sheets.worksheet,
+      ),
+    connectorWait,
+  );
+  worksheet.click();
+  await waitFor(`worksheet ${sheets.worksheet} to be chosen`, () =>
+    elements(view, ".list-option.selected .display-property").some(
+      (item) => textOf(item) === sheets.worksheet,
+    ),
+  );
+}
+
+async function chooseTable(
+  view: HTMLElement,
+  table: {
+    project: string;
+    dataset: string;
+    table: string;
+    billingProject?: string | undefined;
+  },
+): Promise<void> {
+  // The connector asks for the account's leave first, in a window of its
+  // own, which a script cannot answer.
+  const listed = await waitFor(
+    "the BigQuery connector",
+    () => {
+      if (view.querySelector("button.authorize-button") != null) {
+        throw new Error(
+          "The BigQuery connector has not been authorized: add a BigQuery table by hand once",
+        );
+      }
+      const shown = ways(view);
+      return shown.length > bigQueryWays.publicDatasets ? shown : null;
+    },
+    connectorWait,
+  );
+  if (table.project === publicProject) {
+    listed[bigQueryWays.publicDatasets]?.click();
+    await sleep(listWait);
+    await pickInColumn(view, 0, table.billingProject ?? "");
+  } else {
+    listed[bigQueryWays.byProject]?.click();
+    const project = await waitFor("the field for the project's id", () =>
+      view.querySelector<HTMLInputElement>(
+        "input[formcontrolname=bqIdFormControl]",
+      ),
+    );
+    typeInto(project, table.project);
+    // The connector takes the id when the field is left.
+    project.blur();
+  }
+  await pickInColumn(view, 1, table.dataset);
+  await pickInColumn(view, 2, table.table);
+}
+
+// Chooses an item in one of the connector's columns, which follow each other
+// from left to right: each lists what the choice before it holds.
+async function pickInColumn(
+  view: HTMLElement,
+  position: number,
+  name: string,
+): Promise<void> {
+  const column = await waitFor(
+    `the connector's column for ${name}`,
+    () => elements(view, "ng2-config-column").filter(isVisible)[position],
+    connectorWait,
+  );
+  // A long list is drawn only in part, so the name is searched for.
+  const search = column.querySelector<HTMLInputElement>(
+    "input[formcontrolname=searchInputControl]",
+  );
+  if (search != null) {
+    typeInto(search, name);
+  }
+  const item = await waitFor(
+    `${name} in the connector's list`,
+    () =>
+      elements(column, ".display-property").find(
+        (candidate) => textOf(candidate) === name,
+      ),
+    connectorWait,
+  );
+  item.click();
+  await waitFor(`${name} to be chosen`, () =>
+    elements(column, ".list-option.selected .display-property").some(
+      (candidate) => textOf(candidate) === name,
+    ),
+  );
+}
+
+function ways(view: HTMLElement): HTMLElement[] {
+  return elements(view, "button.list-option, .list-display-name").filter(
+    isVisible,
+  );
+}
+
+async function openForEditing(row: HTMLElement): Promise<void> {
+  const edit = row.querySelector<HTMLElement>("button.edit-button");
+  if (edit == null) {
+    throw new Error("The data source has no button to edit it");
+  }
+  edit.click();
+  await waitFor("the data source's fields", () => fieldRows().length > 0);
+}
+
+async function rename(name: string): Promise<void> {
+  const title = document.querySelector<HTMLInputElement>(
+    "mat-form-field.datasource-title input",
+  );
+  if (title == null) {
+    throw new Error("The data source has no field for its name");
+  }
+  typeInto(title, name);
+  title.blur();
+}
+
+async function setType(field: string, type: string): Promise<void> {
+  const row = () =>
+    fieldRows().find(
+      (candidate) =>
+        candidate
+          .querySelector(".ng2-editable-label")
+          ?.getAttribute("aria-label") === field,
+    );
+  const found = row();
+  if (found == null) {
+    throw new Error(`The data source has no field named ${field}`);
+  }
+  const place =
+    type in typeLabels
+      ? typeLabels[type as keyof typeof typeLabels]
+      : { group: currencyGroup, label: type };
+  const reads = () => {
+    const now = currentType(row());
+    return type in typeLabels ? now === place.label : now.includes(type);
+  };
+  if (reads()) {
+    return;
+  }
+  found.scrollIntoView({ block: "center" });
+  const opener = elements(found, "button").filter(
+    (button) => !button.classList.contains("more"),
+  )[0];
+  if (opener == null) {
+    throw new Error(`Field ${field} has no menu of types`);
+  }
+  opener.click();
+  if (place.group != null) {
+    (await menuItem(0, (label) => label === place.group)).click();
+    (
+      await menuItem(1, (label) =>
+        type in typeLabels
+          ? label === place.label
+          : label.startsWith(`${type} - `),
+      )
+    ).click();
+  } else {
+    (await menuItem(0, (label) => label === place.label)).click();
+  }
+  await waitFor(`field ${field} to become ${type}`, reads);
+}
+
+// The type a field's row shows beside its type icon.
+function currentType(row: HTMLElement | undefined): string {
+  const label = row?.querySelector("div.ellipsis-overflow.flex");
+  return label == null ? "" : textOf(label);
+}
+
+// An item of the menu of types, or of the menu one of its groups opens
+// beside it.
+function menuItem(
+  depth: number,
+  matches: (label: string) => boolean,
+): Promise<HTMLElement> {
+  return waitFor("the menu of types", () =>
+    elements(
+      elements(document, ".md-open-menu-container").filter(isVisible)[depth] ??
+        document.createElement("div"),
+      "button",
+    ).find((button) => matches(textOf(button))),
+  );
+}
+
+async function finishEditing(): Promise<void> {
+  // The editor saves a change a moment after it is made.
+  await sleep(saveWait);
+  const done = elements(document, "button.done").find(isVisible);
+  if (done == null) {
+    throw new Error("The data source has no button to finish editing");
+  }
+  done.click();
+  await waitFor("the list of data sources", () => {
+    return fieldRows().length === 0 && addButtonOf() != null;
+  });
+  await sleep(listWait);
+}
+
+function fieldRows(): HTMLElement[] {
+  return elements(document, "concept-field-entry").filter(isVisible);
+}
+
+const addButton = 'button[aria-label="追加"]';
+
+const listWait = 1000;
+const saveWait = 2500;
+// The connectors read the spreadsheet or the project before they list it.
+const connectorWait = 30000;
+const addWait = 60000;

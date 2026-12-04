@@ -19,6 +19,7 @@ export function createFakeEditor(options: { refuse?: (keyof Editor)[] } = {}) {
     );
   };
   const editor: Editor = {
+    addDataSource: (args) => answer("addDataSource", args, {}),
     setReportOption: (args) => answer("setReportOption", args, {}),
     setValueColors: (args) => answer("setValueColors", args, {}),
     addPage: (args) => answer("addPage", args, {}),

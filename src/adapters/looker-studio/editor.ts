@@ -26,6 +26,7 @@ import { reportBindings } from "./catalog/report";
 import { setConditionalFormatList } from "./conditional-formats";
 import { switchControl } from "./controls";
 import { chooseDataSource } from "./data-source";
+import { ensureDataSource } from "./data-sources";
 import { setComparisonDateRange, setDateRange } from "./date-range";
 import { editField } from "./field-edit";
 import { setFieldList } from "./fields";
@@ -252,6 +253,12 @@ export function createLookerStudioEditor(): Editor {
       attempt(null, async () => {
         await dismissOverlays();
         await namePage(page, name);
+        return {};
+      }),
+    addDataSource: ({ source }) =>
+      attempt(null, async () => {
+        await dismissOverlays();
+        await ensureDataSource(source);
         return {};
       }),
     setValueColors: ({ colors }) =>
