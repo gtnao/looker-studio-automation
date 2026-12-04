@@ -154,3 +154,6 @@ function canvasControl(side: "width" | "height"): Control<number> {
     },
   };
 }
+
+// The title of the dialog that tells of a request the editor was refused.
+export const systemErrorTitle = "システムエラー";

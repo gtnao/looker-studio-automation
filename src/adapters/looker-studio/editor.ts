@@ -27,6 +27,7 @@ import {
   pageSettingsCell,
   pagesMenu,
   reportBindings,
+  systemErrorTitle,
 } from "./catalog/report";
 import { setConditionalFormatList } from "./conditional-formats";
 import { switchControl } from "./controls";
@@ -332,7 +333,28 @@ export function createLookerStudioEditor(): Editor {
     addDataSource: ({ source }) =>
       attempt(null, async () => {
         await dismissOverlays();
+        // A refusal told late, of the data source before, stands over this one.
+        closeSystemError();
         await ensureDataSource(source, () => requests.takeFailures());
+        // Now and then the editor is refused the claim it lays to a data
+        // source for the report, and says so in a dialog. The report holds
+        // the data source all the same, with its fields as they were given:
+        // the refusal is told and let pass, and the dialog is shut.
+        await requests.idle();
+        const refused = requests.takeFailures();
+        const others = refused.filter(
+          (failure) => !failure.startsWith(claimRequest),
+        );
+        if (others.length > 0) {
+          throw new Error(`The editor's request failed: ${others.join(", ")}`);
+        }
+        if (refused.length > 0) {
+          console.warn(
+            `${source.name} was added, though the editor was refused: ${refused.join(", ")}`,
+          );
+          await sleep(dialogWait);
+          closeSystemError();
+        }
         return {};
       }),
     setValueColors: ({ colors }) =>
@@ -515,5 +537,18 @@ const slowToSave: ChartFamily[] = ["pivot_table"];
 // The request that saves a page, and how long the editor takes to say it was
 // refused.
 const saveRequest = "updatePage";
+const claimRequest = "claimDatasourceForReport";
+// The dialog comes a moment after the request it tells of.
+const dialogWait = 1500;
+
+// Shuts the dialog the editor puts up when a request of its own was refused.
+function closeSystemError(): void {
+  const dialog = elements(document, "md-dialog, mat-dialog-container")
+    .filter(isVisible)
+    .find((candidate) => textOf(candidate).includes(systemErrorTitle));
+  if (dialog != null) {
+    elements(dialog, "button").at(-1)?.click();
+  }
+}
 const pivotRowsCell = "pivotTableRowDimensions";
 const refusalWait = 15000;
