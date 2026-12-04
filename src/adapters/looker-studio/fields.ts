@@ -14,8 +14,11 @@ export async function setFieldList(
   // The editor can change the list under a field just added (it puts the
   // levels of a date ahead of a second date), so the list is brought to the
   // fields again until it holds them.
+  // The calculated fields this call has put in the list. A column of the
+  // data source may carry the name of one, and the list shows the two alike.
+  const made = new Set<string>();
   for (let pass = 1; ; pass++) {
-    await arrange(cellKey, fields, formulas);
+    await arrange(cellKey, fields, formulas, made);
     const cell = await findCell(cellKey);
     const arranged =
       chips(cell).length === fields.length &&
@@ -35,7 +38,12 @@ async function arrange(
   cellKey: string,
   fields: string[],
   formulas: Record<string, Formula>,
+  made: Set<string>,
 ): Promise<void> {
+  // A calculated field is in its place once this call has put it there: a
+  // chip of its name may be the data source's column.
+  const inPlace = (cell: HTMLElement, index: number, field: string) =>
+    holds(cell, index, field) && (formulas[field] == null || made.has(field));
   // The editor redraws the list when the chart's data source or one of its
   // options has just changed, so the list is looked up again at every turn,
   // not held on to.
@@ -53,7 +61,7 @@ async function arrange(
     ) {
       await removeField(await list(), index);
     }
-    if (holds(await list(), index, field)) {
+    if (inPlace(await list(), index, field)) {
       continue;
     }
     const chip = chips(await list())[index];
@@ -62,6 +70,7 @@ async function arrange(
     } else {
       await replaceField(chip, field, formulas[field]);
     }
+    made.add(field);
     await waitFor(`${field} to be in the ${cellKey} list`, () => {
       const cell = cellNow(cellKey);
       return (
@@ -143,15 +152,26 @@ export async function pickField(
   const listed = () =>
     chips(picker).find((candidate) => fieldName(candidate) === field);
   if (formula != null) {
-    // A calculated field is listed once the chart has it, and made when it
-    // is not.
-    const row = await waitFor(`field ${field}`, listed, listWait).catch(
+    // A calculated field is listed, among the chart's own fields, once the
+    // chart has it, and made when it is not. A column of the data source
+    // that carries its name is listed too, further down, and is not it.
+    const own = () =>
+      chips(picker).find(
+        (candidate) =>
+          fieldName(candidate) === field && isChartField(picker, candidate),
+      );
+    const row = await waitFor(`field ${field}`, own, listWait).catch(
       () => null,
     );
     if (row == null) {
       await writeCalculatedField(picker, field, formula);
       return;
     }
+    row.click();
+    await waitFor("the field picker to close", () => {
+      return document.querySelector("ng2-selector-dialog") == null;
+    });
+    return;
   }
   const row = await waitFor(`field ${field} in the picker`, listed);
   row.click();
@@ -242,6 +262,17 @@ function holds(cell: HTMLElement, index: number, field: string): boolean {
   return name === field || name.startsWith(`${field}（`);
 }
 
+// Whether a row of the picker is under the heading of the chart's own
+// fields. The picker's rows and headings follow each other in one list.
+function isChartField(picker: HTMLElement, row: HTMLElement): boolean {
+  const entries = elements(picker, `${groupLabelSelector}, .common-chip`);
+  const heading = entries
+    .slice(0, entries.indexOf(row))
+    .filter((entry) => entry.matches(groupLabelSelector))
+    .at(-1);
+  return heading != null && textOf(heading) === chartFieldsGroup;
+}
+
 function chips(root: HTMLElement): HTMLElement[] {
   return elements(root, ".common-chip");
 }
@@ -252,6 +283,9 @@ function fieldName(chip: HTMLElement): string {
 }
 
 const calculatedFieldButton = "button.action-button";
+const groupLabelSelector = ".group-label";
+// The heading the picker lists a chart's own fields under.
+const chartFieldsGroup = "グラフ上のフィールド";
 const formulaEditorSelector = "ng2-concept-menu .with-formula";
 // The editor has a second button, out of sight, for a field it already has.
 const applyFormulaSelector = ".apply-button-container button";
