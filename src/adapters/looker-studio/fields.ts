@@ -146,6 +146,7 @@ export async function pickField(
   opener: HTMLElement,
   field: string,
   formula?: Formula,
+  opening = 1,
 ): Promise<void> {
   const picker = await openPicker(opener);
   // The picker draws only the fields scrolled into view, so the field is
@@ -204,9 +205,23 @@ export async function pickField(
       typeInto(search, "");
       await sleep(listWait);
       const offered = chips(picker).map(fieldName).join(", ");
+      // A picker that lists nothing at all was opened before the chart had
+      // its fields: shut and opened again, it has them.
+      if (offered === "" && opening < pickerOpenings && opener.isConnected) {
+        pressEscape();
+        await waitFor("the field picker to close", () => {
+          return document.querySelector("ng2-selector-dialog") == null;
+        });
+        await sleep(listWait);
+        return "again" as const;
+      }
       throw new Error(`${(error as Error).message} (it lists: ${offered})`);
     },
   );
+  if (row === "again") {
+    await pickField(opener, field, formula, opening + 1);
+    return;
+  }
   row.click();
   await waitFor("the field picker to close", () => {
     return document.querySelector("ng2-selector-dialog") == null;
@@ -333,6 +348,8 @@ function fieldName(chip: HTMLElement): string {
 
 // How long the chart takes to sort by a field just made for its sort.
 const sortFieldWait = 2000;
+// How many times a picker that lists nothing is opened.
+const pickerOpenings = 3;
 const calculatedFieldButton = "button.action-button";
 const groupLabelSelector = ".group-label";
 // The heading the picker lists a chart's own fields under.

@@ -317,9 +317,24 @@ async function chooseTable(
         "input[formcontrolname=bqIdFormControl]",
       ),
     );
-    typeInto(project, table.project);
-    // The connector takes the id when the field is left.
-    project.blur();
+    // A project the account used lately is listed under its name, which is
+    // its id but for the case of its letters: it is chosen there. Any other
+    // is asked for by its id.
+    await sleep(listWait);
+    const recent = elements(view, "ng2-config-column")
+      .filter(isVisible)[0]
+      ?.querySelectorAll<HTMLElement>(".display-property");
+    const named = [...(recent ?? [])].find(
+      (candidate) =>
+        textOf(candidate).toLowerCase() === table.project.toLowerCase(),
+    );
+    if (named != null) {
+      named.click();
+    } else {
+      typeInto(project, table.project);
+      // The connector takes the id when the field is left.
+      project.blur();
+    }
   }
   await pickInColumn(view, 1, table.dataset);
   await pickInColumn(view, 2, table.table);
