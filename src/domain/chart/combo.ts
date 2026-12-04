@@ -56,7 +56,6 @@ const styleSchema = options({
   // One group for each metric, in the metrics' order.
   series: z.array(
     seriesSchema.extend({
-      axis: z.enum(axisSides).optional(),
       // The inside of a box plot's boxes.
       fillColor: colorSchema.optional(),
     }),

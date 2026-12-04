@@ -178,6 +178,7 @@ export function seriesBindings(
     cumulative: style(key("Cumulative"), switchControl()),
     showPoints: style(key("ShowPoints"), switchControl()),
     stepped: style(key("Stepped"), switchControl()),
+    axis: style(key("AxisIndex"), seriesAxisControl()),
     dataLabels: {
       show: style(key("ShowDataLabel"), switchControl()),
       compactNumbers: style(key("CompactNumbers"), switchControl()),
@@ -339,4 +340,9 @@ function lineWeightLabel(weight: number): string {
 
 function pixels(value: number): string {
   return `${value}px`;
+}
+
+// The side a series is measured on, which the editor offers as two buttons.
+export function seriesAxisControl() {
+  return radioControl<(typeof axisSides)[number]>({ left: "0", right: "1" });
 }

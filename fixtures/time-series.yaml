@@ -26,6 +26,7 @@ pages:
               gradient: false
               cumulative: true
               showPoints: true
+              axis: right
               stepped: true
               dataLabels:
                 show: true

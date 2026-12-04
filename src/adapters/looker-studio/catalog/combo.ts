@@ -1,5 +1,4 @@
 import type {
-  axisSides,
   dataLabelPositions,
   dataLabelTypes,
 } from "@/domain/chart/choices";
@@ -9,7 +8,6 @@ import {
   fieldSelectControl,
   numberControl,
   pressControl,
-  radioControl,
   selectControl,
   switchControl,
 } from "../controls";
@@ -21,6 +19,7 @@ import {
   lineStyleControl,
   referenceBandBindings,
   referenceLineBindings,
+  seriesAxisControl,
   seriesBindings,
   xAxisBindings,
   yAxisBindings,
@@ -55,12 +54,11 @@ export const comboBindings: Bindings<ComboOptions> = {
     title: titleBindings,
     series: (position) => ({
       ...seriesBindings(position),
-      axis: style(`seriesAxisIndex${position}`, axisSideControl()),
       fillColor: style(`seriesFillColor${position}`, colorControl()),
     }),
     smooth: style("smoothCurve", switchControl()),
     stacked: style("showStack", switchControl()),
-    stackAxis: style("stackAxisIndex", axisSideControl()),
+    stackAxis: style("stackAxisIndex", seriesAxisControl()),
     barWidth: style("groupBarWidth", numberControl()),
     barBorderColor: style("barBorderColor", colorControl()),
     othersColor: style("othersColor", colorControl()),
@@ -96,7 +94,3 @@ export const comboBindings: Bindings<ComboOptions> = {
     chartHeader: chartHeaderBindings,
   },
 };
-
-function axisSideControl() {
-  return radioControl<(typeof axisSides)[number]>({ left: "0", right: "1" });
-}

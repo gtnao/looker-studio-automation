@@ -107,6 +107,9 @@ export const seriesSchema = options({
   cumulative: z.boolean(),
   showPoints: z.boolean(),
   stepped: z.boolean(),
+  // The side the series is measured on. A chart draws a right axis only
+  // while a series is on it.
+  axis: z.enum(axisSides),
   dataLabels: options({
     show: z.boolean(),
     compactNumbers: z.boolean(),
