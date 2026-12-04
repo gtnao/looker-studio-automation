@@ -22,12 +22,18 @@ import { chartMenuLabels } from "./catalog/chart-menu";
 import { fieldSlotCells, sortLayouts } from "./catalog/field-slots";
 import { keepProportionsCell } from "./catalog/image";
 import { optionBindings } from "./catalog/options";
-import { reportBindings } from "./catalog/report";
+import {
+  pageBindings,
+  pageSettingsCell,
+  pagesMenu,
+  reportBindings,
+} from "./catalog/report";
 import { setConditionalFormatList } from "./conditional-formats";
 import { switchControl } from "./controls";
 import { chooseDataSource } from "./data-source";
 import { ensureDataSource } from "./data-sources";
 import { setComparisonDateRange, setDateRange } from "./date-range";
+import { elements, isVisible, textOf } from "./dom";
 import { editField } from "./field-edit";
 import { setFieldList } from "./fields";
 import { setFilterList } from "./filters";
@@ -267,6 +273,16 @@ export function createLookerStudioEditor(): Editor {
         await setValueColorList(colors);
         return {};
       }),
+    setPageOption: ({ path, value }) =>
+      attempt(null, async () => {
+        const binding = bindingAt(pageBindings, path);
+        await dismissOverlays();
+        await hideReportPanel();
+        await showPageSettings();
+        await openTab(binding.tab);
+        await applyBinding(binding, path, value);
+        return {};
+      }),
     setReportOption: ({ path, value }) =>
       attempt(null, async () => {
         const binding = bindingAt(reportBindings, path);
@@ -309,6 +325,27 @@ async function focus(component: ComponentHandle, tab: PanelTab): Promise<void> {
   await dismissOverlays();
   await selectComponent(component.id);
   await openTab(tab);
+}
+
+// Opens the settings of the page shown, which take the panel's place.
+async function showPageSettings(): Promise<void> {
+  if (cellNow(pageSettingsCell) != null) {
+    return;
+  }
+  const menu = elements(document, "menu-bar button")
+    .filter(isVisible)
+    .find((button) => textOf(button) === pagesMenu.menu);
+  if (menu == null) {
+    throw new Error(`The menu bar has no ${pagesMenu.menu} menu`);
+  }
+  menu.click();
+  const item = await waitFor("the menu of pages", () => {
+    return elements(document, ".mat-mdc-menu-panel [role=menuitem]").filter(
+      isVisible,
+    )[pagesMenu.pageSettings];
+  });
+  item.click();
+  await waitFor("the page's settings", () => fieldCount() > 0);
 }
 
 async function applyBinding(

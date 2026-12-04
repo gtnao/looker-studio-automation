@@ -88,7 +88,8 @@ A component marked `reportLevel: true` is shown on every page
 editor moves as one (`fixtures/groups.yaml`). A chart's `calculatedFields` are
 fields worked out by a formula, which its lists of fields name like any other
 (`fixtures/field-edits.yaml`). `viewMode` sets what a viewer sees around the
-pages (`fixtures/view-mode.yaml`).
+pages (`fixtures/view-mode.yaml`). A page takes a `backgroundColor`, and a
+`canvas` of its own where its size is not the report's.
 
 A data source a component names is one of the definition's `dataSources`, or
 one already added to the report. A table of Google's public datasets is named

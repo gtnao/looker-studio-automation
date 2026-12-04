@@ -79,6 +79,10 @@ export const componentSchema = z.discriminatedUnion("type", [
 const pageSchema = z.strictObject({
   // The name the page has in the report's list of pages.
   name: z.string().min(1).optional(),
+  // The color behind the page's components.
+  backgroundColor: colorSchema.optional(),
+  // The page's own size, where it is not the report's.
+  canvas: canvasSchema.optional(),
   components: z.array(componentSchema),
   // Components the editor moves and arranges as one, each group a list of
   // their ids.

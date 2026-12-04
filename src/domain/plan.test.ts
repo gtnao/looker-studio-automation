@@ -592,3 +592,28 @@ describe("the definition's data sources", () => {
     ).toBe(false);
   });
 });
+
+describe("a page's own options", () => {
+  it("are set once the page is added, the size after the page is told to keep one", () => {
+    const plan = planDashboard(
+      dashboardSchema.parse({
+        pages: [
+          { components: [] },
+          {
+            backgroundColor: "#f8f9fa",
+            canvas: { width: 1300, height: 1500 },
+            components: [],
+          },
+        ],
+      }),
+    );
+
+    expect(plan.pages[0]?.options).toBeUndefined();
+    expect(plan.pages[1]?.options).toEqual([
+      { kind: "setPageOption", path: ["backgroundColor"], value: "#f8f9fa" },
+      { kind: "setPageOption", path: ["canvasSize"], value: "custom" },
+      { kind: "setPageOption", path: ["canvasWidth"], value: 1300 },
+      { kind: "setPageOption", path: ["canvasHeight"], value: 1500 },
+    ]);
+  });
+});

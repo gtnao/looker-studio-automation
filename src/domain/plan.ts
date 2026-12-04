@@ -36,6 +36,8 @@ export type ValueColor = { value: string; color: string };
 // the report opens on, and each page after it is added.
 export type PagePlan = {
   steps: Extract<Step, { kind: "addPage" }>[];
+  // The page's own options, set once the editor is on the page.
+  options?: Extract<Step, { kind: "setPageOption" }>[];
   components: ComponentPlan[];
   // Taken once the components are placed: each names components by id.
   groups?: Extract<Step, { kind: "group" }>[];
@@ -73,6 +75,8 @@ export type Step =
   | { kind: "setConditionalFormats"; formats: PlannedFormat[] }
   | { kind: "setOption"; path: OptionPath; value: OptionValue }
   | { kind: "setValueColors"; colors: ValueColor[] }
+  // An option of the page shown, as against one of the report.
+  | { kind: "setPageOption"; path: OptionPath; value: OptionValue }
   | { kind: "makeReportLevel" }
   | { kind: "group"; components: string[] }
   // With a name, the page is named as it is added, and is not added to a
@@ -146,6 +150,28 @@ export function planDashboard(dashboard: Dashboard, scope: Scope = []): Plan {
   };
 }
 
+function pageOptions(page: Page): Extract<Step, { kind: "setPageOption" }>[] {
+  const option = (key: string, value: OptionValue) => ({
+    kind: "setPageOption" as const,
+    path: [key],
+    value,
+  });
+  return [
+    ...(page.backgroundColor == null
+      ? []
+      : [option("backgroundColor", page.backgroundColor)]),
+    // A page takes a size of its own once it is told not to follow the
+    // report's.
+    ...(page.canvas == null
+      ? []
+      : [
+          option("canvasSize", "custom"),
+          option("canvasWidth", page.canvas.width),
+          option("canvasHeight", page.canvas.height),
+        ]),
+  ];
+}
+
 function sourceSteps(dashboard: Dashboard): ReportStep[] {
   return (dashboard.dataSources ?? []).map(
     (source) => ({ kind: "addDataSource", source }) as const,
@@ -173,8 +199,10 @@ function reportSteps(dashboard: Dashboard): ReportStep[] {
 function planPage(
   page: Page,
   dashboard: Dashboard,
-): Pick<PagePlan, "components" | "groups"> {
+): Pick<PagePlan, "options" | "components" | "groups"> {
+  const options = pageOptions(page);
   return {
+    ...(options.length === 0 ? {} : { options }),
     components: page.components.map((component) =>
       planComponent(component, dashboard.filters ?? []),
     ),

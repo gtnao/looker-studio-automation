@@ -23,6 +23,11 @@ export interface Editor {
     path: OptionPath;
     value: OptionValue;
   }): Promise<EditorResult>;
+  // Sets an option of the page the editor shows.
+  setPageOption(args: {
+    path: OptionPath;
+    value: OptionValue;
+  }): Promise<EditorResult>;
   // Gives each of these values of a dimension its color, across the report.
   setValueColors(args: { colors: ValueColor[] }): Promise<EditorResult>;
   // Adds a page after the report's last and turns to it. Given a name, it

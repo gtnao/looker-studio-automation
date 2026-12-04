@@ -8,6 +8,7 @@ import type {
 } from "@/domain/layout";
 import {
   type Control,
+  colorControl,
   numberControl,
   radioControl,
   selectControl,
@@ -15,7 +16,7 @@ import {
 } from "../controls";
 import { elements } from "../dom";
 import { enteredNumberControl } from "../text";
-import { type Bindings, layout } from "./binding";
+import { type Bindings, layout, style } from "./binding";
 
 export type ReportOptions = {
   theme: { preset: (typeof themes)[number] };
@@ -77,7 +78,26 @@ export const valueColorsMenu = {
 
 // The menu bar's menu of pages, by its label, and where its items are in it:
 // the positions do not change with the editor's language.
-export const pagesMenu = { menu: "ページ", newPage: 0, pageList: 4 };
+export const pagesMenu = {
+  menu: "ページ",
+  newPage: 0,
+  pageSettings: 3,
+  pageList: 4,
+};
+
+// The options of one page, in the panel of the current page's settings.
+export const pageBindings = {
+  backgroundColor: style("pageBGColor", colorControl()),
+  canvasSize: style(
+    "canvasSizeOptions",
+    selectControl({ custom: "カスタム", auto: "自動" }),
+  ),
+  canvasWidth: style("canvasWidth", canvasControl("width")),
+  canvasHeight: style("canvasHeight", canvasControl("height")),
+};
+
+// A field only the panel of the current page's settings has.
+export const pageSettingsCell = "canvasSizeOptions";
 
 // The menu bar's menu for arranging what is selected, by its label, and where
 // its items are in it.

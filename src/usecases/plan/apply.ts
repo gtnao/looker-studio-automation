@@ -35,6 +35,10 @@ export async function applyPlan({ deps, input }: Args): Promise<Result> {
       turned &&= outcome.ok;
       report.push({ step, outcome });
     }
+    for (const step of page.options ?? []) {
+      const outcome = turned ? await deps.editor.setPageOption(step) : noPage;
+      report.push({ step, outcome });
+    }
     const applied: Applied[] = [];
     for (const component of page.components) {
       // Without its page, a component would be put on whichever page the
@@ -149,6 +153,8 @@ function applyStep(
       return Promise.resolve(notGrouped);
     case "makeReportLevel":
       return editor.makeReportLevel({ component });
+    case "setPageOption":
+      return editor.setPageOption({ path: step.path, value: step.value });
     case "setValueColors":
       return editor.setValueColors({ colors: step.colors });
     case "addPage":
