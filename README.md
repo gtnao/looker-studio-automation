@@ -50,72 +50,55 @@ pnpm dev build dashboard.yaml -o dashboard.js --log
 
 ## Definition
 
-A definition is one YAML file. `fixtures/` holds one for each kind of thing a
-definition can say, with every option set, and is the reference for what is
-supported.
+A definition is one YAML file: the report's data sources and settings, and
+the components on each of its pages.
+[docs/definition.md](docs/definition.md) is the reference for writing one,
+with every key, every kind of component and the fields each takes.
 
 ```yaml
-title: Sales report # the name the report goes by
-theme: simple # one of the editor's ready-made themes
-canvas: { width: 1200, height: 900 }
+title: Sales report
 dataSources: # added to the report before anything is placed
-  - name: lsa_orders # what the report calls it, and the components name
+  - name: orders # what the report calls it, and the components name
     bigquery: { project: my-project, dataset: mart, table: orders }
     fields: # the fields the report names or types otherwise than the connector
-      - { name: Margin, type: percent }
-      - { name: order_count, label: Orders } # the components name it Orders
-  - name: lsa_targets
-    sheets:
-      url: https://docs.google.com/spreadsheets/d/…/edit
-      worksheet: targets
-filters: # the report's filters, which components take by name
-  - name: Online only
-    all:
-      - { field: Channel, condition: equals, value: Online }
-valueColors: # the color of each value of a dimension, across the report
-  Online: "#1a73e8"
+      - { name: order_month, label: Month, type: year_month }
+      - { name: sales, label: Sales, type: JPY }
 pages:
   - name: Sales
     components:
-      - id: sales_by_category
+      - id: sales_by_month
         type: column
-        rect: { x: 50, y: 50, width: 500, height: 300 }
-        dataSource: lsa_orders
-        dimension: Category
+        rect: { x: 20, y: 20, width: 560, height: 300 }
+        dataSource: orders
+        dimension: Month
         metrics: [Sales]
-        filters: [Online only]
-        dateRange: { preset: last_28_days }
-        style:
-          referenceLines:
-            - { label: Target, type: constant, value: 1000000 }
 ```
 
-A component's `type` is a chart (49 kinds, `fixtures/table.yaml` to
-`fixtures/google-map.yaml`), a control (`fixtures/controls.yaml`), a text
-(`fixtures/text.yaml`), a shape (`fixtures/shapes.yaml`) or an image
-(`fixtures/image.yaml`). Rects lie on a grid of 10 pixels.
+`pnpm dev build` checks the definition and names the path of what is wrong.
+`fixtures/` holds one definition for each family of charts with every option
+set, and `examples/` two whole dashboards.
 
-A table's `columnWidths` is `fit_to_data` or `even`. A component marked
-`reportLevel: true` is shown on every page
-(`fixtures/report-level.yaml`), and a page's `groups` name the components the
-editor moves as one (`fixtures/groups.yaml`). A chart's `calculatedFields` are
-fields worked out by a formula, which its lists of fields name like any other
-(`fixtures/field-edits.yaml`). `viewMode` sets what a viewer sees around the
-pages (`fixtures/view-mode.yaml`). A page takes a `backgroundColor`, and a
-`canvas` of its own where its size is not the report's.
+## Running a build
 
-Looker Studio reads no BigQuery column whose name holds other than plain
-letters, digits and underscores: a chart on one draws an "invalid field name"
-error. Such a table keeps plain column names, and the data source's `fields`
-give each the `label` its readers know it by.
-
-A data source a component names is one of the definition's `dataSources`, or
-one already added to the report. A table of Google's public datasets is named
-with `project: bigquery-public-data` and the `billingProject` its queries are
-charged to. The BigQuery connector asks the account for its leave the first
-time it is used, in a window a script cannot answer: add one table by hand
-before the first build. The script changes the report it is run in and nothing
-else.
+- The script changes the report it is run in and nothing else. Run a whole
+  definition in a new, empty report.
+- The BigQuery connector asks the account for its leave the first time it is
+  used, in a window a script cannot answer: add one table by hand before the
+  first build.
+- Looker Studio reads no BigQuery column whose name holds other than plain
+  letters, digits and underscores. Such a table keeps plain column names,
+  and the data source's `fields` give each the `label` its readers know it
+  by.
+- Each field a data source renames is saved with a request of its own, and
+  the script waits for them all: a data source with twenty labels takes half
+  a minute.
+- Looker Studio can answer `claimDatasourceForReport` with 403 and a "system
+  error" dialog while data sources are added. The data source is added all
+  the same: the script writes a warning, closes the dialog and goes on.
+- To add the data sources first and the rest later, build once with
+  `--only sources`, then with `--only settings` and one `--only page:<name>`
+  for each page. Pages built this way come after the report's own first
+  page, which is left empty to delete by hand.
 
 ## Dataset
 
